@@ -1,0 +1,1536 @@
+{
+ "pew": [
+  {
+   "id": "P01",
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "fit",
+   "fit_summary": {
+    "n": 17,
+    "r2": 0.8942000166017164,
+    "zero_offset_px": 9.469524326279606,
+    "fraction": 0.04932043919937295
+   }
+  },
+  {
+   "id": "P02",
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "fit",
+   "fit_summary": {
+    "n": 24,
+    "r2": 0.9999171217518382,
+    "zero_offset_px": 0.15024338902769985,
+    "fraction": 0.0007512169451384992
+   }
+  },
+  {
+   "id": "P03",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P04",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no eligible printed fit"
+  },
+  {
+   "id": "P05",
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "fit",
+   "fit_summary": {
+    "n": 5,
+    "r2": 0.9999338412064834,
+    "zero_offset_px": -0.6741549443628103,
+    "fraction": -0.005571528465808349
+   }
+  },
+  {
+   "id": "P06",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P07",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P08",
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "fit",
+   "fit_summary": {
+    "n": 7,
+    "r2": 0.9999865001822476,
+    "zero_offset_px": -0.5115207373271987,
+    "fraction": -0.002991349341094729
+   }
+  },
+  {
+   "id": "P09",
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "fit",
+   "fit_summary": {
+    "n": 10,
+    "r2": 0.9999562625285726,
+    "zero_offset_px": 0.45442837329105706,
+    "fraction": 0.002970120086869654
+   }
+  },
+  {
+   "id": "P10",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no eligible printed fit"
+  },
+  {
+   "id": "P11",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P12",
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "fit",
+   "fit_summary": {
+    "n": 3,
+    "r2": 0.9999955492519776,
+    "zero_offset_px": 0.9172932330828278,
+    "fraction": 0.002921316028926203
+   }
+  },
+  {
+   "id": "P13",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P15",
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "fit",
+   "fit_summary": {
+    "n": 16,
+    "r2": 0.9999434094589842,
+    "zero_offset_px": 0.42242933433110047,
+    "fraction": 0.0014667685219829877
+   }
+  },
+  {
+   "id": "P16",
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "fit",
+   "fit_summary": {
+    "n": 6,
+    "r2": 0.9999701389011436,
+    "zero_offset_px": 0.11499148211244913,
+    "fraction": 0.0008581453888988741
+   }
+  },
+  {
+   "id": "P17",
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "fit",
+   "fit_summary": {
+    "n": 4,
+    "r2": 0.9999511532793536,
+    "zero_offset_px": 0.8585365853657547,
+    "fraction": 0.006455162295983119
+   }
+  },
+  {
+   "id": "P18",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P19",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P20",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P22",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P25",
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "fit",
+   "fit_summary": {
+    "n": 4,
+    "r2": 0.9998994651546226,
+    "zero_offset_px": 0.5617283950620696,
+    "fraction": 0.0030528717122938567
+   }
+  },
+  {
+   "id": "P27",
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "fit",
+   "fit_summary": {
+    "n": 4,
+    "r2": 0.9999827327495852,
+    "zero_offset_px": 0.03504043126674754,
+    "fraction": 0.0002848815550142076
+   }
+  },
+  {
+   "id": "P28",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P30",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P31",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P32",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P33",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P34",
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "fit",
+   "fit_summary": {
+    "n": 5,
+    "r2": 0.9999853021393288,
+    "zero_offset_px": 0.4775956284153512,
+    "fraction": 0.001895220747679965
+   }
+  },
+  {
+   "id": "P35",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P36",
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "fit",
+   "fit_summary": {
+    "n": 6,
+    "r2": 0.9999408221228725,
+    "zero_offset_px": 0.677458033573183,
+    "fraction": 0.006514019553588298
+   }
+  },
+  {
+   "id": "P38",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P40",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P41",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P42",
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "fit",
+   "fit_summary": {
+    "n": 6,
+    "r2": 0.9999774405702062,
+    "zero_offset_px": 1.0244006544781432,
+    "fraction": 0.0018292868829966843
+   }
+  },
+  {
+   "id": "P43",
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "fit",
+   "fit_summary": {
+    "n": 7,
+    "r2": 0.999906067075172,
+    "zero_offset_px": 0.03369384359397319,
+    "fraction": 0.0002187911921686571
+   }
+  },
+  {
+   "id": "P44",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P45",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P46",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P47",
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "fit",
+   "fit_summary": {
+    "n": 5,
+    "r2": 0.9999953312156973,
+    "zero_offset_px": 0.16501780767709318,
+    "fraction": 0.0014475246287464314
+   }
+  },
+  {
+   "id": "P48",
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "fit",
+   "fit_summary": {
+    "n": 6,
+    "r2": 0.9989821462876696,
+    "zero_offset_px": 3.0976979225154415,
+    "fraction": 0.02277719060673119
+   }
+  },
+  {
+   "id": "P49",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  },
+  {
+   "id": "P50",
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false,
+   "stage": "no usable bar group or assignment"
+  }
+ ],
+ "validation": [
+  {
+   "id": 1,
+   "truth": 1,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": true,
+   "C": true
+  },
+  {
+   "id": 7,
+   "truth": 1,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 42,
+   "truth": 1,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": true,
+   "C": true
+  },
+  {
+   "id": 48,
+   "truth": 1,
+   "fitted": true,
+   "old_geometry": true,
+   "geometry": true,
+   "B": false,
+   "C": true
+  },
+  {
+   "id": 95,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 100,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 120,
+   "truth": 1,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 135,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 149,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 158,
+   "truth": 1,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 246,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 258,
+   "truth": 1,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 299,
+   "truth": 1,
+   "fitted": true,
+   "old_geometry": true,
+   "geometry": true,
+   "B": true,
+   "C": true
+  },
+  {
+   "id": 341,
+   "truth": 1,
+   "fitted": true,
+   "old_geometry": true,
+   "geometry": true,
+   "B": true,
+   "C": true
+  },
+  {
+   "id": 344,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 375,
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": true,
+   "geometry": true,
+   "B": false,
+   "C": true
+  },
+  {
+   "id": 465,
+   "truth": 1,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": true,
+   "C": true
+  },
+  {
+   "id": 487,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 505,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 512,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 515,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 578,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 584,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 616,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 622,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 676,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 682,
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 686,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 695,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 705,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 719,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 723,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 734,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 738,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 754,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 760,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 795,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 821,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 908,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 949,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 978,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 988,
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 990,
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1003,
+   "truth": 1,
+   "fitted": true,
+   "old_geometry": true,
+   "geometry": true,
+   "B": true,
+   "C": true
+  },
+  {
+   "id": 1050,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1051,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1099,
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1128,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1158,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1177,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1189,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1231,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1266,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1275,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1366,
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1373,
+   "truth": 1,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": true,
+   "C": true
+  },
+  {
+   "id": 1407,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1461,
+   "truth": 1,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": true,
+   "C": true
+  },
+  {
+   "id": 1471,
+   "truth": 1,
+   "fitted": true,
+   "old_geometry": true,
+   "geometry": true,
+   "B": true,
+   "C": true
+  },
+  {
+   "id": 1482,
+   "truth": 1,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": true,
+   "C": true
+  },
+  {
+   "id": 1535,
+   "truth": 1,
+   "fitted": true,
+   "old_geometry": true,
+   "geometry": true,
+   "B": false,
+   "C": true
+  },
+  {
+   "id": 1542,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1569,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1595,
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": true,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1635,
+   "truth": 1,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1652,
+   "truth": 1,
+   "fitted": true,
+   "old_geometry": true,
+   "geometry": true,
+   "B": true,
+   "C": true
+  },
+  {
+   "id": 1658,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1694,
+   "truth": 1,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": true,
+   "C": true
+  },
+  {
+   "id": 1697,
+   "truth": 1,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": true,
+   "C": true
+  },
+  {
+   "id": 1720,
+   "truth": 1,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1723,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1735,
+   "truth": 1,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1743,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1759,
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1768,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1977,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 1995,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2036,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2055,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2058,
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2066,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2073,
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": true,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2105,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2111,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2125,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2131,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2148,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2199,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2234,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2236,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2250,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2292,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2305,
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2313,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2325,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": true,
+   "C": true
+  },
+  {
+   "id": 2338,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2344,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2345,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2420,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2425,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2432,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2455,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2463,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2485,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2488,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2528,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2534,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2544,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2545,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2555,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2561,
+   "truth": 0,
+   "fitted": true,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  },
+  {
+   "id": 2583,
+   "truth": 0,
+   "fitted": false,
+   "old_geometry": false,
+   "geometry": false,
+   "B": false,
+   "C": false
+  }
+ ]
+}

@@ -76,7 +76,8 @@ verdict,ticks=axis_review(result['size'],result['boxes'])
 
 sha=result['sha256']
 g=None if verdict=='inverted flag' else measure(im,result['boxes'])
-fit_result=printed(im,result['boxes'],g) if verdict=='review' else None
+use_geometry=st.sidebar.checkbox('C · Add experimental geometry warnings',value=False,help='Default B checks vertical and horizontal ticks. C also flags unresolved axes using printed bar values.')
+fit_result=printed(im,result['boxes'],g,limits=json.loads(Path(__file__).with_name('pilot').joinpath('noise-thresholds.json').read_text())) if use_geometry and verdict=='review' else None
 if fit_result and fit_result['flag']:verdict='geometry flag'
 with st.sidebar:
     st.markdown('**Try these Misviz examples**')
@@ -148,6 +149,6 @@ else:
 st.caption('The 1% and 5-point cutoffs are display heuristics. A discrepancy alone does not establish deceptive intent.')
 reviewed=st.checkbox('I checked the bars, units and values against the original.',key=repr((sha,vals,lens,a,b,manual)))
 if reviewed:
-    report=dict(version='0.6-rule',matching=None if manual else g.get('matching'),printed_fit=fit_result,image_sha256=sha,source=source,selection='Outlined bars only, source bars may be skipped' if not manual else 'Entered pair',image_size=list(im.size),values=vals,lengths=lens,length_unit='chart units' if manual else 'pixels',unit=unit,baseline=base if manual else g['base'],bars_xywh=None if manual else g['bars'],pair=[a+1,b+1],actual_percent=actual,length_percent=shown,axis_ticks=ticks,axis_check=verdict)
+    report=dict(version='0.7-rule',configuration='C' if use_geometry else 'B',matching=None if manual else g.get('matching'),printed_fit=fit_result,image_sha256=sha,source=source,selection='Outlined bars only, source bars may be skipped' if not manual else 'Entered pair',image_size=list(im.size),values=vals,lengths=lens,length_unit='chart units' if manual else 'pixels',unit=unit,baseline=base if manual else g['base'],bars_xywh=None if manual else g['bars'],pair=[a+1,b+1],actual_percent=actual,length_percent=shown,axis_ticks=ticks,axis_check=verdict)
     if not manual:st.download_button('Save comparison PNG',png,'distort-'+sha[:10]+'.png','image/png')
     st.download_button('Save audit JSON',json.dumps(report,indent=2),'distort-'+sha[:10]+'.json','application/json')

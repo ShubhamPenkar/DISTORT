@@ -1,6 +1,12 @@
 # Plan for a real-chart evaluation set
 
-**Status: overlap screening only. No new value-axis labels were collected.** No detector was run on the candidates. This protocol is proposed for the next round. It is separate from the Misviz test set.
+## Single-reviewer prevalence pilot
+
+The local pew50-review.csv matched all 50 unique codes from [the random draw](pew50.md) across 50 articles. The reviewer marked 49 yes, 1 no (P37, origin 1), 0 unclear and 0 excluded. Recorded coverage was 50/50. Nonzero prevalence was **1/50 = 2.0%** (two-sided 95% Wilson interval **0.35%–10.50%**).
+
+The evidence differs across records. For 42 charts the reviewer inferred zero from bar proportions without a numerical axis. Under the strict tick-based protocol below these remain indeterminate. Only 8/50 (16%) have axis evidence, with 7 zero and 1 nonzero (12.5%, Wilson 95% interval 2.24%–47.09%). This small conditional estimate does not characterize all Pew charts. The intervals quantify sampling uncertainty only.
+
+Reserve these 50 articles from independent testing. Use the 42 provisional negatives as a [false-alarm diagnostic](noise.md). Shared geometric reasoning between reviewer and detector limits independence. Pew alone is unlikely to provide enough positives for recall. Report a separately sourced, independently double-reviewed positive challenge set separately from random prevalence samples. No review CSV or images are distributed.
 
 ## Overlap check before sampling
 

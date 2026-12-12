@@ -1,5 +1,11 @@
 # DISTORT
 
+## Roadmap
+
+- Core truncation detection — in progress pending Pew and noisy calibration checks.
+- Visual evidence and guarded reconstruction — queued.
+- Independent evaluation and UI redesign — pending.
+
 [Extraction pilot](pilot/extraction.md) · [Operating points and synthetic calibration](pilot/operating.md)
 
 [Single-reviewer Pew pilot and offline tool](pilot/pew50.md)
