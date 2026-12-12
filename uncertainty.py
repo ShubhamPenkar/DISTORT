@@ -1,4 +1,4 @@
-"""Conditional lie-factor bounds for fixed bar lengths and a fixed pair."""
+"""Conditional lie-factor bounds for rounded values and uncertain endpoints and a fixed pair."""
 
 import math, re
 import numpy as np
@@ -69,7 +69,7 @@ def unsafe_reference(values):
     return None
 
 
-def factor(g, pair=None):
+def factor(g, pair=None, *, endpoint_px=2):
     def unavailable(reason):
         return dict(value=None, confidence="Unavailable", reason=reason)
 
@@ -98,9 +98,16 @@ def factor(g, pair=None):
     low = (y - dy) / (x + dx) - 1
     high = (y + dy) / (x - dx) - 1
     point = abs(visual / data)
-    lower = abs(visual) / max(abs(low), abs(high))
-    upper = None if low <= 0 <= high else abs(visual) / min(abs(low), abs(high))
-    if visual == 0:
+    if endpoint_px < 0 or not math.isfinite(endpoint_px):
+        raise ValueError("Invalid endpoint uncertainty")
+    delta = 2 * endpoint_px
+    left = max(0, l[b] - delta) / (l[a] + delta) - 1
+    right = (l[b] + delta) / (l[a] - delta) - 1 if l[a] > delta else math.inf
+    smallest = max(0, left, -right)
+    largest = max(abs(left), abs(right))
+    lower = smallest / max(abs(low), abs(high))
+    upper = None if low <= 0 <= high or not math.isfinite(largest) else largest / min(abs(low), abs(high))
+    if largest == 0:
         upper = 0.0
     wide = upper is None or upper - lower > 0.25 * point
     includes_one = lower <= 1 and (upper is None or upper >= 1)
@@ -115,6 +122,8 @@ def factor(g, pair=None):
         upper=upper,
         wide=wide,
         includes_one=includes_one,
+        endpoint_px=endpoint_px,
+        visual_bounds_pct=[100 * left, None if math.isinf(right) else 100 * right],
         half_steps=[dx, dy],
         data_bounds_pct=[100 * low, 100 * high],
     )

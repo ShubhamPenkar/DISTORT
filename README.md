@@ -1,6 +1,6 @@
 # DISTORT
 
-[Proposed B and C freeze](pilot/freeze.md) · [Positive miss audit and recall](pilot/misses.md) · [Lie-factor intervals](pilot/evidence.md)
+[Frozen B and C pre-registration](pilot/freeze.md) · [Positive miss audit and recall](pilot/misses.md) · [Lie-factor intervals](pilot/evidence.md)
 
 [OCR recovery and eligible coverage](pilot/ocr.md)
 

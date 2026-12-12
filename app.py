@@ -110,7 +110,7 @@ with right:
         st.info('Lie factor unavailable. '+lf['reason'])
     else:
         st.metric("Tufte’s lie factor",interval_text(lf))
-        st.caption(f"Nominal {lf['value']:.2f}× · Rounding bounds only. Pixel lengths held fixed.")
+        st.caption(f"Nominal {lf['value']:.2f}× · Rounding and ±2 px per endpoint.")
         if lf['wide']:st.caption("Low confidence · The interval is unbounded or wider than 25% of the nominal factor.")
         if lf['includes_one']:st.caption("Low confidence · Proportional change (1×) is possible.")
         st.caption(f"Confidence · {lf['confidence']}   |   Bar {lf['pair'][0]} to {lf['pair'][1]}   |   Visual {lf['visual_pct']:+.2f}% / data {lf['data_pct']:+.2f}%. Absolute ratio using the smallest and largest measured values.")
@@ -159,9 +159,9 @@ if not changed and not analysis['blocked'] and selected['value'] is not None and
     selected['confidence']='Moderate'
 ratio=selected['value']
 e.metric('Selected pair factor',interval_text(selected))
-if changed:st.caption('Manual or edited values use the precision of the parsed numbers. Trailing zeros may be lost. Lengths are held fixed.')
+if changed:st.caption('Manual or edited values use the precision of the parsed numbers. Trailing zeros may be lost. Each endpoint allows ±2 px.')
 if ratio is None:st.info(selected['reason'])
-else:st.caption(f"Nominal {ratio:.2f}× · {selected['confidence']} confidence · Rounding bounds only")
+else:st.caption(f"Nominal {ratio:.2f}× · {selected['confidence']} confidence · Rounding and ±2 px per endpoint")
 if shown*actual<0:st.error('The changes point in opposite directions. Check bar assignments and labels.')
 elif abs(shown-actual)>5:st.warning(f'The changes differ by {abs(shown-actual):.1f} percentage points. Verify the baseline and values before sharing.')
 else:st.write('The two changes are within five percentage points. Other chart issues may still exist.')

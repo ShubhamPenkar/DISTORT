@@ -1,24 +1,40 @@
-# Proposed freeze · 12 December 2026
+# Pre-registration and frozen protocol · 12 December 2026
 
-Two annotated release-candidate tags point at the same implementation. Select the configuration explicitly as recorded below. These are candidates for approval, not authorization to unseal the test set.
+Two annotated release-candidate tags point at the same implementation. Select the configuration explicitly as recorded below. No test access is authorized by this registration. Run once only after explicit approval.
 
 | Tag | Role | Application switch | Audit argument |
 |---|---|---|---|
-| distort-b-v0.9.0-rc.1 | Primary, default | C unchecked | experimental=False |
-| distort-c-v0.9.0-rc.1 | Secondary, experimental | C checked | experimental=True with the RapidOCR engine |
+| distort-b-v0.9.0-rc.2 | Primary, default | C unchecked | experimental=False |
+| distort-c-v0.9.0-rc.2 | Secondary, experimental | C checked | experimental=True with the RapidOCR engine |
 
-Freeze the code at the tags, source-image hashing, image preprocessing, OCR settings and weights, numeric parsing, segmentation, matching and partial-label logic, minimum tick counts, inversion and horizontal checks, configuration precedence, review handling, [geometry thresholds](noise-thresholds.json), [rounding bounds](rounding.md), confidence and redraw gates. Freeze the primary endpoint (B recall with precision and false positives reported), secondary C comparison, conditional coverage denominators, exclusion rules, annotation rubric and [scoring plan](final-plan.md). Keep the paired [development replay](freeze-replay.json) as regression evidence only.
+Freeze the code at the tags, source-image hashing, image preprocessing, OCR settings and weights, numeric parsing, segmentation, matching and partial-label logic, minimum tick counts, inversion and horizontal checks, configuration precedence, review handling, [geometry thresholds](noise-thresholds.json), [rounding and endpoint bounds](rounding.md), confidence and redraw gates. Freeze the primary endpoint (B recall with precision and false positives reported), secondary C comparison, conditional coverage denominators, exclusion rules, annotation rubric and [scoring plan](final-plan.md). Keep the paired [development replay](freeze-replay.json) as regression evidence only.
 
 The reference environment used Python 3.12.6, RapidOCR ONNX Runtime 1.4.4, ONNX Runtime 1.29.0, NumPy 2.1.0, OpenCV 4.10.0.84, Pillow 10.4.0, Streamlit 1.44.0 and pandas 2.2.3. Verify the [model digests](ocr-models.json) before the final run. Any implementation change gets a new candidate and reruns development checks before approval. Preserve old tags.
 
-## Proposed challenge-set calendar
+## Confirmatory question and decision
+
+Can B flag genuine nonzero bar origins while keeping false alarms uncommon? B is primary because it requires axis evidence and a false warning can unfairly discredit a chart. C is exploratory because its printed-value inference adds assumptions and includes the fifth validation-informed change, the partial-label fallback for 158. See [development history](results.md). No selecting the better configuration after scoring.
+
+Primary population is the complete published Misviz test split using its truncation labels, preserving even disputed cases. The unit is an image. Primary endpoint is B recall TP/(TP+FN), with a mandatory false-positive rate guard FP/(FP+TN). Count review, abstention, missing and unreadable inputs as nonflags and disclose each count by class. Flag only an automatic warning. No manual corrections. Use unrounded two-sided 95% Wilson score limits (z = 1.95996398454) for both.
+
+**Pilot success** requires the recall lower limit to exceed 30% and the false-positive rate upper limit to be below 10%. These prospective feasibility targets require evidence of catching at least three in ten positives while falsely flagging fewer than one in ten negatives. They are project choices, without user-cost validation. A failed bound means the joint target was not met. A missing class makes the assessment inconclusive. Neither C nor a second source can rescue a primary miss. No deployment claim.
+
+## Reporting commitment
+
+Publish both configurations separately for each source regardless of outcome, including failures, exclusions and deviations. Report class totals, TN/FP/FN/TP, recall, false-positive rate, precision TP/(TP+FP) with 95% Wilson intervals, reviews, OCR failures, geometric fits per eligible chart and per image, interval availability and confidence counts. Use [eligibility](eligibility.md) independently of extraction success. Undefined denominators stay undefined. Report C minus B paired differences in recall and false-positive rate. No pooled scores or prevalence inference from the enriched sample.
+
+Use 10,000 paired percentile bootstrap draws (NumPy default_rng seed 20261212, 2.5th and 97.5th percentiles) for secondary differences and sensitivity intervals on rates. Resample Misviz images and external matched story pairs separately with replacement. Keep both predictions together. Omit undefined draws per metric and report their number. For the external replication report matched pairs, unmatched counts, archive and outlet composition, reviewer agreement (raw and Cohen’s kappa before adjudication), indeterminates, and permission gaps. Follow [sampling and overlap rules](final-plan.md). Remove both members of any contaminated external pair from matched analysis. Report shortfalls even if zero pairs are available.
+
+## Challenge-set calendar
 
 | Dates | Work and exit check |
 |---|---|
-| 14–18 Dec 2026 | Request access to Vanderbilt and Internet Archive TV News. Confirm storage, annotation and publication permissions, secure two independent reviewers and an adjudicator. Record access failures. |
-| 21 Dec 2026–8 Jan 2027 | Screen broadcasts from at least three outlets across two archives. Target 30 verified positives. Randomly pair each with a zero-origin control from the same broadcaster and calendar quarter. Use the locked seed and deduplicate by story. Record reasons for exclusions and unmatched cases. |
-| 11–15 Jan 2027 | Train reviewers on excluded examples. Lock the rubric. Independently double-label all candidate originals under random IDs without detector results. Preserve raw votes, confidence and tick evidence. |
-| 18–22 Jan 2027 | Compute agreement, adjudicate conflicts, retain indeterminate cases, verify permissions, lock manifest and scoring script, and review the candidate tags. |
-| 25 Jan 2027 or later | Only after explicit final approval, open Misviz test once for the sealed evaluation. Quarantine overlapping external families during that run. Score B and C together and report both sources separately. No subsequent tuning on those outcomes. |
+| 12–18 Dec 2026 | First prepare [Vanderbilt](https://blog.tvnews.vanderbilt.edu/contact/) and [Internet Archive](https://archive.org/about/contact) access inquiries. Drafts only pending sender action. Confirm remote access from India, fees, storage, annotation and publication rights before collection. |
+| 19 Dec–10 Jan 2027 | Holiday buffer. No dependency on staff replies during closures. |
+| 11–29 Jan | Allow three more weeks for access decisions and permissions. Confirm reviewers and a separate faculty adjudicator. Log refusals. |
+| 1–19 Feb | Screen permitted originals across ≥3 broadcasters and ≥2 archives. Target 30 positives and 30 same-broadcaster, same-quarter controls. Randomize candidate order with seed 20261212, deduplicate by story and retain selection logs. |
+| 22 Feb–5 Mar | Annotator A (student researcher) and annotator B (independent visualization-trained peer) practice on excluded examples, then independently label every randomized candidate, blind to predictions, selection status and each other’s votes. Record origin, tick evidence and confidence. Roles pending recruitment. |
+| 8–19 Mar | Adjudicate disagreements, report agreement, retain indeterminates in the flow log. Match verified controls using the fixed seed. Lock manifest, permissions, evaluator and scoring script after fixture checks. |
+| 22 Mar 2027 or later | Only with explicit approval, screen overlaps and score both frozen configurations together in the single final evaluation. Preserve tags and report all outcomes without retuning. |
 
-Timing assumes access and reviewer availability. If either is delayed, move the dates and report the shortfall. Do not fill gaps with Pew, validation images or mismatched controls. With only 30 positives the recall interval can be about ±17 percentage points.
+Shift the schedule if permissions or staffing slip. Never substitute development charts or unmatched controls. At 15/30 positives detected, the Wilson interval spans roughly ±17 percentage points.

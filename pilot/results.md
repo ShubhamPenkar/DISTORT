@@ -2,7 +2,7 @@
 
 [Study design](README.md) · [Raw predictions](predictions.json) · [Unrounded statistics](statistics.json)
 
-**[Candidate replay](misses.md)** · B remained at 13/22 recall. C moved from 15/22 to 16/22 after a partial extraction on 158. This validation-informed change left false positives unchanged. [Rounding report](evidence.md) and [proposed freeze](freeze.md).
+**[Candidate replay](misses.md)** · B remained at 13/22 recall. C moved from 15/22 to 16/22 after a partial extraction on 158. This validation-informed change left false positives unchanged. [Combined measurement bounds](evidence.md) and [pre-registration](freeze.md).
 
 **[OCR recovery](ocr.md)** · Eligible Misviz validation coverage rose from 20/60 to 24/60. Pew 42 is a development set. Both the 0/27 and 0/32 fitted false-positive estimates are in-sample. No warning decisions changed.
 
@@ -12,7 +12,7 @@
 
 **[Earlier rule pilot](horizontal.md)** on the same 112 images yielded 86 TN, 4 FP, 8 FN and 14 TP. Both horizontal ticks and printed-value geometry were developed on validation. The historical comparisons below remain frozen.
 
-**Four validation-informed rule changes** covered inverted axes, horizontal ticks, the printed-value fallback and the four-tick horizontal guard. Subsequent extraction changes also used validation errors. [Noisy calibration and replay](noise.md) used synthetic data for threshold selection. The same validation set cannot provide an independent estimate.
+**Five validation-informed rule changes** covered inverted axes, horizontal ticks, the printed-value fallback, the four-tick horizontal guard and the partial-label fallback developed on chart 158. Subsequent extraction changes also used validation errors. [Noisy calibration and replay](noise.md) used synthetic data for threshold selection. The same validation set cannot provide an independent estimate.
 
 **Validation selection warning.** Six method comparisons were made on this same validation cohort (rule, classifier and hybrid for each of two training sizes, with the rule shared). The table also includes the alternative OCR convention and its cascades. The best validation scores are optimistic after method selection. These intervals do not correct for multiple comparisons or inspection of errors. This is not an independent test result.
 

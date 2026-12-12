@@ -1,6 +1,9 @@
 import sys
 from pathlib import Path
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(errors="backslashreplace")
+
 folder = Path(__file__).resolve().parent
 sys.path.insert(0, str(folder))
 from streamlit.testing.v1 import AppTest

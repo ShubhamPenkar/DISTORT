@@ -77,10 +77,15 @@
    "value": 19.782666666666675,
    "reversed": false,
    "confidence": "Low",
-   "lower": 14.674578470559082,
-   "upper": 28.637286498105865,
+   "lower": 10.958966852124492,
+   "upper": 41.1617017233217,
    "wide": true,
    "includes_one": false,
+   "endpoint_px": 2,
+   "visual_bounds_pct": [
+    736.8421052631579,
+    1418.1818181818182
+   ],
    "half_steps": [
     0.02372725410330956,
     0.02993757406526821
@@ -90,7 +95,35 @@
     67.2364571593092
    ]
   },
-  "blocked": "Missing direct OCR values for every bar."
+  "blocked": "Missing direct OCR values for every bar.",
+  "rounding_only": {
+   "pair": [
+    2,
+    1
+   ],
+   "data_pct": 49.875311720698235,
+   "visual_pct": 986.6666666666667,
+   "value": 19.782666666666675,
+   "reversed": false,
+   "confidence": "Low",
+   "lower": 14.674578470559082,
+   "upper": 28.637286498105865,
+   "wide": true,
+   "includes_one": false,
+   "endpoint_px": 0,
+   "visual_bounds_pct": [
+    986.6666666666667,
+    986.6666666666667
+   ],
+   "half_steps": [
+    0.02372725410330956,
+    0.02993757406526821
+   ],
+   "data_bounds_pct": [
+    34.45391611149775,
+    67.2364571593092
+   ]
+  }
  },
  {
   "row": 42,
@@ -193,10 +226,15 @@
    "value": 14.750240453120544,
    "reversed": false,
    "confidence": "Low",
-   "lower": 14.735484942932846,
-   "upper": 14.765020764651654,
+   "lower": 14.009344550899659,
+   "upper": 15.544587766732302,
    "wide": false,
    "includes_one": false,
+   "endpoint_px": 2,
+   "visual_bounds_pct": [
+    397.49999999999994,
+    440.17857142857144
+   ],
    "half_steps": [
     1.05516581632653,
     0.5
@@ -206,7 +244,35 @@
     28.373918462478898
    ]
   },
-  "blocked": "Missing direct OCR values for every bar."
+  "blocked": "Missing direct OCR values for every bar.",
+  "rounding_only": {
+   "pair": [
+    4,
+    1
+   ],
+   "data_pct": 28.345534407027827,
+   "visual_pct": 418.1034482758621,
+   "value": 14.750240453120544,
+   "reversed": false,
+   "confidence": "Low",
+   "lower": 14.735484942932846,
+   "upper": 14.765020764651654,
+   "wide": false,
+   "includes_one": false,
+   "endpoint_px": 0,
+   "visual_bounds_pct": [
+    418.1034482758621,
+    418.1034482758621
+   ],
+   "half_steps": [
+    1.05516581632653,
+    0.5
+   ],
+   "data_bounds_pct": [
+    28.31715951777236,
+    28.373918462478898
+   ]
+  }
  },
  {
   "row": 48,
@@ -300,11 +366,16 @@
    "visual_pct": 155.7142857142857,
    "value": 21.57755102040817,
    "reversed": false,
-   "confidence": "Moderate",
-   "lower": 20.087142857142876,
-   "upper": 23.297252747252745,
-   "wide": false,
+   "confidence": "Low",
+   "lower": 17.606756756756777,
+   "upper": 26.522727272727277,
+   "wide": true,
    "includes_one": false,
+   "endpoint_px": 2,
+   "visual_bounds_pct": [
+    136.48648648648648,
+    177.27272727272728
+   ],
    "half_steps": [
     0.5,
     0.5
@@ -314,7 +385,35 @@
     7.751937984496116
    ]
   },
-  "blocked": null
+  "blocked": null,
+  "rounding_only": {
+   "pair": [
+    3,
+    1
+   ],
+   "data_pct": 7.216494845360821,
+   "visual_pct": 155.7142857142857,
+   "value": 21.57755102040817,
+   "reversed": false,
+   "confidence": "Moderate",
+   "lower": 20.087142857142876,
+   "upper": 23.297252747252745,
+   "wide": false,
+   "includes_one": false,
+   "endpoint_px": 0,
+   "visual_bounds_pct": [
+    155.7142857142857,
+    155.7142857142857
+   ],
+   "half_steps": [
+    0.5,
+    0.5
+   ],
+   "data_bounds_pct": [
+    6.683804627249357,
+    7.751937984496116
+   ]
+  }
  },
  {
   "row": 158,
@@ -449,10 +548,15 @@
    "value": 100.0222222222224,
    "reversed": false,
    "confidence": "Low",
-   "lower": 99.83028062510536,
-   "upper": 100.21487603305798,
-   "wide": false,
+   "lower": 80.4493103938578,
+   "upper": 128.31746031746047,
+   "wide": true,
    "includes_one": false,
+   "endpoint_px": 2,
+   "visual_bounds_pct": [
+    615.3846153846155,
+    977.7777777777778
+   ],
    "half_steps": [
     0.005,
     0.005
@@ -462,7 +566,35 @@
     7.649346058677953
    ]
   },
-  "blocked": "Partial extraction. One unreadable label was omitted."
+  "blocked": "Partial extraction. One unreadable label was omitted.",
+  "rounding_only": {
+   "pair": [
+    5,
+    1
+   ],
+   "data_pct": 7.634667043687249,
+   "visual_pct": 763.6363636363636,
+   "value": 100.0222222222224,
+   "reversed": false,
+   "confidence": "Low",
+   "lower": 99.83028062510536,
+   "upper": 100.21487603305798,
+   "wide": false,
+   "includes_one": false,
+   "endpoint_px": 0,
+   "visual_bounds_pct": [
+    763.6363636363636,
+    763.6363636363636
+   ],
+   "half_steps": [
+    0.005,
+    0.005
+   ],
+   "data_bounds_pct": [
+    7.619990103908947,
+    7.649346058677953
+   ]
+  }
  },
  {
   "row": 299,
@@ -576,10 +708,15 @@
    "value": 26.46464646464648,
    "reversed": false,
    "confidence": "Low",
-   "lower": 8.172905525846708,
+   "lower": 7.690311418685128,
    "upper": null,
    "wide": true,
    "includes_one": false,
+   "endpoint_px": 2,
+   "visual_bounds_pct": [
+    186.76470588235296,
+    210.9375
+   ],
    "half_steps": [
     0.5,
     0.05
@@ -589,7 +726,35 @@
     24.285714285714267
    ]
   },
-  "blocked": "Unmatched numeric text may indicate omitted bars."
+  "blocked": "Unmatched numeric text may indicate omitted bars.",
+  "rounding_only": {
+   "pair": [
+    1,
+    4
+   ],
+   "data_pct": 7.499999999999996,
+   "visual_pct": 198.4848484848485,
+   "value": 26.46464646464648,
+   "reversed": false,
+   "confidence": "Low",
+   "lower": 8.172905525846708,
+   "upper": null,
+   "wide": true,
+   "includes_one": false,
+   "endpoint_px": 0,
+   "visual_bounds_pct": [
+    198.4848484848485,
+    198.4848484848485
+   ],
+   "half_steps": [
+    0.5,
+    0.05
+   ],
+   "data_bounds_pct": [
+    -5.555555555555558,
+    24.285714285714267
+   ]
+  }
  },
  {
   "row": 341,
@@ -682,10 +847,15 @@
    "value": 22.735081277773684,
    "reversed": false,
    "confidence": "Low",
-   "lower": 22.734172159592614,
-   "upper": 22.735990463164907,
-   "wide": false,
+   "lower": 16.379708842257365,
+   "upper": 32.72237433397934,
+   "wide": true,
    "includes_one": false,
+   "endpoint_px": 2,
+   "visual_bounds_pct": [
+    268.1818181818182,
+    535.7142857142857
+   ],
    "half_steps": [
     0.5,
     0.5
@@ -695,7 +865,35 @@
     16.372807402409162
    ]
   },
-  "blocked": "Bar endpoints disagree with the tick calibration."
+  "blocked": "Bar endpoints disagree with the tick calibration.",
+  "rounding_only": {
+   "pair": [
+    1,
+    3
+   ],
+   "data_pct": 16.372152695407994,
+   "visual_pct": 372.22222222222223,
+   "value": 22.735081277773684,
+   "reversed": false,
+   "confidence": "Low",
+   "lower": 22.734172159592614,
+   "upper": 22.735990463164907,
+   "wide": false,
+   "includes_one": false,
+   "endpoint_px": 0,
+   "visual_bounds_pct": [
+    372.22222222222223,
+    372.22222222222223
+   ],
+   "half_steps": [
+    0.5,
+    0.5
+   ],
+   "data_bounds_pct": [
+    16.371497992368877,
+    16.372807402409162
+   ]
+  }
  },
  {
   "row": 375,
@@ -790,10 +988,15 @@
    "value": 1.8671933433059085,
    "reversed": false,
    "confidence": "Low",
-   "lower": 1.8664981617647054,
-   "upper": 1.8678888715710722,
-   "wide": false,
+   "lower": 1.434145480225988,
+   "upper": 2.424185073031706,
+   "wide": true,
    "includes_one": false,
+   "endpoint_px": 2,
+   "visual_bounds_pct": [
+    141.66666666666666,
+    239.28571428571428
+   ],
    "half_steps": [
     0.005,
     0.005
@@ -803,7 +1006,35 @@
     98.78123845869754
    ]
   },
-  "blocked": "Unmatched numeric text may indicate omitted bars."
+  "blocked": "Unmatched numeric text may indicate omitted bars.",
+  "rounding_only": {
+   "pair": [
+    1,
+    3
+   ],
+   "data_pct": 98.74446085672083,
+   "visual_pct": 184.375,
+   "value": 1.8671933433059085,
+   "reversed": false,
+   "confidence": "Low",
+   "lower": 1.8664981617647054,
+   "upper": 1.8678888715710722,
+   "wide": false,
+   "includes_one": false,
+   "endpoint_px": 0,
+   "visual_bounds_pct": [
+    184.375,
+    184.375
+   ],
+   "half_steps": [
+    0.005,
+    0.005
+   ],
+   "data_bounds_pct": [
+    98.70769230769231,
+    98.78123845869754
+   ]
+  }
  },
  {
   "row": 465,
@@ -834,7 +1065,12 @@
    "confidence": "Unavailable",
    "reason": "No comparable pair of measured bars."
   },
-  "blocked": "Missing direct OCR values for every bar."
+  "blocked": "Missing direct OCR values for every bar.",
+  "rounding_only": {
+   "value": null,
+   "confidence": "Unavailable",
+   "reason": "No comparable pair of measured bars."
+  }
  },
  {
   "row": 1003,
@@ -958,10 +1194,15 @@
    "value": 6.357446808510641,
    "reversed": false,
    "confidence": "Low",
-   "lower": 5.867781155015199,
-   "upper": 6.928723404255319,
-   "wide": false,
+   "lower": 5.572325164375374,
+   "upper": 7.289682539682538,
+   "wide": true,
    "includes_one": false,
+   "endpoint_px": 2,
+   "visual_bounds_pct": [
+    94.56066945606693,
+    104.76190476190474
+   ],
    "half_steps": [
     0.5,
     0.5
@@ -971,7 +1212,35 @@
     16.96969696969697
    ]
   },
-  "blocked": "A matched value has OCR confidence below 90%."
+  "blocked": "A matched value has OCR confidence below 90%.",
+  "rounding_only": {
+   "pair": [
+    2,
+    5
+   ],
+   "data_pct": 15.662650602409634,
+   "visual_pct": 99.57446808510639,
+   "value": 6.357446808510641,
+   "reversed": false,
+   "confidence": "Low",
+   "lower": 5.867781155015199,
+   "upper": 6.928723404255319,
+   "wide": false,
+   "includes_one": false,
+   "endpoint_px": 0,
+   "visual_bounds_pct": [
+    99.57446808510639,
+    99.57446808510639
+   ],
+   "half_steps": [
+    0.5,
+    0.5
+   ],
+   "data_bounds_pct": [
+    14.371257485029943,
+    16.96969696969697
+   ]
+  }
  },
  {
   "row": 1373,
@@ -1110,10 +1379,15 @@
    "value": 8.691784893843225,
    "reversed": false,
    "confidence": "Low",
-   "lower": 8.691783866925375,
-   "upper": 8.691785920761308,
-   "wide": false,
+   "lower": 7.016129016958416,
+   "upper": 10.702572215862803,
+   "wide": true,
    "includes_one": false,
+   "endpoint_px": 2,
+   "visual_bounds_pct": [
+    122.91666666666666,
+    187.5
+   ],
    "half_steps": [
     0.4999999999999999,
     0.6364308333003996
@@ -1123,7 +1397,35 @@
     17.519157126325567
    ]
   },
-  "blocked": "Missing direct OCR values for every bar."
+  "blocked": "Missing direct OCR values for every bar.",
+  "rounding_only": {
+   "pair": [
+    6,
+    1
+   ],
+   "data_pct": 17.51915505647048,
+   "visual_pct": 152.27272727272728,
+   "value": 8.691784893843225,
+   "reversed": false,
+   "confidence": "Low",
+   "lower": 8.691783866925375,
+   "upper": 8.691785920761308,
+   "wide": false,
+   "includes_one": false,
+   "endpoint_px": 0,
+   "visual_bounds_pct": [
+    152.27272727272728,
+    152.27272727272728
+   ],
+   "half_steps": [
+    0.4999999999999999,
+    0.6364308333003996
+   ],
+   "data_bounds_pct": [
+    17.519152986615417,
+    17.519157126325567
+   ]
+  }
  },
  {
   "row": 1461,
@@ -1196,10 +1498,15 @@
    "value": 14.183241987571854,
    "reversed": false,
    "confidence": "Low",
-   "lower": 14.109135502192157,
-   "upper": 14.258093261749321,
+   "lower": 13.780867198002502,
+   "upper": 14.59607167651612,
    "wide": false,
    "includes_one": false,
+   "endpoint_px": 2,
+   "visual_bounds_pct": [
+    128.63741339491918,
+    134.8235294117647
+   ],
    "half_steps": [
     0.6454461744516993,
     0.5481918633852318
@@ -1209,7 +1516,35 @@
     9.3344933629115
    ]
   },
-  "blocked": "Missing direct OCR values for every bar."
+  "blocked": "Missing direct OCR values for every bar.",
+  "rounding_only": {
+   "pair": [
+    1,
+    2
+   ],
+   "data_pct": 9.285721262954972,
+   "visual_pct": 131.7016317016317,
+   "value": 14.183241987571854,
+   "reversed": false,
+   "confidence": "Low",
+   "lower": 14.109135502192157,
+   "upper": 14.258093261749321,
+   "wide": false,
+   "includes_one": false,
+   "endpoint_px": 0,
+   "visual_bounds_pct": [
+    131.7016317016317,
+    131.7016317016317
+   ],
+   "half_steps": [
+    0.6454461744516993,
+    0.5481918633852318
+   ],
+   "data_bounds_pct": [
+    9.236973646045099,
+    9.3344933629115
+   ]
+  }
  },
  {
   "row": 1471,
@@ -1381,10 +1716,15 @@
    "value": 3.2019704433497536,
    "reversed": false,
    "confidence": "Low",
-   "lower": 2.6896551724137927,
-   "upper": 3.8686820973075116,
+   "lower": 2.5100671140939594,
+   "upper": 4.141649664820753,
    "wide": true,
    "includes_one": false,
+   "endpoint_px": 2,
+   "visual_bounds_pct": [
+    125.50335570469797,
+    143.97163120567376
+   ],
    "half_steps": [
     0.5,
     0.05
@@ -1394,7 +1734,35 @@
     50.0
    ]
   },
-  "blocked": "Bar endpoints disagree with the tick calibration."
+  "blocked": "Bar endpoints disagree with the tick calibration.",
+  "rounding_only": {
+   "pair": [
+    8,
+    1
+   ],
+   "data_pct": 41.99999999999999,
+   "visual_pct": 134.48275862068962,
+   "value": 3.2019704433497536,
+   "reversed": false,
+   "confidence": "Low",
+   "lower": 2.6896551724137927,
+   "upper": 3.8686820973075116,
+   "wide": true,
+   "includes_one": false,
+   "endpoint_px": 0,
+   "visual_bounds_pct": [
+    134.48275862068962,
+    134.48275862068962
+   ],
+   "half_steps": [
+    0.5,
+    0.05
+   ],
+   "data_bounds_pct": [
+    34.76190476190475,
+    50.0
+   ]
+  }
  },
  {
   "row": 1482,
@@ -1500,10 +1868,15 @@
    "value": 9.687027156167867,
    "reversed": false,
    "confidence": "Low",
-   "lower": 6.119945938408552,
-   "upper": 21.21266985435955,
+   "lower": 5.46087483734917,
+   "upper": 23.717298343187544,
    "wide": true,
    "includes_one": false,
+   "endpoint_px": 2,
+   "visual_bounds_pct": [
+    123.07692307692308,
+    154.21686746987953
+   ],
    "half_steps": [
     0.10672368134395202,
     0.12160204303938421
@@ -1513,7 +1886,35 @@
     22.53794982356112
    ]
   },
-  "blocked": "Missing direct OCR values for every bar."
+  "blocked": "Missing direct OCR values for every bar.",
+  "rounding_only": {
+   "pair": [
+    4,
+    2
+   ],
+   "data_pct": 14.238737257481105,
+   "visual_pct": 137.93103448275863,
+   "value": 9.687027156167867,
+   "reversed": false,
+   "confidence": "Low",
+   "lower": 6.119945938408552,
+   "upper": 21.21266985435955,
+   "wide": true,
+   "includes_one": false,
+   "endpoint_px": 0,
+   "visual_bounds_pct": [
+    137.93103448275863,
+    137.93103448275863
+   ],
+   "half_steps": [
+    0.10672368134395202,
+    0.12160204303938421
+   ],
+   "data_bounds_pct": [
+    6.502294875173931,
+    22.53794982356112
+   ]
+  }
  },
  {
   "row": 1535,
@@ -1609,10 +2010,15 @@
    "value": 3.145329280473752,
    "reversed": false,
    "confidence": "Low",
-   "lower": 3.145290452480548,
-   "upper": 3.145368109293495,
+   "lower": 3.0428228511620077,
+   "upper": 3.2501216974871596,
    "wide": false,
    "includes_one": false,
+   "endpoint_px": 2,
+   "visual_bounds_pct": [
+    97.27520435967303,
+    103.89972144846796
+   ],
    "half_steps": [
     0.5,
     0.5
@@ -1622,7 +2028,35 @@
     31.96873729357104
    ]
   },
-  "blocked": "Unmatched numeric text may indicate omitted bars."
+  "blocked": "Unmatched numeric text may indicate omitted bars.",
+  "rounding_only": {
+   "pair": [
+    3,
+    1
+   ],
+   "data_pct": 31.96834265065651,
+   "visual_pct": 100.5509641873278,
+   "value": 3.145329280473752,
+   "reversed": false,
+   "confidence": "Low",
+   "lower": 3.145290452480548,
+   "upper": 3.145368109293495,
+   "wide": false,
+   "includes_one": false,
+   "endpoint_px": 0,
+   "visual_bounds_pct": [
+    100.5509641873278,
+    100.5509641873278
+   ],
+   "half_steps": [
+    0.5,
+    0.5
+   ],
+   "data_bounds_pct": [
+    31.9679480090848,
+    31.96873729357104
+   ]
+  }
  },
  {
   "row": 1652,
@@ -1730,10 +2164,15 @@
    "value": 4.246449456975772,
    "reversed": false,
    "confidence": "Moderate",
-   "lower": 4.174753289473692,
-   "upper": 4.3204584040746985,
+   "lower": 4.076828755605389,
+   "upper": 4.423027182665556,
    "wide": false,
    "includes_one": false,
+   "endpoint_px": 2,
+   "visual_bounds_pct": [
+    66.81614349775784,
+    70.04538577912254
+   ],
    "half_steps": [
     0.05,
     0.05
@@ -1743,7 +2182,35 @@
     16.38924455825861
    ]
   },
-  "blocked": null
+  "blocked": null,
+  "rounding_only": {
+   "pair": [
+    4,
+    1
+   ],
+   "data_pct": 16.11253196930946,
+   "visual_pct": 68.42105263157893,
+   "value": 4.246449456975772,
+   "reversed": false,
+   "confidence": "Moderate",
+   "lower": 4.174753289473692,
+   "upper": 4.3204584040746985,
+   "wide": false,
+   "includes_one": false,
+   "endpoint_px": 0,
+   "visual_bounds_pct": [
+    68.42105263157893,
+    68.42105263157893
+   ],
+   "half_steps": [
+    0.05,
+    0.05
+   ],
+   "data_bounds_pct": [
+    15.836526181353783,
+    16.38924455825861
+   ]
+  }
  },
  {
   "row": 1694,
@@ -1814,10 +2281,15 @@
    "value": 13.75886524822695,
    "reversed": true,
    "confidence": "Low",
-   "lower": 12.235091805249022,
-   "upper": 15.696152463357514,
+   "lower": 11.74577819075952,
+   "upper": 16.28924961815955,
    "wide": true,
    "includes_one": false,
+   "endpoint_px": 2,
+   "visual_bounds_pct": [
+    -87.58620689655172,
+    -81.02189781021897
+   ],
    "half_steps": [
     0.7973698336017179,
     0.5
@@ -1827,7 +2299,35 @@
     6.897959121513075
    ]
   },
-  "blocked": "Missing direct OCR values for every bar."
+  "blocked": "Missing direct OCR values for every bar.",
+  "rounding_only": {
+   "pair": [
+    2,
+    1
+   ],
+   "data_pct": 6.134020618556701,
+   "visual_pct": -84.39716312056737,
+   "value": 13.75886524822695,
+   "reversed": true,
+   "confidence": "Low",
+   "lower": 12.235091805249022,
+   "upper": 15.696152463357514,
+   "wide": true,
+   "includes_one": false,
+   "endpoint_px": 0,
+   "visual_bounds_pct": [
+    -84.39716312056737,
+    -84.39716312056737
+   ],
+   "half_steps": [
+    0.7973698336017179,
+    0.5
+   ],
+   "data_bounds_pct": [
+    5.376933189046906,
+    6.897959121513075
+   ]
+  }
  },
  {
   "row": 1697,
@@ -2011,10 +2511,15 @@
    "value": 10.836640211640212,
    "reversed": false,
    "confidence": "Low",
-   "lower": 10.659830307788415,
-   "upper": 11.018818855568703,
+   "lower": 10.172941916448881,
+   "upper": 11.543867755417459,
    "wide": false,
    "includes_one": false,
+   "endpoint_px": 2,
+   "visual_bounds_pct": [
+    158.54922279792746,
+    174.05405405405406
+   ],
    "half_steps": [
     0.011661850682077821,
     0.005000000000000001
@@ -2024,7 +2529,35 @@
     15.585385633782622
    ]
   },
-  "blocked": "Missing direct OCR values for every bar."
+  "blocked": "Missing direct OCR values for every bar.",
+  "rounding_only": {
+   "pair": [
+    9,
+    6
+   ],
+   "data_pct": 15.331095514189808,
+   "visual_pct": 166.13756613756613,
+   "value": 10.836640211640212,
+   "reversed": false,
+   "confidence": "Low",
+   "lower": 10.659830307788415,
+   "upper": 11.018818855568703,
+   "wide": false,
+   "includes_one": false,
+   "endpoint_px": 0,
+   "visual_bounds_pct": [
+    166.13756613756613,
+    166.13756613756613
+   ],
+   "half_steps": [
+    0.011661850682077821,
+    0.005000000000000001
+   ],
+   "data_bounds_pct": [
+    15.077620234550215,
+    15.585385633782622
+   ]
+  }
  },
  {
   "row": 2325,
@@ -2051,6 +2584,11 @@
    "confidence": "Unavailable",
    "reason": "No comparable pair of measured bars."
   },
-  "blocked": "Missing direct OCR values for every bar."
+  "blocked": "Missing direct OCR values for every bar.",
+  "rounding_only": {
+   "value": null,
+   "confidence": "Unavailable",
+   "reason": "No comparable pair of measured bars."
+  }
  }
 ]

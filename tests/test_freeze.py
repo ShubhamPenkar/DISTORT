@@ -14,19 +14,31 @@ class FreezeTests(unittest.TestCase):
     def test_rounding(self):
         self.assertEqual(radius("10.00%"), 0.005)
         self.assertEqual(radius("$11,000"), 0.5)
-        f = factor(dict(values=[95, 100], lengths=[5, 10]))
+        f = factor(dict(values=[95, 100], lengths=[5, 10]), endpoint_px=0)
         self.assertAlmostEqual(f["lower"], 94.5 / 6)
         self.assertAlmostEqual(f["upper"], 95.5 / 4)
         self.assertTrue(f["wide"])
         self.assertTrue(factor(dict(values=[1, 100], lengths=[1, 100]))["includes_one"])
         self.assertIsNotNone(factor(dict(values=[1, 1000], lengths=[1, 500]))["value"])
         self.assertIsNone(factor(dict(values=[4, 4.3], lengths=[10, 20]))["upper"])
-        f = factor(dict(values=[1000, 1001], lengths=[30, 60], rounding=[0.005, 0.005]))
+        f = factor(dict(values=[1000, 1001], lengths=[30, 60], rounding=[0.005, 0.005]), endpoint_px=0)
         self.assertFalse(f["wide"])
         self.assertLess(f["upper"], 1100)
         f = factor(dict(values=[95, 100], lengths=[5, 10]), (1, 0))
         self.assertLess(f["lower"], f["value"])
         self.assertGreater(f["upper"], f["value"])
+
+    def test_pixels(self):
+        g = dict(values=[10, 20], lengths=[10, 20], rounding=[0, 0])
+        f = factor(g)
+        self.assertAlmostEqual(f["lower"], 16 / 14 - 1)
+        self.assertAlmostEqual(f["upper"], 24 / 6 - 1)
+        self.assertTrue(f["includes_one"] and f["wide"])
+        g["lengths"] = [4, 4]
+        f = factor(g)
+        self.assertEqual(f["lower"], 0)
+        self.assertIsNone(f["upper"])
+        json.dumps(f, allow_nan=False)
 
     def test_gap(self):
         im = Image.new("RGB", (400, 240))
