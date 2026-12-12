@@ -1,5 +1,6 @@
 from extract import ROOT, RapidOCR, extract
-from audit_view import audit,annotated,corrected,unsafe_reference
+from audit_view import audit,annotated,corrected
+from uncertainty import factor,interval_text,manual_radius
 import streamlit as st
 from PIL import Image
 from io import BytesIO
@@ -108,7 +109,10 @@ with right:
     if lf['value'] is None:
         st.info('Lie factor unavailable. '+lf['reason'])
     else:
-        st.metric("Tufte’s lie factor",f"{lf['value']:.2f}×")
+        st.metric("Tufte’s lie factor",interval_text(lf))
+        st.caption(f"Nominal {lf['value']:.2f}× · Rounding bounds only. Pixel lengths held fixed.")
+        if lf['wide']:st.caption("Low confidence · The interval is unbounded or wider than 25% of the nominal factor.")
+        if lf['includes_one']:st.caption("Low confidence · Proportional change (1×) is possible.")
         st.caption(f"Confidence · {lf['confidence']}   |   Bar {lf['pair'][0]} to {lf['pair'][1]}   |   Visual {lf['visual_pct']:+.2f}% / data {lf['data_pct']:+.2f}%. Absolute ratio using the smallest and largest measured values.")
         if lf['reversed']:st.warning('Visual and data changes run in opposite directions.')
     if analysis['blocked']:st.info('Reconstruction withheld. '+analysis['blocked'])
@@ -148,12 +152,17 @@ st.subheader(f'03   Compare bar {a+1} with bar {b+1}')
 c,d,e=st.columns(3)
 c.metric('Change in value',f'{actual:+.2f}%')
 d.metric('Change in length',f'{shown:+.2f}%')
-guard=unsafe_reference([vals[a],vals[b]])
-ratio=shown/actual if not guard and abs(actual)>=1 else None
-e.metric('Selected pair factor',f'{ratio:.2f}×' if ratio is not None and ratio>=0 else '—')
+changed=manual or source=='Edited measurements'
+selection=dict(values=vals,lengths=lens,rounding=[manual_radius(v) for v in vals]) if changed else g
+selected=factor(selection,(a,b))
+if not changed and not analysis['blocked'] and selected['value'] is not None and not selected['wide'] and not selected['includes_one']:
+    selected['confidence']='Moderate'
+ratio=selected['value']
+e.metric('Selected pair factor',interval_text(selected))
+if changed:st.caption('Manual or edited values use the precision of the parsed numbers. Trailing zeros may be lost. Lengths are held fixed.')
+if ratio is None:st.info(selected['reason'])
+else:st.caption(f"Nominal {ratio:.2f}× · {selected['confidence']} confidence · Rounding bounds only")
 if shown*actual<0:st.error('The changes point in opposite directions. Check bar assignments and labels.')
-elif guard:st.info(guard)
-elif ratio is None:st.info('The value change is below 1%. A ratio would be unstable.')
 elif abs(shown-actual)>5:st.warning(f'The changes differ by {abs(shown-actual):.1f} percentage points. Verify the baseline and values before sharing.')
 else:st.write('The two changes are within five percentage points. Other chart issues may still exist.')
 if manual:
@@ -167,8 +176,8 @@ if not analysis['blocked']:
         st.image(corrected_png,use_container_width=True)
         st.download_button('Save zero-based chart',corrected_png,'corrected-'+sha[:10]+'.png','image/png')
     else:st.caption('Reconstruction withheld until you confirm every bar and label.')
-st.caption('The 1% and 5-point cutoffs are display heuristics. A discrepancy alone does not establish deceptive intent.')
+st.caption('The 5-point cutoff is a display heuristic. A discrepancy alone does not establish deceptive intent.')
 reviewed=st.checkbox('I checked the bars, units and values against the original.',key=repr((sha,vals,lens,a,b,manual)))
 if reviewed:
-    report=dict(original_lie_factor=lf,original_measured_bars=analysis['measured_bars'],original_baseline_px=analysis['baseline'],original_zero_px=analysis['zero'],reconstructed=bool(corrected_png),version='0.8-rule',ocr_retry=g.get('ocr_retry') if g else None,configuration='C' if use_geometry else 'B',matching=None if manual else g.get('matching'),printed_fit=fit_result,image_sha256=sha,source=source,selection='Outlined bars only, source bars may be skipped' if not manual else 'Entered pair',image_size=list(im.size),values=vals,lengths=lens,length_unit='chart units' if manual else 'pixels',unit=unit,baseline=base if manual else g['base'],bars_xywh=None if manual else g['bars'],pair=[a+1,b+1],actual_percent=actual,length_percent=shown,axis_ticks=ticks,axis_check=verdict)
+    report=dict(original_lie_factor=lf,selected_lie_factor=selected,original_measured_bars=analysis['measured_bars'],original_baseline_px=analysis['baseline'],original_zero_px=analysis['zero'],reconstructed=bool(corrected_png),version='0.9-rc1',ocr_retry=g.get('ocr_retry') if g else None,configuration='C' if use_geometry else 'B',matching=None if manual else g.get('matching'),printed_fit=fit_result,image_sha256=sha,source=source,selection='Outlined bars only, source bars may be skipped' if not manual else 'Entered pair',image_size=list(im.size),values=vals,lengths=lens,length_unit='chart units' if manual else 'pixels',unit=unit,baseline=base if manual else g['base'],bars_xywh=None if manual else g['bars'],pair=[a+1,b+1],actual_percent=actual,length_percent=shown,axis_ticks=ticks,axis_check=verdict)
     st.download_button('Save audit JSON',json.dumps(report,indent=2),'distort-'+sha[:10]+'.json','application/json')

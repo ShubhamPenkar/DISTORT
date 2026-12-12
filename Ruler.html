@@ -23,7 +23,18 @@ function calc(x,y,l,m){
  if(![x,y,l,m].every(v=>Number.isFinite(v)&&v>0))return null
  const actual=100*(y/x-1),visual=100*(m/l-1)
  if(!Number.isFinite(actual)||!Number.isFinite(visual))return null
- return [actual,visual,Math.abs(actual)<1||actual*visual<0?null:visual/actual]
+ return [actual,visual,actual===0?null:Math.abs(visual/actual)]
+}
+function bounds(x,y,w){
+ const half=s=>{let [n,e]=String(s).toLowerCase().split('e');return .5*10**(Number(e||0)-(n.split('.')[1]||'').length)}
+ const dx=half(x),dy=half(y)
+ x=Number(x);y=Number(y)
+ if(x<=dx||y<=dy)return 'Unavailable'
+ const a=(y-dy)/(x+dx)-1,b=(y+dy)/(x-dx)-1
+ const lo=Math.abs(w/100)/Math.max(Math.abs(a),Math.abs(b))
+ const hi=w===0?0:(a<=0&&b>=0?Infinity:Math.abs(w/100)/Math.min(Math.abs(a),Math.abs(b)))
+ return (Math.floor(lo*100)/100).toFixed(2)+'–'+(Number.isFinite(hi)?(Math.ceil(hi*100)/100).toFixed(2):'∞')+'× · Low confidence'
+
 }
 function render(){
  let W=c.width,H=c.height,k=Math.max(W,H)/800,v=dir.selectedIndex===0
@@ -43,9 +54,9 @@ function render(){
  if((z-p)*(z-q)<=0){el('metrics').textContent='Pick both ends on the same side of the baseline.';return}
  const result=calc(+a.value,+b.value,l,m)
  if(!result)return
- let [u,w,f]=result,fmt=n=>(n>0?'+':'')+n.toFixed(1)+'%',factor=f===null?'Unavailable':f.toFixed(2)+'×'
+ let [u,w,f]=result,fmt=n=>(n>0?'+':'')+n.toFixed(1)+'%',factor=f===null?'Unavailable':bounds(a.value,b.value,w)+' (nominal '+f.toFixed(2)+'×)'
  summary='A → B    Values '+fmt(u)+'     Lengths '+fmt(w)+'     Factor '+factor
- el('metrics').innerHTML='Value change<b>'+fmt(u)+'</b>Length change · '+l+' to '+m+' px<b>'+fmt(w)+'</b>Geometric factor<b>'+factor+'</b><small>'+(u*w<0?'Opposite directions. Check both values.':Math.abs(u)<1?'Ratio suppressed for changes below 1%.':'Relative length change divided by relative value change.')+'</small>'
+ el('metrics').innerHTML='Value change<b>'+fmt(u)+'</b>Length change · '+l+' to '+m+' px<b>'+fmt(w)+'</b>Geometric factor<b>'+factor+'</b><small>'+(u*w<0?'Opposite directions. Check both values.':'Rounding interval from entered digits. Lengths held fixed.')+'</small>'
  save.disabled=false
 }
 function start(){

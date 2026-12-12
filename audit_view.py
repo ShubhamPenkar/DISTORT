@@ -14,51 +14,14 @@ from evidence import font
 LIMITS = json.loads((Path(__file__).parent / "pilot/noise-thresholds.json").read_text())
 
 
-def unsafe_reference(values):
-    """Scale-invariant display guard. Independent of detector thresholds."""
-    lo, hi = min(values), max(values)
-    if lo < 0 < hi:
-        return "Mixed signs make the relative comparison ambiguous."
-    if lo <= 0:
-        return "A positive reference is required."
-    if lo <= 0.01 * hi:
-        return "Smallest value is at most 1% of the largest. Relative effects are unstable."
-    return None
-
-
-def factor(g):
-    if not g:
-        return dict(
-            value=None,
-            confidence="Unavailable",
-            reason="No comparable pair of measured bars.",
-        )
-    v, l = g["values"], g["lengths"]
-    reason = unsafe_reference(v)
-    if reason:
-        return dict(value=None, confidence="Unavailable", reason=reason)
-    a, b = int(np.argmin(v)), int(np.argmax(v))
-    if v[a] <= 0 or v[a] == v[b] or l[a] <= 0:
-        return dict(
-            value=None,
-            confidence="Unavailable",
-            reason="A positive reference and unequal data values are required.",
-        )
-    data = v[b] / v[a] - 1
-    visual = l[b] / l[a] - 1
-    return dict(
-        pair=[a + 1, b + 1],
-        data_pct=100 * data,
-        visual_pct=100 * visual,
-        value=abs(visual / data),
-        reversed=visual < 0,
-        confidence="Low",
-    )
+from uncertainty import attach_precision, factor
 
 
 def gate(im, boxes, g, ticks, trace):
     if not g or g["source"] != "Printed labels":
         return "Missing direct OCR values for every bar."
+    if g.get("partial"):
+        return "Partial extraction. One unreadable label was omitted."
     if g.get("ocr_retry"):
         return "Recovered OCR is provisional. Verify the values manually."
     if g.get("inferred_percent"):
@@ -265,6 +228,12 @@ def audit(im, d, experimental=False, engine=None):
         if status == "review" and not prior:
             f = recovered
             strip = {}
+    if experimental and status == "review" and not f:
+        from partial_labels import partial_endpoints
+
+        partial, partial_fit = partial_endpoints(im, boxes, LIMITS)
+        if partial:
+            g, f, strip = partial, partial_fit, {}
     if f and f["flag"]:
         status = "geometry flag"
         if strip:
@@ -288,8 +257,14 @@ def audit(im, d, experimental=False, engine=None):
     if g and len(g["bars"]) < 2:
         g = None
     reason = gate(im, boxes, g, ticks, trace)
+    attach_precision(g, boxes, trace)
     lf = factor(g)
-    if lf["value"] is not None and not reason and lf["data_pct"] >= 1:
+    if (
+        lf["value"] is not None
+        and not reason
+        and not lf["wide"]
+        and not lf["includes_one"]
+    ):
         lf["confidence"] = "Moderate"
     return dict(
         status=status,

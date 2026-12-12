@@ -1,5 +1,7 @@
 # Independent evaluation · draft
 
+[Proposed release-candidate tags and challenge-set timeline](freeze.md)
+
 1. **Freeze first.** Lock the commit, dependencies, OCR settings, eligibility, thresholds, exclusions and scoring. B is primary and C secondary. Keep Misviz test sealed until the one final run. Exclude all previously inspected graphics, Pew 50 articles and development story families from the external sample.
 2. **Recruit genuine positives.** Target 30 independently verified nonzero baselines across at least three broadcasters (for example CNN, NBC and Fox News) and two independently maintained collections, the [Vanderbilt Television News Archive](https://blog.tvnews.vanderbilt.edu/) and [Internet Archive TV News](https://archive.org/details/tv). Seek ten per broadcaster. Use broadcaster originals to verify provenance. Watchdog examples can point to leads but do not qualify without the original broadcast. Count rebroadcasts and copies across archives once. Exclude the previously examined tax-rate example.
 3. **Match controls.** For each positive randomly select one verified zero-origin bar chart from the same broadcaster and calendar quarter, preferably the same program, orientation and format, from a different story. Fix seed 20261212 before sampling. Report unpaired positives and shortfalls separately. Never substitute a different outlet or historical period. This enriched sample does not estimate prevalence.

@@ -15,9 +15,7 @@ for i in [259, 1623, 2507, 201]:
         assert any("lie factor" in m.label for m in a.metric)
         assert any(b.label == "Save evidence PNG" for b in a.get("download_button"))
     if i == 201:
-        assert a.metric[-1].value.startswith("12.62") or a.metric[-1].value.startswith(
-            "12.63"
-        )
+        assert "–" in a.metric[-1].value
         next(
             c for c in a.checkbox if c.label.startswith("Use a known baseline")
         ).check().run()
@@ -36,11 +34,9 @@ for i in [259, 1623, 2507, 201]:
         b.label == "Save audit JSON" for b in a.get("download_button")
     )
     assert len(a.get("file_uploader")) == 1
-    assert a.metric[-1].value.startswith(
-        {259: "7.15", 1623: "1.88", 2507: "1.01", 201: "49.00"}[i]
-    )
-
-
+    assert "–" in a.metric[-1].value
+    expected = {259: "7.15", 1623: "1.88", 2507: "1.01", 201: "49.00"}[i]
+    assert any("Nominal " + expected in c.value for c in a.caption)
 a.sidebar.toggle[0].set_value(True).run()
 assert not a.exception and len(a.get("iframe")) == 1
 print("Embedded ruler loaded")

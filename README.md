@@ -1,5 +1,7 @@
 # DISTORT
 
+[Proposed B and C freeze](pilot/freeze.md) · [Positive miss audit and recall](pilot/misses.md) · [Lie-factor intervals](pilot/evidence.md)
+
 [OCR recovery and eligible coverage](pilot/ocr.md)
 
 **Pew 42 is a development set.** Matching was adjusted after inspecting its unresolved charts. The 0/27 fitted false-positive result is in-sample. Reserve all 50 pilot articles from independent evaluation.

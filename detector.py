@@ -12,7 +12,7 @@ def infer(size,boxes,trace=None):
         right=max(z[0] for z in box)
         y=sum(z[1] for z in box)/4
         if right<.35*w:
-            points.append((y,right,float(match[1].replace(',','')),match[2]))
+            points.append((y,right,float(match[1].replace(',','')),match[2],0.5*10**(-len(match[1].partition(".")[2]))))
     best=[]
     for a,b in itertools.combinations(sorted(points),2):
         if b[0]-a[0]<.22*h or a[2]<=b[2] or a[3]!=b[3]:continue
@@ -22,12 +22,13 @@ def infer(size,boxes,trace=None):
         if b in ticks and len(set(p[2] for p in ticks))>=3 and len(ticks)>len(best):
             best=ticks
             origin=zero
+            anchors=[(t[2],t[4]) for t in (a,b)]
     if not best:return 'review',[]
     values=sorted(set(p[2] for p in best))
     if 0 in values:return 'zero visible',values
     if min(values)>0 and origin>h*1.02:
         if trace is not None:
-            trace.update(zero=origin,step=(best[0][0]-origin)/best[0][2])
+            trace.update(anchors=anchors,zero=origin,step=(best[0][0]-origin)/best[0][2])
         return 'flag',values
     return 'review',values
 
@@ -90,7 +91,7 @@ def horizontal_axis(size,boxes,trace=None):
         # Require a fourth distinct inlier before raising a horizontal warning.
         if decision=='flag' and len(ticks)>=4:
             if trace is not None:
-                trace.update(zero=w-local['zero'],step=-local['step'])
+                trace.update(anchors=local['anchors'],zero=w-local['zero'],step=-local['step'])
             return 'horizontal flag',ticks
         if decision=='zero visible':return 'zero visible',ticks
     return 'review',[]

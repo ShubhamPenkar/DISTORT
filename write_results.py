@@ -54,6 +54,8 @@ out = """# Pilot results · confusion counts and uncertainty
 
 [Study design](README.md) · [Raw predictions](predictions.json) · [Unrounded statistics](statistics.json)
 
+**[Candidate replay](misses.md)** · B remained at 13/22 recall. C moved from 15/22 to 16/22 after a partial extraction on 158. This validation-informed change left false positives unchanged. [Rounding report](evidence.md) and [proposed freeze](freeze.md).
+
 **[OCR recovery](ocr.md)** · Eligible Misviz validation coverage rose from 20/60 to 24/60. Pew 42 is a development set. Both the 0/27 and 0/32 fitted false-positive estimates are in-sample. No warning decisions changed.
 
 **[Matching pilot](matching.md)** · B recorded 89 TN, 1 FP, 9 FN and 13 TP. C recorded 88 TN, 2 FP, 7 FN and 15 TP. Matching development used the Pew diagnostics. Treat those results as exploratory.

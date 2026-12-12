@@ -197,4 +197,20 @@ def recover_fit(im, boxes, g, prior, engine, limits):
     result = printed(im, candidate, updated, limits=limits)
     if not result:
         return g, None, info
+    from uncertainty import attach_precision
+
+    attach_precision(updated, candidate, {})
+    if info["currency_millions"] and "rounding" in updated:
+        # Preserve original precision when billions are expressed in millions.
+        from uncertainty import radius
+
+        for j, v in enumerate(updated["values"]):
+            matches = [
+                radius(t) * 1000
+                for p, t, c in boxes
+                for X, Y, n, u in numbers([(p, t, c)])
+                if u.lower().endswith("b") and abs(n * 1000 - v) < 1e-8
+            ]
+            if matches:
+                updated["rounding"][j] = max(matches)
     return dict(updated, ocr_retry=info), result, info

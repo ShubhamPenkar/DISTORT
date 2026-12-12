@@ -100,4 +100,10 @@ def candidate(im,boxes,contrast):
     if abs(base)<abs(m)*max(3,.01*h):base=0.
     if base<0 or abs(bottom-max(p[1] for p in best))>.055*h:return None
     vals=[round(float(base-m*l),3) for l in lengths]
-    return dict(direction=d,bars=g,values=vals,lengths=lengths,unit=best[0][3],source='Axis estimate',base=round(base,3))
+    # Propagate the printed tick precision through the linear least-squares fit.
+    from uncertainty import radius
+    radii={num:radius(t) for p,t,score in boxes for num in numbers([(p,t,score)])}
+    design=np.array([[p[1],1] for p in best])
+    weights=np.array([[bottom-l,1] for l in lengths]) @ np.linalg.pinv(design)
+    bounds=(np.abs(weights) @ [radii[p] for p in best]).tolist()
+    return dict(direction=d,bars=g,values=vals,lengths=lengths,unit=best[0][3],source='Axis estimate',base=round(base,3),rounding=bounds,precision_source='tick envelope')

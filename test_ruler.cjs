@@ -7,6 +7,8 @@ vm.runInNewContext(html.split('<script>')[1].split('</script>')[0],{document,Ima
 const click=(x,y)=>nodes.plot.onclick({clientX:x,clientY:y})
 click(100,400);click(270,300);click(610,100)
 assert.match(nodes.metrics.innerHTML,/49.00×/)
+assert.match(nodes.metrics.innerHTML,/Low confidence/)
+assert.match(nodes.metrics.innerHTML,/38[.]99.*65[.]67/)
 assert.equal(nodes.save.disabled,false);nodes.save.onclick()
 nodes.undo.onclick();assert.equal(nodes.save.disabled,true)
 nodes.dir.selectedIndex=1;nodes.dir.onchange()

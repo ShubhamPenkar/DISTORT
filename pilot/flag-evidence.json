@@ -43,7 +43,12 @@
    ],
    "unit": "",
    "source": "Axis estimate",
-   "base": 0.381
+   "base": 0.381,
+   "rounding": [
+    0.02993757406526821,
+    0.02372725410330956
+   ],
+   "precision_source": "tick envelope"
   },
   "measured_bars": [
    [
@@ -71,7 +76,19 @@
    "visual_pct": 986.6666666666667,
    "value": 19.782666666666675,
    "reversed": false,
-   "confidence": "Low"
+   "confidence": "Low",
+   "lower": 14.674578470559082,
+   "upper": 28.637286498105865,
+   "wide": true,
+   "includes_one": false,
+   "half_steps": [
+    0.02372725410330956,
+    0.02993757406526821
+   ],
+   "data_bounds_pct": [
+    34.45391611149775,
+    67.2364571593092
+   ]
   },
   "blocked": "Missing direct OCR values for every bar."
  },
@@ -128,7 +145,14 @@
    ],
    "base": 6086.096938775511,
    "unit": "",
-   "source": "Axis estimate"
+   "source": "Axis estimate",
+   "rounding": [
+    0.5,
+    0.5003188775510201,
+    0.6278698979591832,
+    1.05516581632653
+   ],
+   "precision_source": "tick envelope"
   },
   "measured_bars": [
    [
@@ -168,7 +192,19 @@
    "visual_pct": 418.1034482758621,
    "value": 14.750240453120544,
    "reversed": false,
-   "confidence": "Low"
+   "confidence": "Low",
+   "lower": 14.735484942932846,
+   "upper": 14.765020764651654,
+   "wide": false,
+   "includes_one": false,
+   "half_steps": [
+    1.05516581632653,
+    0.5
+   ],
+   "data_bounds_pct": [
+    28.31715951777236,
+    28.373918462478898
+   ]
   },
   "blocked": "Missing direct OCR values for every bar."
  },
@@ -219,7 +255,18 @@
    ],
    "unit": "m",
    "source": "Printed labels",
-   "base": null
+   "base": null,
+   "display_labels": [
+    "208m",
+    "198m",
+    "194m"
+   ],
+   "rounding": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "precision_source": "printed"
   },
   "measured_bars": [
    [
@@ -253,9 +300,169 @@
    "visual_pct": 155.7142857142857,
    "value": 21.57755102040817,
    "reversed": false,
-   "confidence": "Moderate"
+   "confidence": "Moderate",
+   "lower": 20.087142857142876,
+   "upper": 23.297252747252745,
+   "wide": false,
+   "includes_one": false,
+   "half_steps": [
+    0.5,
+    0.5
+   ],
+   "data_bounds_pct": [
+    6.683804627249357,
+    7.751937984496116
+   ]
   },
   "blocked": null
+ },
+ {
+  "row": 158,
+  "status": "geometry flag",
+  "ticks": [],
+  "fit": {
+   "n": 5,
+   "within": true,
+   "r2": 0.9999310591655132,
+   "zero_offset_px": 2184.6420726847014,
+   "baseline": 70.03808647567868,
+   "fraction": 11.498116172024744,
+   "flag": true
+  },
+  "group": {
+   "direction": "horizontal",
+   "bars": [
+    [
+     12,
+     108,
+     190,
+     10
+    ],
+    [
+     12,
+     168,
+     58,
+     10
+    ],
+    [
+     13,
+     198,
+     31,
+     9
+    ],
+    [
+     13,
+     228,
+     29,
+     9
+    ],
+    [
+     12,
+     258,
+     22,
+     10
+    ]
+   ],
+   "values": [
+    76.13,
+    71.89,
+    71.02,
+    71.0,
+    70.73
+   ],
+   "lengths": [
+    190,
+    58,
+    31,
+    29,
+    22
+   ],
+   "unit": "%",
+   "source": "Printed labels",
+   "base": null,
+   "partial": true,
+   "matching": "partial tip labels",
+   "excluded_bar": [
+    13,
+    138,
+    105,
+    9
+   ],
+   "display_labels": [
+    "76.13%",
+    "71.89%",
+    "71.02%",
+    "71%",
+    "70.73%"
+   ],
+   "rounding": [
+    0.005,
+    0.005,
+    0.005,
+    0.5,
+    0.005
+   ],
+   "precision_source": "printed"
+  },
+  "measured_bars": [
+   [
+    12,
+    108,
+    190,
+    10
+   ],
+   [
+    12,
+    168,
+    58,
+    10
+   ],
+   [
+    13,
+    198,
+    31,
+    9
+   ],
+   [
+    13,
+    228,
+    29,
+    9
+   ],
+   [
+    12,
+    258,
+    22,
+    10
+   ]
+  ],
+  "baseline": 12,
+  "zero": -2172.6420726847014,
+  "horizontal": true,
+  "lie_factor": {
+   "pair": [
+    5,
+    1
+   ],
+   "data_pct": 7.634667043687249,
+   "visual_pct": 763.6363636363636,
+   "value": 100.0222222222224,
+   "reversed": false,
+   "confidence": "Low",
+   "lower": 99.83028062510536,
+   "upper": 100.21487603305798,
+   "wide": false,
+   "includes_one": false,
+   "half_steps": [
+    0.005,
+    0.005
+   ],
+   "data_bounds_pct": [
+    7.619990103908947,
+    7.649346058677953
+   ]
+  },
+  "blocked": "Partial extraction. One unreadable label was omitted."
  },
  {
   "row": 299,
@@ -315,7 +522,20 @@
    ],
    "unit": "",
    "source": "Printed labels",
-   "base": null
+   "base": null,
+   "display_labels": [
+    "4",
+    "4.1",
+    "4.2",
+    "4.3"
+   ],
+   "rounding": [
+    0.5,
+    0.05,
+    0.05,
+    0.05
+   ],
+   "precision_source": "printed"
   },
   "measured_bars": [
    [
@@ -355,7 +575,19 @@
    "visual_pct": 198.4848484848485,
    "value": 26.46464646464648,
    "reversed": false,
-   "confidence": "Low"
+   "confidence": "Low",
+   "lower": 8.172905525846708,
+   "upper": null,
+   "wide": true,
+   "includes_one": false,
+   "half_steps": [
+    0.5,
+    0.05
+   ],
+   "data_bounds_pct": [
+    -5.555555555555558,
+    24.285714285714267
+   ]
   },
   "blocked": "Unmatched numeric text may indicate omitted bars."
  },
@@ -404,7 +636,18 @@
    ],
    "unit": "",
    "source": "Printed labels",
-   "base": null
+   "base": null,
+   "display_labels": [
+    "165,244",
+    "170,223",
+    "192,298"
+   ],
+   "rounding": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "precision_source": "printed"
   },
   "measured_bars": [
    [
@@ -438,7 +681,19 @@
    "visual_pct": 372.22222222222223,
    "value": 22.735081277773684,
    "reversed": false,
-   "confidence": "Low"
+   "confidence": "Low",
+   "lower": 22.734172159592614,
+   "upper": 22.735990463164907,
+   "wide": false,
+   "includes_one": false,
+   "half_steps": [
+    0.5,
+    0.5
+   ],
+   "data_bounds_pct": [
+    16.371497992368877,
+    16.372807402409162
+   ]
   },
   "blocked": "Bar endpoints disagree with the tick calibration."
  },
@@ -489,7 +744,18 @@
    ],
    "unit": "",
    "source": "Printed labels",
-   "base": null
+   "base": null,
+   "display_labels": [
+    "40.62",
+    "71.41",
+    "80.73"
+   ],
+   "rounding": [
+    0.005,
+    0.005,
+    0.005
+   ],
+   "precision_source": "printed"
   },
   "measured_bars": [
    [
@@ -523,7 +789,19 @@
    "visual_pct": 184.375,
    "value": 1.8671933433059085,
    "reversed": false,
-   "confidence": "Low"
+   "confidence": "Low",
+   "lower": 1.8664981617647054,
+   "upper": 1.8678888715710722,
+   "wide": false,
+   "includes_one": false,
+   "half_steps": [
+    0.005,
+    0.005
+   ],
+   "data_bounds_pct": [
+    98.70769230769231,
+    98.78123845869754
+   ]
   },
   "blocked": "Unmatched numeric text may indicate omitted bars."
  },
@@ -618,7 +896,22 @@
    ],
    "unit": "%",
    "source": "Printed labels",
-   "base": null
+   "base": null,
+   "display_labels": [
+    "94%",
+    "83%",
+    "94%",
+    "95%",
+    "96%"
+   ],
+   "rounding": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "precision_source": "printed"
   },
   "measured_bars": [
    [
@@ -664,7 +957,19 @@
    "visual_pct": 99.57446808510639,
    "value": 6.357446808510641,
    "reversed": false,
-   "confidence": "Low"
+   "confidence": "Low",
+   "lower": 5.867781155015199,
+   "upper": 6.928723404255319,
+   "wide": false,
+   "includes_one": false,
+   "half_steps": [
+    0.5,
+    0.5
+   ],
+   "data_bounds_pct": [
+    14.371257485029943,
+    16.96969696969697
+   ]
   },
   "blocked": "A matched value has OCR confidence below 90%."
  },
@@ -743,7 +1048,16 @@
    ],
    "unit": "",
    "source": "Axis estimate",
-   "base": 52332210.484
+   "base": 52332210.484,
+   "rounding": [
+    0.6364308333003996,
+    0.4999999999999999,
+    0.4999999999999999,
+    0.4999999999999999,
+    0.4999999999999999,
+    0.4999999999999999
+   ],
+   "precision_source": "tick envelope"
   },
   "measured_bars": [
    [
@@ -795,7 +1109,19 @@
    "visual_pct": 152.27272727272728,
    "value": 8.691784893843225,
    "reversed": false,
-   "confidence": "Low"
+   "confidence": "Low",
+   "lower": 8.691783866925375,
+   "upper": 8.691785920761308,
+   "wide": false,
+   "includes_one": false,
+   "half_steps": [
+    0.4999999999999999,
+    0.6364308333003996
+   ],
+   "data_bounds_pct": [
+    17.519152986615417,
+    17.519157126325567
+   ]
   },
   "blocked": "Missing direct OCR values for every bar."
  },
@@ -836,7 +1162,12 @@
    ],
    "base": 2385.328980411853,
    "unit": "",
-   "source": "Axis estimate"
+   "source": "Axis estimate",
+   "rounding": [
+    0.6454461744516993,
+    0.5481918633852318
+   ],
+   "precision_source": "tick envelope"
   },
   "measured_bars": [
    [
@@ -864,7 +1195,19 @@
    "visual_pct": 131.7016317016317,
    "value": 14.183241987571854,
    "reversed": false,
-   "confidence": "Low"
+   "confidence": "Low",
+   "lower": 14.109135502192157,
+   "upper": 14.258093261749321,
+   "wide": false,
+   "includes_one": false,
+   "half_steps": [
+    0.6454461744516993,
+    0.5481918633852318
+   ],
+   "data_bounds_pct": [
+    9.236973646045099,
+    9.3344933629115
+   ]
   },
   "blocked": "Missing direct OCR values for every bar."
  },
@@ -952,7 +1295,28 @@
    ],
    "unit": "",
    "source": "Printed labels",
-   "base": null
+   "base": null,
+   "display_labels": [
+    "14.2",
+    "13.5",
+    "12.9",
+    "12.9",
+    "12.3",
+    "12.2",
+    "11.3",
+    "10"
+   ],
+   "rounding": [
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.5
+   ],
+   "precision_source": "printed"
   },
   "measured_bars": [
    [
@@ -1016,7 +1380,19 @@
    "visual_pct": 134.48275862068962,
    "value": 3.2019704433497536,
    "reversed": false,
-   "confidence": "Low"
+   "confidence": "Low",
+   "lower": 2.6896551724137927,
+   "upper": 3.8686820973075116,
+   "wide": true,
+   "includes_one": false,
+   "half_steps": [
+    0.5,
+    0.05
+   ],
+   "data_bounds_pct": [
+    34.76190476190475,
+    50.0
+   ]
   },
   "blocked": "Bar endpoints disagree with the tick calibration."
  },
@@ -1076,7 +1452,14 @@
    ],
    "unit": "",
    "source": "Axis estimate",
-   "base": 2.727
+   "base": 2.727,
+   "rounding": [
+    0.09972777226404593,
+    0.12160204303938421,
+    0.10092687177749268,
+    0.10672368134395202
+   ],
+   "precision_source": "tick envelope"
   },
   "measured_bars": [
    [
@@ -1116,7 +1499,19 @@
    "visual_pct": 137.93103448275863,
    "value": 9.687027156167867,
    "reversed": false,
-   "confidence": "Low"
+   "confidence": "Low",
+   "lower": 6.119945938408552,
+   "upper": 21.21266985435955,
+   "wide": true,
+   "includes_one": false,
+   "half_steps": [
+    0.10672368134395202,
+    0.12160204303938421
+   ],
+   "data_bounds_pct": [
+    6.502294875173931,
+    22.53794982356112
+   ]
   },
   "blocked": "Missing direct OCR values for every bar."
  },
@@ -1168,7 +1563,18 @@
    "unit": "",
    "source": "Printed labels",
    "base": null,
-   "matching": "color channel"
+   "matching": "color channel",
+   "display_labels": [
+    "387851",
+    "298659",
+    "293897"
+   ],
+   "rounding": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "precision_source": "printed"
   },
   "measured_bars": [
    [
@@ -1202,7 +1608,19 @@
    "visual_pct": 100.5509641873278,
    "value": 3.145329280473752,
    "reversed": false,
-   "confidence": "Low"
+   "confidence": "Low",
+   "lower": 3.145290452480548,
+   "upper": 3.145368109293495,
+   "wide": false,
+   "includes_one": false,
+   "half_steps": [
+    0.5,
+    0.5
+   ],
+   "data_bounds_pct": [
+    31.9679480090848,
+    31.96873729357104
+   ]
   },
   "blocked": "Unmatched numeric text may indicate omitted bars."
  },
@@ -1258,7 +1676,20 @@
    ],
    "unit": "",
    "source": "Printed labels",
-   "base": null
+   "base": null,
+   "display_labels": [
+    "45.4",
+    "40.9",
+    "40.4",
+    "39.1"
+   ],
+   "rounding": [
+    0.05,
+    0.05,
+    0.05,
+    0.05
+   ],
+   "precision_source": "printed"
   },
   "measured_bars": [
    [
@@ -1298,7 +1729,19 @@
    "visual_pct": 68.42105263157893,
    "value": 4.246449456975772,
    "reversed": false,
-   "confidence": "Moderate"
+   "confidence": "Moderate",
+   "lower": 4.174753289473692,
+   "upper": 4.3204584040746985,
+   "wide": false,
+   "includes_one": false,
+   "half_steps": [
+    0.05,
+    0.05
+   ],
+   "data_bounds_pct": [
+    15.836526181353783,
+    16.38924455825861
+   ]
   },
   "blocked": null
  },
@@ -1337,7 +1780,12 @@
    ],
    "base": 189.89264626945786,
    "unit": "",
-   "source": "Axis estimate"
+   "source": "Axis estimate",
+   "rounding": [
+    0.5,
+    0.7973698336017179
+   ],
+   "precision_source": "tick envelope"
   },
   "measured_bars": [
    [
@@ -1365,7 +1813,19 @@
    "visual_pct": -84.39716312056737,
    "value": 13.75886524822695,
    "reversed": true,
-   "confidence": "Low"
+   "confidence": "Low",
+   "lower": 12.235091805249022,
+   "upper": 15.696152463357514,
+   "wide": true,
+   "includes_one": false,
+   "half_steps": [
+    0.7973698336017179,
+    0.5
+   ],
+   "data_bounds_pct": [
+    5.376933189046906,
+    6.897959121513075
+   ]
   },
   "blocked": "Missing direct OCR values for every bar."
  },
@@ -1468,7 +1928,19 @@
    ],
    "base": 6.596451851354075,
    "unit": "",
-   "source": "Axis estimate"
+   "source": "Axis estimate",
+   "rounding": [
+    0.005,
+    0.005,
+    0.005,
+    0.005,
+    0.005,
+    0.005000000000000001,
+    0.005,
+    0.005,
+    0.011661850682077821
+   ],
+   "precision_source": "tick envelope"
   },
   "measured_bars": [
    [
@@ -1538,7 +2010,19 @@
    "visual_pct": 166.13756613756613,
    "value": 10.836640211640212,
    "reversed": false,
-   "confidence": "Low"
+   "confidence": "Low",
+   "lower": 10.659830307788415,
+   "upper": 11.018818855568703,
+   "wide": false,
+   "includes_one": false,
+   "half_steps": [
+    0.011661850682077821,
+    0.005000000000000001
+   ],
+   "data_bounds_pct": [
+    15.077620234550215,
+    15.585385633782622
+   ]
   },
   "blocked": "Missing direct OCR values for every bar."
  },
