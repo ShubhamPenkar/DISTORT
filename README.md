@@ -2,8 +2,8 @@
 
 ## Roadmap
 
-- Core truncation detection — in progress pending Pew and noisy calibration checks.
-- Visual evidence and guarded reconstruction — queued.
+- Core truncation detection — pilot checks complete. [Noisy calibration and Pew diagnostics](pilot/noise.md).
+- Visual evidence and guarded reconstruction — [implemented with coverage limits](pilot/evidence.md).
 - Independent evaluation and UI redesign — pending.
 
 [Extraction pilot](pilot/extraction.md) · [Operating points and synthetic calibration](pilot/operating.md)
@@ -12,7 +12,7 @@
 
 **[Review of the 13 OCR misses](pilot/errors.md)** · [Evaluation plan and overlap](pilot/evaluation-plan.md) · [Selection bias](pilot/selection.md)
 
-The live truncation decision is rule-only. If the ordinary left-axis fit finds no sequence, the app checks for an inverted vertical scale using the same tick rule. Unresolved cases then pass through the [horizontal tick and printed-value rules](pilot/horizontal.md). Inconclusive cases stay in manual review. Classifiers and hybrids are historical experiments only.
+The live truncation decision is rule-only. If the ordinary left-axis fit finds no sequence, the app checks for an inverted vertical scale using the same tick rule. Default B adds horizontal ticks. Opt-in C adds the [noise-calibrated printed-value fallback](pilot/noise.md). Inconclusive cases stay in manual review. Classifiers and hybrids are historical experiments only.
 
 **[Scaling pilot](pilot/README.md)** · [Confusion matrices and 95% intervals](pilot/results.md) · [Source screening](pilot/screening.md) · [Recompute from predictions](bootstrap_pilot.py)
 
@@ -41,9 +41,10 @@ Open the local URL printed by Streamlit. Upload a trusted PNG, JPEG or WebP unde
       ├── Ruler.html                         Manual browser measurement
       └── app.py                             Streamlit session and user review
             ├── extract.py                   Local RapidOCR text boxes
-            ├── detector.py                  Left-axis tick fitting and warning
+            ├── detector.py                  Vertical and horizontal tick fitting
             ├── geometry.py                  Candidate bars and value estimates
-            └── evidence.py                  Overlays, comparison image and metrics
+            ├── printed.py                   Optional geometry fallback
+            └── audit_view.py                Evidence overlay and guarded redraw
 
     Publisher tables → review_statista.py → generate.py → verify_render.py
                                                      ↓
@@ -55,7 +56,7 @@ The diagram shows the two research inputs. The transfer script reads the verifie
 
 The geometric factor compares relative change in displayed length with relative change in value, in the selected direction. For example, values of 98 and 102 drawn from a baseline of 96 have lengths 2 and 6. Their relative changes are about 4.08% and 200%, giving a factor of 49. This measures geometry only. It cannot establish deceptive intent or quantify a reader's reaction.
 
-Use solid, unstacked bars on a common linear scale. The automatic axis rule expects numeric ticks on the left. Bar fitting may skip categories, misread units or confuse grouped and stacked charts. Verify outlines, source values and units before exporting. A manual ruler export includes the original image. Keep the app on localhost.
+Use solid, unstacked bars on a common linear scale. B reads numeric ticks on the left or along the top or bottom. Bar fitting may skip categories, misread units or confuse grouped and stacked charts. Verify outlines, source values and units before exporting. A manual ruler export includes the original image. Keep the app on localhost.
 
 ## Research workflows
 

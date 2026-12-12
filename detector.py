@@ -3,7 +3,7 @@ import re, itertools, json, csv, sys
 from pathlib import Path
 from collections import Counter
 
-def infer(size,boxes):
+def infer(size,boxes,trace=None):
     h,w=size
     points=[]
     for box,t,s in boxes:
@@ -25,12 +25,15 @@ def infer(size,boxes):
     if not best:return 'review',[]
     values=sorted(set(p[2] for p in best))
     if 0 in values:return 'zero visible',values
-    if min(values)>0 and origin>h*1.02:return 'flag',values
+    if min(values)>0 and origin>h*1.02:
+        if trace is not None:
+            trace.update(zero=origin,step=(best[0][0]-origin)/best[0][2])
+        return 'flag',values
     return 'review',values
 
-def check_truncation(size, boxes):
+def check_truncation(size, boxes,trace=None):
     """App rule. Keep infer() unchanged for reproducibility of the validation pilot."""
-    decision, ticks = infer(size, boxes)
+    decision, ticks = infer(size, boxes,trace)
     if decision != "review" or ticks:
         return decision, ticks
     # Inverted scales increase downward. Mirror OCR centers, not the pixels.
@@ -39,8 +42,10 @@ def check_truncation(size, boxes):
         ([[x, height - y] for x, y in corners], text, confidence)
         for corners, text, confidence in boxes
     ]
-    reverse, reverse_ticks = infer(size, reflected)
+    reverse, reverse_ticks = infer(size, reflected,trace)
     if reverse == "flag":
+        if trace is not None:
+            trace.update(zero=height-trace["zero"],step=-trace["step"])
         return "inverted flag", reverse_ticks
     return "review", []
 
@@ -67,7 +72,7 @@ def evaluate(split):
         writer.writerows(rows)
 if __name__=='__main__':evaluate(sys.argv[1])
 
-def horizontal_axis(size,boxes):
+def horizontal_axis(size,boxes,trace=None):
     """Turn an upper or lower horizontal tick row into a left-axis fit."""
     h,w=size
     for bottom in (False,True):
@@ -79,15 +84,19 @@ def horizontal_axis(size,boxes):
             x=sum(p[0] for p in box)/4
             y=sum(p[1] for p in box)/4
             rotated.append(([[h-y if bottom else y,w-x]]*4,t,score))
-        decision,ticks=infer([w,h],rotated)
+        local={}
+        decision,ticks=infer([w,h],rotated,local)
         # Three aligned numbers can be a row of annotations or panel maxima.
         # Require a fourth distinct inlier before raising a horizontal warning.
-        if decision=='flag' and len(ticks)>=4:return 'horizontal flag',ticks
+        if decision=='flag' and len(ticks)>=4:
+            if trace is not None:
+                trace.update(zero=w-local['zero'],step=-local['step'])
+            return 'horizontal flag',ticks
         if decision=='zero visible':return 'zero visible',ticks
     return 'review',[]
 
-def axis_review(size,boxes):
-    status,ticks=check_truncation(size,boxes)
+def axis_review(size,boxes,trace=None):
+    status,ticks=check_truncation(size,boxes,trace)
     if status!='review':return status,ticks
-    hstatus,hticks=horizontal_axis(size,boxes)
+    hstatus,hticks=horizontal_axis(size,boxes,trace)
     return (hstatus,hticks) if hstatus!='review' else (status,ticks)

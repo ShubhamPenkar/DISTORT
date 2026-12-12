@@ -1,6 +1,5 @@
 from extract import ROOT, RapidOCR, extract
-from detector import axis_review
-from printed import printed
+from audit_view import audit,annotated,corrected
 import streamlit as st
 from PIL import Image
 from io import BytesIO
@@ -8,8 +7,7 @@ from pathlib import Path
 import csv,json
 st.set_page_config(page_title='DISTORT | Chart audit',layout='wide')
 
-from geometry import measure
-from evidence import overlay,card,comparison
+from evidence import comparison
 import pandas as pd
 import math
 st.markdown("""<style>.block-container{max-width:1250px;padding-top:3.4rem}
@@ -72,13 +70,11 @@ embedded.onload=()=>{src=embedded;demo=false;a.value=b.value='';el('name').textC
 embedded.src='data:image/png;base64,"""+b64+"'"
     components.html(page.replace('/*EMBED*/',hook),height=980,scrolling=True)
     st.stop()
-verdict,ticks=axis_review(result['size'],result['boxes'])
-
 sha=result['sha256']
-g=None if verdict=='inverted flag' else measure(im,result['boxes'])
 use_geometry=st.sidebar.checkbox('C · Add experimental geometry warnings',value=False,help='Default B checks vertical and horizontal ticks. C also flags unresolved axes using printed bar values.')
-fit_result=printed(im,result['boxes'],g,limits=json.loads(Path(__file__).with_name('pilot').joinpath('noise-thresholds.json').read_text())) if use_geometry and verdict=='review' else None
-if fit_result and fit_result['flag']:verdict='geometry flag'
+analysis=audit(im,result,use_geometry)
+verdict,ticks,g,fit_result=map(analysis.get,['status','ticks','group','fit'])
+lf=analysis['lie_factor']
 with st.sidebar:
     st.markdown('**Try these Misviz examples**')
     st.write('259  ·  Vertical bars\n\n1623  ·  Horizontal bars\n\n2507  ·  Percentage labels\n\n201  ·  Dark background')
@@ -87,8 +83,11 @@ with st.sidebar:
 left,right=st.columns([1.45,1],gap='large')
 with left:
     st.subheader('01   Inspect the chart')
-    if g and st.toggle('Outline measured bars',value=True):
-        st.image(overlay(im,g),use_container_width=True)
+    if (g or verdict.endswith('flag')) and st.toggle('Show measurement evidence',value=True):
+        evidence=annotated(im,analysis)
+        st.image(evidence,use_container_width=True)
+        st.caption('Green marks the bar base. Pink marks estimated zero. Off-image lines are edge indicators. The strip below shows the image span in white and the true spacing to zero.')
+        st.download_button('Save evidence PNG',evidence,'evidence-'+sha[:10]+'.png','image/png')
     else:st.image(im.convert('RGB'),use_container_width=True)
     st.caption('Image ID  '+sha[:16]+'   ·   '+str(im.width)+' × '+str(im.height)+' px')
 with right:
@@ -102,12 +101,20 @@ with right:
         st.warning('Possible truncated, inverted scale. Values increase downward and the fitted zero falls above the image. Check the baseline manually.')
     elif verdict=='zero visible':st.info('A zero tick is visible. Verify that it belongs to these bars.')
     else:st.write('Scale evidence is inconclusive. Review the chart manually.')
+    if lf['value'] is None:
+        st.info('Lie factor unavailable. '+lf['reason'])
+    else:
+        st.metric("Tufte’s lie factor",f"{lf['value']:.2f}×")
+        st.caption(f"Confidence · {lf['confidence']}   |   Bar {lf['pair'][0]} to {lf['pair'][1]}   |   Visual {lf['visual_pct']:+.2f}% / data {lf['data_pct']:+.2f}%. Absolute ratio using the smallest and largest measured values.")
+        if lf['reversed']:st.warning('Visual and data changes run in opposite directions.')
+    if analysis['blocked']:st.info('Reconstruction withheld. '+analysis['blocked'])
+    else:st.caption('Confirm the complete series below to enable reconstruction.')
     if ticks:st.caption('Scale readings   '+ ' · '.join(f'{n:g}' for n in ticks[:15]))
     if g:
         st.markdown(f"**{len(g['bars'])} candidate bars** · {g['direction']} · {g['source']}")
         if g.get('matching'):st.caption(f"Experimental match using {g['matching']}. Confirm the highlighted bars and labels before interpreting the fit.")
         if g['base'] is not None:st.caption(f"Estimated bar baseline ≈ {g['base']:.3g} {g['unit']}. Values are inferred from the same axis, not independently verified.")
-        st.caption('Only a subset of the bars may be outlined. Check every outline and edit any misread values or lengths. Ignore groups, stacks, perspective effects and dual axes.')
+        st.caption('Only a subset of the bars may be marked. Check every marker and edit any misread values or lengths. Ignore groups, stacks, perspective effects and dual axes.')
     else:st.warning('No reliable set of bars and values found. Try cropping to the plot with its labels or enter two values below.')
     manual=st.checkbox('Use a known baseline and two source values',value=not g,disabled=not g,key='manual'+sha)
     if manual:
@@ -136,19 +143,24 @@ c,d,e=st.columns(3)
 c.metric('Change in value',f'{actual:+.2f}%')
 d.metric('Change in length',f'{shown:+.2f}%')
 ratio=shown/actual if abs(actual)>=1 else None
-e.metric('Geometric factor',f'{ratio:.2f}×' if ratio is not None and ratio>=0 else '—')
+e.metric('Selected pair factor',f'{ratio:.2f}×' if ratio is not None and ratio>=0 else '—')
 if shown*actual<0:st.error('The changes point in opposite directions. Check bar assignments and labels.')
 elif ratio is None:st.info('The value change is below 1%. A ratio would be unstable.')
 elif abs(shown-actual)>5:st.warning(f'The changes differ by {abs(shown-actual):.1f} percentage points. Verify the baseline and values before sharing.')
 else:st.write('The two changes are within five percentage points. Other chart issues may still exist.')
 if manual:
     st.caption('Calculated lengths use the entered baseline. These are chart units, not pixel measurements.')
-else:
-    png=card(vals,lens,a,b,source,sha,unit,g)
-    st.image(png,use_container_width=True)
+corrected_png=None
+if not analysis['blocked']:
+    if manual or source!='Printed labels':
+        st.info('Reconstruction withheld for manual or edited inputs.')
+    elif st.checkbox('Every bar is marked exactly once and all OCR values and units match this single, unstacked series.',key='complete'+sha):
+        corrected_png=corrected(analysis,True)
+        st.image(corrected_png,use_container_width=True)
+        st.download_button('Save zero-based chart',corrected_png,'corrected-'+sha[:10]+'.png','image/png')
+    else:st.caption('Reconstruction withheld until you confirm every bar and label.')
 st.caption('The 1% and 5-point cutoffs are display heuristics. A discrepancy alone does not establish deceptive intent.')
 reviewed=st.checkbox('I checked the bars, units and values against the original.',key=repr((sha,vals,lens,a,b,manual)))
 if reviewed:
-    report=dict(version='0.7-rule',configuration='C' if use_geometry else 'B',matching=None if manual else g.get('matching'),printed_fit=fit_result,image_sha256=sha,source=source,selection='Outlined bars only, source bars may be skipped' if not manual else 'Entered pair',image_size=list(im.size),values=vals,lengths=lens,length_unit='chart units' if manual else 'pixels',unit=unit,baseline=base if manual else g['base'],bars_xywh=None if manual else g['bars'],pair=[a+1,b+1],actual_percent=actual,length_percent=shown,axis_ticks=ticks,axis_check=verdict)
-    if not manual:st.download_button('Save comparison PNG',png,'distort-'+sha[:10]+'.png','image/png')
+    report=dict(original_lie_factor=lf,original_measured_bars=analysis['measured_bars'],original_baseline_px=analysis['baseline'],original_zero_px=analysis['zero'],reconstructed=bool(corrected_png),version='0.7-rule',configuration='C' if use_geometry else 'B',matching=None if manual else g.get('matching'),printed_fit=fit_result,image_sha256=sha,source=source,selection='Outlined bars only, source bars may be skipped' if not manual else 'Entered pair',image_size=list(im.size),values=vals,lengths=lens,length_unit='chart units' if manual else 'pixels',unit=unit,baseline=base if manual else g['base'],bars_xywh=None if manual else g['bars'],pair=[a+1,b+1],actual_percent=actual,length_percent=shown,axis_ticks=ticks,axis_check=verdict)
     st.download_button('Save audit JSON',json.dumps(report,indent=2),'distort-'+sha[:10]+'.json','application/json')

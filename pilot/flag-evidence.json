@@ -1,0 +1,1572 @@
+[
+ {
+  "row": 1,
+  "status": "flag",
+  "ticks": [
+   0.38,
+   0.4,
+   0.42,
+   0.44,
+   0.46,
+   0.48,
+   0.5,
+   0.52,
+   0.54,
+   0.56,
+   0.58,
+   0.6
+  ],
+  "fit": null,
+  "group": {
+   "direction": "vertical",
+   "bars": [
+    [
+     79,
+     39,
+     52,
+     163
+    ],
+    [
+     208,
+     187,
+     51,
+     15
+    ]
+   ],
+   "values": [
+    0.601,
+    0.401
+   ],
+   "lengths": [
+    163,
+    15
+   ],
+   "unit": "",
+   "source": "Axis estimate",
+   "base": 0.381
+  },
+  "measured_bars": [
+   [
+    79,
+    39,
+    52,
+    163
+   ],
+   [
+    208,
+    187,
+    51,
+    15
+   ]
+  ],
+  "baseline": 202.0,
+  "zero": 478.75000000000017,
+  "horizontal": false,
+  "lie_factor": {
+   "pair": [
+    2,
+    1
+   ],
+   "data_pct": 49.875311720698235,
+   "visual_pct": 986.6666666666667,
+   "value": 19.782666666666675,
+   "reversed": false,
+   "confidence": "Low"
+  },
+  "blocked": "Missing direct OCR values for every bar."
+ },
+ {
+  "row": 42,
+  "status": "horizontal flag",
+  "ticks": [
+   6000.0,
+   6600.0,
+   7200.0,
+   7800.0,
+   8400.0
+  ],
+  "fit": null,
+  "group": {
+   "direction": "horizontal",
+   "values": [
+    8385.841836734695,
+    7199.617346938776,
+    7046.55612244898,
+    6533.801020408164
+   ],
+   "bars": [
+    [
+     284,
+     208,
+     601,
+     45
+    ],
+    [
+     284,
+     255,
+     291,
+     47
+    ],
+    [
+     284,
+     304,
+     251,
+     46
+    ],
+    [
+     285,
+     351,
+     116,
+     48
+    ]
+   ],
+   "lengths": [
+    601,
+    291,
+    251,
+    116
+   ],
+   "base": 6086.096938775511,
+   "unit": "",
+   "source": "Axis estimate"
+  },
+  "measured_bars": [
+   [
+    284,
+    208,
+    601,
+    45
+   ],
+   [
+    284,
+    255,
+    291,
+    47
+   ],
+   [
+    284,
+    304,
+    251,
+    46
+   ],
+   [
+    285,
+    351,
+    116,
+    48
+   ]
+  ],
+  "baseline": 284.0,
+  "zero": -1306.5,
+  "horizontal": true,
+  "lie_factor": {
+   "pair": [
+    4,
+    1
+   ],
+   "data_pct": 28.345534407027827,
+   "visual_pct": 418.1034482758621,
+   "value": 14.750240453120544,
+   "reversed": false,
+   "confidence": "Low"
+  },
+  "blocked": "Missing direct OCR values for every bar."
+ },
+ {
+  "row": 48,
+  "status": "geometry flag",
+  "ticks": [],
+  "fit": {
+   "n": 3,
+   "within": true,
+   "r2": 0.9999264832014115,
+   "zero_offset_px": 1436.8461538461606,
+   "baseline": 184.94059405940592,
+   "fraction": 8.027073485174082,
+   "flag": true
+  },
+  "group": {
+   "direction": "vertical",
+   "bars": [
+    [
+     76,
+     297,
+     65,
+     179
+    ],
+    [
+     146,
+     374,
+     65,
+     102
+    ],
+    [
+     217,
+     406,
+     64,
+     70
+    ]
+   ],
+   "values": [
+    208.0,
+    198.0,
+    194.0
+   ],
+   "lengths": [
+    179,
+    102,
+    70
+   ],
+   "unit": "m",
+   "source": "Printed labels",
+   "base": null
+  },
+  "measured_bars": [
+   [
+    76,
+    297,
+    65,
+    179
+   ],
+   [
+    146,
+    374,
+    65,
+    102
+   ],
+   [
+    217,
+    406,
+    64,
+    70
+   ]
+  ],
+  "baseline": 476,
+  "zero": 1912.8461538461606,
+  "horizontal": false,
+  "lie_factor": {
+   "pair": [
+    3,
+    1
+   ],
+   "data_pct": 7.216494845360821,
+   "visual_pct": 155.7142857142857,
+   "value": 21.57755102040817,
+   "reversed": false,
+   "confidence": "Moderate"
+  },
+  "blocked": null
+ },
+ {
+  "row": 299,
+  "status": "flag",
+  "ticks": [
+   3.85,
+   3.9,
+   3.95,
+   4.0,
+   4.05,
+   4.1,
+   4.2,
+   4.25,
+   4.3,
+   4.35
+  ],
+  "fit": null,
+  "group": {
+   "direction": "vertical",
+   "bars": [
+    [
+     199,
+     452,
+     46,
+     132
+    ],
+    [
+     404,
+     365,
+     46,
+     219
+    ],
+    [
+     609,
+     277,
+     46,
+     307
+    ],
+    [
+     814,
+     190,
+     46,
+     394
+    ]
+   ],
+   "values": [
+    4.0,
+    4.1,
+    4.2,
+    4.3
+   ],
+   "lengths": [
+    132,
+    219,
+    307,
+    394
+   ],
+   "unit": "",
+   "source": "Printed labels",
+   "base": null
+  },
+  "measured_bars": [
+   [
+    199,
+    452,
+    46,
+    132
+   ],
+   [
+    404,
+    365,
+    46,
+    219
+   ],
+   [
+    609,
+    277,
+    46,
+    307
+   ],
+   [
+    814,
+    190,
+    46,
+    394
+   ]
+  ],
+  "baseline": 584.0,
+  "zero": 3949.3999999999996,
+  "horizontal": false,
+  "lie_factor": {
+   "pair": [
+    1,
+    4
+   ],
+   "data_pct": 7.499999999999996,
+   "visual_pct": 198.4848484848485,
+   "value": 26.46464646464648,
+   "reversed": false,
+   "confidence": "Low"
+  },
+  "blocked": "Unmatched numeric text may indicate omitted bars."
+ },
+ {
+  "row": 341,
+  "status": "flag",
+  "ticks": [
+   155000.0,
+   165000.0,
+   175000.0,
+   185000.0,
+   195000.0
+  ],
+  "fit": null,
+  "group": {
+   "direction": "vertical",
+   "bars": [
+    [
+     90,
+     164,
+     79,
+     18
+    ],
+    [
+     206,
+     153,
+     80,
+     29
+    ],
+    [
+     321,
+     96,
+     79,
+     85
+    ]
+   ],
+   "values": [
+    165244.0,
+    170223.0,
+    192298.0
+   ],
+   "lengths": [
+    18,
+    29,
+    85
+   ],
+   "unit": "",
+   "source": "Printed labels",
+   "base": null
+  },
+  "measured_bars": [
+   [
+    90,
+    164,
+    79,
+    18
+   ],
+   [
+    206,
+    153,
+    80,
+    29
+   ],
+   [
+    321,
+    96,
+    79,
+    85
+   ]
+  ],
+  "baseline": 182,
+  "zero": 558.375,
+  "horizontal": false,
+  "lie_factor": {
+   "pair": [
+    1,
+    3
+   ],
+   "data_pct": 16.372152695407994,
+   "visual_pct": 372.22222222222223,
+   "value": 22.735081277773684,
+   "reversed": false,
+   "confidence": "Low"
+  },
+  "blocked": "Bar endpoints disagree with the tick calibration."
+ },
+ {
+  "row": 375,
+  "status": "geometry flag",
+  "ticks": [],
+  "fit": {
+   "n": 3,
+   "within": true,
+   "r2": 0.9999729430274188,
+   "zero_offset_px": 27.6953955341202,
+   "baseline": 18.858442042796916,
+   "fraction": 0.30434500586945273,
+   "flag": true
+  },
+  "group": {
+   "direction": "vertical",
+   "bars": [
+    [
+     178,
+     291,
+     37,
+     32
+    ],
+    [
+     253,
+     246,
+     37,
+     77
+    ],
+    [
+     326,
+     233,
+     39,
+     91
+    ]
+   ],
+   "values": [
+    40.62,
+    71.41,
+    80.73
+   ],
+   "lengths": [
+    32,
+    77,
+    91
+   ],
+   "unit": "",
+   "source": "Printed labels",
+   "base": null
+  },
+  "measured_bars": [
+   [
+    178,
+    291,
+    37,
+    32
+   ],
+   [
+    253,
+    246,
+    37,
+    77
+   ],
+   [
+    326,
+    233,
+    39,
+    91
+   ]
+  ],
+  "baseline": 323,
+  "zero": 350.6953955341202,
+  "horizontal": false,
+  "lie_factor": {
+   "pair": [
+    1,
+    3
+   ],
+   "data_pct": 98.74446085672083,
+   "visual_pct": 184.375,
+   "value": 1.8671933433059085,
+   "reversed": false,
+   "confidence": "Low"
+  },
+  "blocked": "Unmatched numeric text may indicate omitted bars."
+ },
+ {
+  "row": 465,
+  "status": "flag",
+  "ticks": [
+   75.0,
+   80.0,
+   85.0,
+   90.0,
+   95.0,
+   100.0
+  ],
+  "fit": null,
+  "group": null,
+  "measured_bars": [
+   [
+    187,
+    16,
+    116,
+    310
+   ]
+  ],
+  "baseline": 326,
+  "zero": 1259.0,
+  "horizontal": false,
+  "lie_factor": {
+   "value": null,
+   "confidence": "Unavailable",
+   "reason": "No comparable pair of measured bars."
+  },
+  "blocked": "Missing direct OCR values for every bar."
+ },
+ {
+  "row": 1003,
+  "status": "horizontal flag",
+  "ticks": [
+   70.0,
+   80.0,
+   90.0,
+   100.0
+  ],
+  "fit": null,
+  "group": {
+   "direction": "horizontal",
+   "bars": [
+    [
+     365,
+     126,
+     433,
+     45
+    ],
+    [
+     365,
+     193,
+     235,
+     45
+    ],
+    [
+     366,
+     265,
+     431,
+     45
+    ],
+    [
+     366,
+     332,
+     450,
+     46
+    ],
+    [
+     365,
+     400,
+     469,
+     45
+    ]
+   ],
+   "values": [
+    94.0,
+    83.0,
+    94.0,
+    95.0,
+    96.0
+   ],
+   "lengths": [
+    433,
+    235,
+    431,
+    450,
+    469
+   ],
+   "unit": "%",
+   "source": "Printed labels",
+   "base": null
+  },
+  "measured_bars": [
+   [
+    365,
+    126,
+    433,
+    45
+   ],
+   [
+    365,
+    193,
+    235,
+    45
+   ],
+   [
+    366,
+    265,
+    431,
+    45
+   ],
+   [
+    366,
+    332,
+    450,
+    46
+   ],
+   [
+    365,
+    400,
+    469,
+    45
+   ]
+  ],
+  "baseline": 365,
+  "zero": -872.0,
+  "horizontal": true,
+  "lie_factor": {
+   "pair": [
+    2,
+    5
+   ],
+   "data_pct": 15.662650602409634,
+   "visual_pct": 99.57446808510639,
+   "value": 6.357446808510641,
+   "reversed": false,
+   "confidence": "Low"
+  },
+  "blocked": "A matched value has OCR confidence below 90%."
+ },
+ {
+  "row": 1373,
+  "status": "flag",
+  "ticks": [
+   52000000.0,
+   54000000.0,
+   56000000.0,
+   58000000.0,
+   60000000.0,
+   62000000.0,
+   64000000.0,
+   66000000.0,
+   68000000.0,
+   70000000.0,
+   72000000.0
+  ],
+  "fit": null,
+  "group": {
+   "direction": "vertical",
+   "bars": [
+    [
+     60,
+     68,
+     25,
+     111
+    ],
+    [
+     92,
+     130,
+     25,
+     48
+    ],
+    [
+     144,
+     91,
+     25,
+     88
+    ],
+    [
+     176,
+     124,
+     25,
+     54
+    ],
+    [
+     228,
+     134,
+     25,
+     45
+    ],
+    [
+     260,
+     135,
+     26,
+     44
+    ]
+   ],
+   "values": [
+    69495963.3,
+    59754373.864,
+    65939510.014,
+    60682144.286,
+    59290488.653,
+    59135860.249
+   ],
+   "lengths": [
+    111,
+    48,
+    88,
+    54,
+    45,
+    44
+   ],
+   "unit": "",
+   "source": "Axis estimate",
+   "base": 52332210.484
+  },
+  "measured_bars": [
+   [
+    60,
+    68,
+    25,
+    111
+   ],
+   [
+    92,
+    130,
+    25,
+    48
+   ],
+   [
+    144,
+    91,
+    25,
+    88
+   ],
+   [
+    176,
+    124,
+    25,
+    54
+   ],
+   [
+    228,
+    134,
+    25,
+    45
+   ],
+   [
+    260,
+    135,
+    26,
+    44
+   ]
+  ],
+  "baseline": 179.0,
+  "zero": 515.5,
+  "horizontal": false,
+  "lie_factor": {
+   "pair": [
+    6,
+    1
+   ],
+   "data_pct": 17.51915505647048,
+   "visual_pct": 152.27272727272728,
+   "value": 8.691784893843225,
+   "reversed": false,
+   "confidence": "Low"
+  },
+  "blocked": "Missing direct OCR values for every bar."
+ },
+ {
+  "row": 1461,
+  "status": "flag",
+  "ticks": [
+   2400.0,
+   2500.0,
+   2600.0,
+   2700.0,
+   2800.0
+  ],
+  "fit": null,
+  "group": {
+   "direction": "vertical",
+   "values": [
+    2570.91076510966,
+    2809.6383726770464
+   ],
+   "bars": [
+    [
+     656,
+     860,
+     194,
+     429
+    ],
+    [
+     992,
+     303,
+     202,
+     994
+    ]
+   ],
+   "lengths": [
+    429,
+    994
+   ],
+   "base": 2385.328980411853,
+   "unit": "",
+   "source": "Axis estimate"
+  },
+  "measured_bars": [
+   [
+    656,
+    860,
+    194,
+    429
+   ],
+   [
+    992,
+    303,
+    202,
+    994
+   ]
+  ],
+  "baseline": 1293.0,
+  "zero": 6858.457031249999,
+  "horizontal": false,
+  "lie_factor": {
+   "pair": [
+    1,
+    2
+   ],
+   "data_pct": 9.285721262954972,
+   "visual_pct": 131.7016317016317,
+   "value": 14.183241987571854,
+   "reversed": false,
+   "confidence": "Low"
+  },
+  "blocked": "Missing direct OCR values for every bar."
+ },
+ {
+  "row": 1471,
+  "status": "flag",
+  "ticks": [
+   9.0,
+   11.0,
+   13.0,
+   15.0
+  ],
+  "fit": null,
+  "group": {
+   "direction": "vertical",
+   "bars": [
+    [
+     120,
+     123,
+     47,
+     340
+    ],
+    [
+     194,
+     156,
+     47,
+     307
+    ],
+    [
+     267,
+     186,
+     47,
+     277
+    ],
+    [
+     340,
+     185,
+     47,
+     278
+    ],
+    [
+     414,
+     214,
+     47,
+     249
+    ],
+    [
+     487,
+     219,
+     47,
+     244
+    ],
+    [
+     561,
+     262,
+     47,
+     201
+    ],
+    [
+     635,
+     318,
+     47,
+     145
+    ]
+   ],
+   "values": [
+    14.2,
+    13.5,
+    12.9,
+    12.9,
+    12.3,
+    12.2,
+    11.3,
+    10.0
+   ],
+   "lengths": [
+    340,
+    307,
+    277,
+    278,
+    249,
+    244,
+    201,
+    145
+   ],
+   "unit": "",
+   "source": "Printed labels",
+   "base": null
+  },
+  "measured_bars": [
+   [
+    120,
+    123,
+    47,
+    340
+   ],
+   [
+    194,
+    156,
+    47,
+    307
+   ],
+   [
+    267,
+    186,
+    47,
+    277
+   ],
+   [
+    340,
+    185,
+    47,
+    278
+   ],
+   [
+    414,
+    214,
+    47,
+    249
+   ],
+   [
+    487,
+    219,
+    47,
+    244
+   ],
+   [
+    561,
+    262,
+    47,
+    201
+   ],
+   [
+    635,
+    318,
+    47,
+    145
+   ]
+  ],
+  "baseline": 463.0,
+  "zero": 799.625,
+  "horizontal": false,
+  "lie_factor": {
+   "pair": [
+    8,
+    1
+   ],
+   "data_pct": 41.99999999999999,
+   "visual_pct": 134.48275862068962,
+   "value": 3.2019704433497536,
+   "reversed": false,
+   "confidence": "Low"
+  },
+  "blocked": "Bar endpoints disagree with the tick calibration."
+ },
+ {
+  "row": 1482,
+  "status": "flag",
+  "ticks": [
+   2.7,
+   2.8,
+   2.9,
+   3.0,
+   3.1,
+   3.2,
+   3.3,
+   3.4
+  ],
+  "fit": null,
+  "group": {
+   "direction": "vertical",
+   "bars": [
+    [
+     95,
+     148,
+     59,
+     123
+    ],
+    [
+     204,
+     64,
+     59,
+     207
+    ],
+    [
+     312,
+     120,
+     60,
+     151
+    ],
+    [
+     421,
+     184,
+     59,
+     87
+    ]
+   ],
+   "values": [
+    3.171,
+    3.474,
+    3.272,
+    3.041
+   ],
+   "lengths": [
+    123,
+    207,
+    151,
+    87
+   ],
+   "unit": "",
+   "source": "Axis estimate",
+   "base": 2.727
+  },
+  "measured_bars": [
+   [
+    95,
+    148,
+    59,
+    123
+   ],
+   [
+    204,
+    64,
+    59,
+    207
+   ],
+   [
+    312,
+    120,
+    60,
+    151
+   ],
+   [
+    421,
+    184,
+    59,
+    87
+   ]
+  ],
+  "baseline": 271.0,
+  "zero": 1030.333333333334,
+  "horizontal": false,
+  "lie_factor": {
+   "pair": [
+    4,
+    2
+   ],
+   "data_pct": 14.238737257481105,
+   "visual_pct": 137.93103448275863,
+   "value": 9.687027156167867,
+   "reversed": false,
+   "confidence": "Low"
+  },
+  "blocked": "Missing direct OCR values for every bar."
+ },
+ {
+  "row": 1535,
+  "status": "geometry flag",
+  "ticks": [],
+  "fit": {
+   "n": 3,
+   "within": true,
+   "r2": 0.9999984434624097,
+   "zero_offset_px": 777.7665308124206,
+   "baseline": 200333.08799162298,
+   "fraction": 1.0683606192478305,
+   "flag": true
+  },
+  "group": {
+   "direction": "horizontal",
+   "bars": [
+    [
+     179,
+     254,
+     728,
+     54
+    ],
+    [
+     181,
+     316,
+     382,
+     53
+    ],
+    [
+     183,
+     377,
+     363,
+     54
+    ]
+   ],
+   "values": [
+    387851.0,
+    298659.0,
+    293897.0
+   ],
+   "lengths": [
+    728,
+    382,
+    363
+   ],
+   "unit": "",
+   "source": "Printed labels",
+   "base": null,
+   "matching": "color channel"
+  },
+  "measured_bars": [
+   [
+    179,
+    254,
+    728,
+    54
+   ],
+   [
+    181,
+    316,
+    382,
+    53
+   ],
+   [
+    183,
+    377,
+    363,
+    54
+   ]
+  ],
+  "baseline": 181,
+  "zero": -596.7665308124206,
+  "horizontal": true,
+  "lie_factor": {
+   "pair": [
+    3,
+    1
+   ],
+   "data_pct": 31.96834265065651,
+   "visual_pct": 100.5509641873278,
+   "value": 3.145329280473752,
+   "reversed": false,
+   "confidence": "Low"
+  },
+  "blocked": "Unmatched numeric text may indicate omitted bars."
+ },
+ {
+  "row": 1652,
+  "status": "flag",
+  "ticks": [
+   32.0,
+   36.0,
+   40.0,
+   44.0
+  ],
+  "fit": null,
+  "group": {
+   "direction": "vertical",
+   "bars": [
+    [
+     414,
+     476,
+     266,
+     1120
+    ],
+    [
+     935,
+     802,
+     268,
+     794
+    ],
+    [
+     1461,
+     838,
+     266,
+     759
+    ],
+    [
+     1985,
+     931,
+     266,
+     665
+    ]
+   ],
+   "values": [
+    45.4,
+    40.9,
+    40.4,
+    39.1
+   ],
+   "lengths": [
+    1120,
+    794,
+    759,
+    665
+   ],
+   "unit": "",
+   "source": "Printed labels",
+   "base": null
+  },
+  "measured_bars": [
+   [
+    414,
+    476,
+    266,
+    1120
+   ],
+   [
+    935,
+    802,
+    268,
+    794
+   ],
+   [
+    1461,
+    838,
+    266,
+    759
+   ],
+   [
+    1985,
+    931,
+    266,
+    665
+   ]
+  ],
+  "baseline": 1596.0,
+  "zero": 3773.4375,
+  "horizontal": false,
+  "lie_factor": {
+   "pair": [
+    4,
+    1
+   ],
+   "data_pct": 16.11253196930946,
+   "visual_pct": 68.42105263157893,
+   "value": 4.246449456975772,
+   "reversed": false,
+   "confidence": "Moderate"
+  },
+  "blocked": null
+ },
+ {
+  "row": 1694,
+  "status": "inverted flag",
+  "ticks": [
+   170.0,
+   180.0,
+   190.0
+  ],
+  "fit": null,
+  "group": {
+   "direction": "vertical",
+   "values": [
+    187.88513150831992,
+    177.02630166398282
+   ],
+   "bars": [
+    [
+     69,
+     231,
+     135,
+     22
+    ],
+    [
+     238,
+     112,
+     136,
+     141
+    ]
+   ],
+   "lengths": [
+    22,
+    141
+   ],
+   "base": 189.89264626945786,
+   "unit": "",
+   "source": "Axis estimate"
+  },
+  "measured_bars": [
+   [
+    69,
+    231,
+    135,
+    22
+   ],
+   [
+    238,
+    112,
+    136,
+    141
+   ]
+  ],
+  "baseline": 253.0,
+  "zero": -1828.0,
+  "horizontal": false,
+  "lie_factor": {
+   "pair": [
+    2,
+    1
+   ],
+   "data_pct": 6.134020618556701,
+   "visual_pct": -84.39716312056737,
+   "value": 13.75886524822695,
+   "reversed": true,
+   "confidence": "Low"
+  },
+  "blocked": "Missing direct OCR values for every bar."
+ },
+ {
+  "row": 1697,
+  "status": "horizontal flag",
+  "ticks": [
+   6.6,
+   6.8,
+   7.0,
+   7.2,
+   7.4,
+   7.6,
+   7.8,
+   8.0,
+   8.2,
+   8.4,
+   8.6
+  ],
+  "fit": null,
+  "group": {
+   "direction": "horizontal",
+   "values": [
+    8.079577985350445,
+    8.249889120354814,
+    8.047644647537126,
+    8.217955782541495,
+    8.178926147436327,
+    8.381170620254014,
+    8.10796317451784,
+    8.15763725556078,
+    7.267051945433774
+   ],
+   "bars": [
+    [
+     155,
+     70,
+     418,
+     11
+    ],
+    [
+     155,
+     114,
+     466,
+     11
+    ],
+    [
+     155,
+     158,
+     409,
+     12
+    ],
+    [
+     155,
+     203,
+     457,
+     11
+    ],
+    [
+     155,
+     247,
+     446,
+     11
+    ],
+    [
+     155,
+     289,
+     503,
+     14
+    ],
+    [
+     155,
+     336,
+     426,
+     12
+    ],
+    [
+     155,
+     380,
+     440,
+     12
+    ],
+    [
+     155,
+     425,
+     189,
+     11
+    ]
+   ],
+   "lengths": [
+    418,
+    466,
+    409,
+    457,
+    446,
+    503,
+    426,
+    440,
+    189
+   ],
+   "base": 6.596451851354075,
+   "unit": "",
+   "source": "Axis estimate"
+  },
+  "measured_bars": [
+   [
+    155,
+    70,
+    418,
+    11
+   ],
+   [
+    155,
+    114,
+    466,
+    11
+   ],
+   [
+    155,
+    158,
+    409,
+    12
+   ],
+   [
+    155,
+    203,
+    457,
+    11
+   ],
+   [
+    155,
+    247,
+    446,
+    11
+   ],
+   [
+    155,
+    289,
+    503,
+    14
+   ],
+   [
+    155,
+    336,
+    426,
+    12
+   ],
+   [
+    155,
+    380,
+    440,
+    12
+   ],
+   [
+    155,
+    425,
+    189,
+    11
+   ]
+  ],
+  "baseline": 155,
+  "zero": -1704.1250000000005,
+  "horizontal": true,
+  "lie_factor": {
+   "pair": [
+    9,
+    6
+   ],
+   "data_pct": 15.331095514189808,
+   "visual_pct": 166.13756613756613,
+   "value": 10.836640211640212,
+   "reversed": false,
+   "confidence": "Low"
+  },
+  "blocked": "Missing direct OCR values for every bar."
+ },
+ {
+  "row": 2325,
+  "status": "horizontal flag",
+  "ticks": [
+   30.0,
+   35.0,
+   40.0,
+   45.0,
+   50.0,
+   55.0,
+   60.0,
+   65.0,
+   70.0
+  ],
+  "fit": null,
+  "group": null,
+  "measured_bars": [],
+  "baseline": null,
+  "zero": -734.3333333333335,
+  "horizontal": true,
+  "lie_factor": {
+   "value": null,
+   "confidence": "Unavailable",
+   "reason": "No comparable pair of measured bars."
+  },
+  "blocked": "Missing direct OCR values for every bar."
+ }
+]

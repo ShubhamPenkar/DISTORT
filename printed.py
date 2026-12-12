@@ -41,7 +41,7 @@ def fit(values, lengths, limits=None):
     )
 
 
-def printed(im, boxes, g, limits=None):
+def printed(im, boxes, g, limits=None, evidence=None):
     if g and g["source"] == "Printed labels":
         return fit(g["values"], g["lengths"], limits)
     w, h = im.size
@@ -62,5 +62,17 @@ def printed(im, boxes, g, limits=None):
                 break
             matches.append(min(opts))
         if len(matches) == len(bars) and len({u for _, v, u in matches}) == 1:
-            return fit([v for _, v, u in matches], [r[3] for r in bars], limits)
+            values = [v for _, v, u in matches]
+            lengths = [r[3] for r in bars]
+            if evidence is not None:
+                evidence.update(
+                    direction=d,
+                    bars=bars,
+                    lengths=lengths,
+                    values=values,
+                    unit=matches[0][2],
+                    source="Strip estimate",
+                    base=None,
+                )
+            return fit(values, lengths, limits)
     return None
