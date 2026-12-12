@@ -36,7 +36,12 @@ def numbers(boxes):
             yield float(x),float(y),float(m[2].replace(',','')),m[1]+m[3]
 
 def measure(im,boxes):
-    return candidate(im,boxes,False) or candidate(im,boxes,True)
+    from recovery import recover
+    regular = candidate(im,boxes,False) or candidate(im,boxes,True)
+    if regular:
+        return regular
+    vertical = (max((g for d,g in groups(im,c) if d=="vertical"),key=len,default=[]) for c in (False,True))
+    return recover(im,list(numbers(boxes)),vertical)
 
 def candidate(im,boxes,contrast):
     w,h=im.size

@@ -104,6 +104,7 @@ with right:
     if ticks:st.caption('Scale readings   '+ ' · '.join(f'{n:g}' for n in ticks[:15]))
     if g:
         st.markdown(f"**{len(g['bars'])} candidate bars** · {g['direction']} · {g['source']}")
+        if g.get('matching'):st.caption(f"Experimental match using {g['matching']}. Confirm the highlighted bars and labels before interpreting the fit.")
         if g['base'] is not None:st.caption(f"Estimated bar baseline ≈ {g['base']:.3g} {g['unit']}. Values are inferred from the same axis, not independently verified.")
         st.caption('Only a subset of the bars may be outlined. Check every outline and edit any misread values or lengths. Ignore groups, stacks, perspective effects and dual axes.')
     else:st.warning('No reliable set of bars and values found. Try cropping to the plot with its labels or enter two values below.')
@@ -147,6 +148,6 @@ else:
 st.caption('The 1% and 5-point cutoffs are display heuristics. A discrepancy alone does not establish deceptive intent.')
 reviewed=st.checkbox('I checked the bars, units and values against the original.',key=repr((sha,vals,lens,a,b,manual)))
 if reviewed:
-    report=dict(version='0.5-rule',printed_fit=fit_result,image_sha256=sha,source=source,selection='Outlined bars only, source bars may be skipped' if not manual else 'Entered pair',image_size=list(im.size),values=vals,lengths=lens,length_unit='chart units' if manual else 'pixels',unit=unit,baseline=base if manual else g['base'],bars_xywh=None if manual else g['bars'],pair=[a+1,b+1],actual_percent=actual,length_percent=shown,axis_ticks=ticks,axis_check=verdict)
+    report=dict(version='0.6-rule',matching=None if manual else g.get('matching'),printed_fit=fit_result,image_sha256=sha,source=source,selection='Outlined bars only, source bars may be skipped' if not manual else 'Entered pair',image_size=list(im.size),values=vals,lengths=lens,length_unit='chart units' if manual else 'pixels',unit=unit,baseline=base if manual else g['base'],bars_xywh=None if manual else g['bars'],pair=[a+1,b+1],actual_percent=actual,length_percent=shown,axis_ticks=ticks,axis_check=verdict)
     if not manual:st.download_button('Save comparison PNG',png,'distort-'+sha[:10]+'.png','image/png')
     st.download_button('Save audit JSON',json.dumps(report,indent=2),'distort-'+sha[:10]+'.json','application/json')

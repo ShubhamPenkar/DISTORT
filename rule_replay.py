@@ -28,7 +28,8 @@ def run():
         old = check_truncation(*args)[0]
         new, ticks = axis_review(*args)
         with Image.open(p) as im:
-            fit = printed(im, args[1], measure(im, args[1]))
+            g = measure(im, args[1])
+            fit = printed(im, args[1], g)
         triggered = bool(fit and fit["flag"])
         rows.append(
             dict(
@@ -39,6 +40,7 @@ def run():
                 geometry=triggered,
                 combined=new.endswith("flag") or (new == "review" and triggered),
                 axis_status=new,
+                recovered=g if g and "matching" in g else None,
                 ticks=ticks,
                 fit=fit,
             )
@@ -56,7 +58,7 @@ def run():
             if r["row"] in [48, 1535, 1735, 42, 1003, 1697]
         ]
     )
-    (P / "operating-replay.json").write_text(json.dumps(rows, indent=1))
+    (P / "extraction-replay.json").write_text(json.dumps(rows, indent=1))
 
 
 if __name__ == "__main__":

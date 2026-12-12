@@ -1,0 +1,2140 @@
+[
+ {
+  "row": 1,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "flag",
+  "recovered": null,
+  "ticks": [
+   0.38,
+   0.4,
+   0.42,
+   0.44,
+   0.46,
+   0.48,
+   0.5,
+   0.52,
+   0.54,
+   0.56,
+   0.58,
+   0.6
+  ],
+  "fit": null
+ },
+ {
+  "row": 7,
+  "truth": 1,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 42,
+  "truth": 1,
+  "previous": false,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "horizontal flag",
+  "recovered": null,
+  "ticks": [
+   6000.0,
+   6600.0,
+   7200.0,
+   7800.0,
+   8400.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 48,
+  "truth": 1,
+  "previous": false,
+  "axis": false,
+  "geometry": true,
+  "combined": true,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": {
+   "n": 3,
+   "within": true,
+   "r2": 0.9999264832014115,
+   "zero_offset_px": 1436.8461538461606,
+   "baseline": 184.94059405940592,
+   "fraction": 8.027073485174082,
+   "flag": true
+  }
+ },
+ {
+  "row": 95,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 100,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [
+   500.0,
+   1000.0,
+   1500.0,
+   2000.0,
+   2500.0,
+   3000.0,
+   3500.0,
+   4000.0,
+   4500.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 120,
+  "truth": 1,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 135,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "recovered": null,
+  "ticks": [
+   -16.0,
+   -12.0,
+   -8.0,
+   -4.0,
+   0.0,
+   4.0,
+   8.0,
+   12.0,
+   16.0,
+   20.0,
+   24.0,
+   28.0,
+   32.0,
+   36.0,
+   40.0,
+   44.0,
+   48.0,
+   52.0,
+   56.0,
+   60.0,
+   64.0,
+   68.0,
+   72.0,
+   76.0,
+   80.0,
+   84.0,
+   88.0,
+   92.0,
+   96.0,
+   100.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 149,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [
+   100000.0,
+   200000.0,
+   300000.0,
+   400000.0,
+   500000.0,
+   600000.0,
+   700000.0,
+   800000.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 158,
+  "truth": 1,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 246,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 258,
+  "truth": 1,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [
+   40.0,
+   60.0,
+   80.0,
+   100.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 299,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": true,
+  "combined": true,
+  "axis_status": "flag",
+  "recovered": null,
+  "ticks": [
+   3.85,
+   3.9,
+   3.95,
+   4.0,
+   4.05,
+   4.1,
+   4.2,
+   4.25,
+   4.3,
+   4.35
+  ],
+  "fit": {
+   "n": 4,
+   "within": true,
+   "r2": 0.9999947635754307,
+   "zero_offset_px": 3364.099999999985,
+   "baseline": 3.849084668192218,
+   "fraction": 8.538324873096409,
+   "flag": true
+  }
+ },
+ {
+  "row": 341,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": true,
+  "combined": true,
+  "axis_status": "flag",
+  "recovered": null,
+  "ticks": [
+   155000.0,
+   165000.0,
+   175000.0,
+   185000.0,
+   195000.0
+  ],
+  "fit": {
+   "n": 3,
+   "within": true,
+   "r2": 0.9995965413555017,
+   "zero_offset_px": 394.8919792647635,
+   "baseline": 158285.087054753,
+   "fraction": 4.645787991350159,
+   "flag": true
+  }
+ },
+ {
+  "row": 344,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 375,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": true,
+  "combined": true,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": {
+   "n": 3,
+   "within": true,
+   "r2": 0.9999729430274188,
+   "zero_offset_px": 27.6953955341202,
+   "baseline": 18.858442042796916,
+   "fraction": 0.30434500586945273,
+   "flag": true
+  }
+ },
+ {
+  "row": 465,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "flag",
+  "recovered": null,
+  "ticks": [
+   75.0,
+   80.0,
+   85.0,
+   90.0,
+   95.0,
+   100.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 487,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 505,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 512,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 515,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 578,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 584,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 616,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 622,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 676,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 682,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": {
+   "direction": "horizontal",
+   "bars": [
+    [
+     203,
+     139,
+     202,
+     24
+    ],
+    [
+     203,
+     211,
+     168,
+     24
+    ],
+    [
+     203,
+     282,
+     91,
+     25
+    ],
+    [
+     203,
+     354,
+     69,
+     25
+    ],
+    [
+     203,
+     426,
+     55,
+     24
+    ]
+   ],
+   "values": [
+    840.0,
+    620.0,
+    380.0,
+    320.0,
+    250.0
+   ],
+   "lengths": [
+    202,
+    168,
+    91,
+    69,
+    55
+   ],
+   "unit": "K",
+   "source": "Printed labels",
+   "base": null,
+   "matching": "color channel"
+  },
+  "ticks": [],
+  "fit": {
+   "n": 5,
+   "within": true,
+   "r2": 0.9801450053217134,
+   "zero_offset_px": 9.29989902389763,
+   "baseline": 35.49132947976863,
+   "fraction": 0.04603910407870114,
+   "flag": false
+  }
+ },
+ {
+  "row": 686,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 695,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 705,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 719,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 723,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "recovered": null,
+  "ticks": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 734,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 738,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 754,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 760,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 795,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 821,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 908,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [
+   10000.0,
+   20000.0,
+   30000.0,
+   40000.0,
+   50000.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 949,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 978,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 988,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": {
+   "n": 6,
+   "within": false,
+   "r2": 0.9460202187895937,
+   "zero_offset_px": -0.47712352260665347,
+   "baseline": -0.15951017930030031,
+   "fraction": -0.0014116080550492707,
+   "flag": false
+  }
+ },
+ {
+  "row": 990,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": {
+   "n": 5,
+   "within": false,
+   "r2": 0.9373900708680433,
+   "zero_offset_px": -17.645669291338727,
+   "baseline": -4.282165605095578,
+   "fraction": -0.06105767920878452,
+   "flag": false
+  }
+ },
+ {
+  "row": 1003,
+  "truth": 1,
+  "previous": false,
+  "axis": true,
+  "geometry": true,
+  "combined": true,
+  "axis_status": "horizontal flag",
+  "recovered": null,
+  "ticks": [
+   70.0,
+   80.0,
+   90.0,
+   100.0
+  ],
+  "fit": {
+   "n": 5,
+   "within": true,
+   "r2": 0.9999204076955207,
+   "zero_offset_px": 1254.865724381624,
+   "baseline": 69.91377104045672,
+   "fraction": 2.675619881410712,
+   "flag": true
+  }
+ },
+ {
+  "row": 1050,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 1051,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 1099,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": {
+   "n": 3,
+   "within": false,
+   "r2": 0.9771766694843618,
+   "zero_offset_px": -51.428571428571296,
+   "baseline": -105.88235294117618,
+   "fraction": -0.17733990147783205,
+   "flag": false
+  }
+ },
+ {
+  "row": 1128,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 1158,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 1177,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 1189,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 1231,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 1266,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 1275,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 1366,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": {
+   "n": 3,
+   "within": true,
+   "r2": 0.9859055433492414,
+   "zero_offset_px": 9.381515314347116,
+   "baseline": 6.658657513348584,
+   "fraction": 0.05422841222165963,
+   "flag": false
+  }
+ },
+ {
+  "row": 1373,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "flag",
+  "recovered": null,
+  "ticks": [
+   52000000.0,
+   54000000.0,
+   56000000.0,
+   58000000.0,
+   60000000.0,
+   62000000.0,
+   64000000.0,
+   66000000.0,
+   68000000.0,
+   70000000.0,
+   72000000.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 1407,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "recovered": null,
+  "ticks": [
+   0.0,
+   5.0,
+   10.0,
+   15.0,
+   20.0,
+   25.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 1461,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "flag",
+  "recovered": null,
+  "ticks": [
+   2400.0,
+   2500.0,
+   2600.0,
+   2700.0,
+   2800.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 1471,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": true,
+  "combined": true,
+  "axis_status": "flag",
+  "recovered": null,
+  "ticks": [
+   9.0,
+   11.0,
+   13.0,
+   15.0
+  ],
+  "fit": {
+   "n": 8,
+   "within": true,
+   "r2": 0.9993371803733647,
+   "zero_offset_px": 324.4836553524804,
+   "baseline": 6.94891861063273,
+   "fraction": 0.9543636922131776,
+   "flag": true
+  }
+ },
+ {
+  "row": 1482,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "flag",
+  "recovered": null,
+  "ticks": [
+   2.7,
+   2.8,
+   2.9,
+   3.0,
+   3.1,
+   3.2,
+   3.3,
+   3.4
+  ],
+  "fit": null
+ },
+ {
+  "row": 1535,
+  "truth": 1,
+  "previous": false,
+  "axis": false,
+  "geometry": true,
+  "combined": true,
+  "axis_status": "review",
+  "recovered": {
+   "direction": "horizontal",
+   "bars": [
+    [
+     179,
+     254,
+     728,
+     54
+    ],
+    [
+     181,
+     316,
+     382,
+     53
+    ],
+    [
+     183,
+     377,
+     363,
+     54
+    ]
+   ],
+   "values": [
+    387851.0,
+    298659.0,
+    293897.0
+   ],
+   "lengths": [
+    728,
+    382,
+    363
+   ],
+   "unit": "",
+   "source": "Printed labels",
+   "base": null,
+   "matching": "color channel"
+  },
+  "ticks": [],
+  "fit": {
+   "n": 3,
+   "within": true,
+   "r2": 0.9999984434624097,
+   "zero_offset_px": 777.7665308124206,
+   "baseline": 200333.08799162298,
+   "fraction": 1.0683606192478305,
+   "flag": true
+  }
+ },
+ {
+  "row": 1542,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [
+   10902.0,
+   14339.0,
+   23356.0,
+   35746.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 1569,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [
+   10.0,
+   20.0,
+   30.0,
+   40.0,
+   50.0,
+   60.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 1595,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": true,
+  "combined": true,
+  "axis_status": "review",
+  "recovered": {
+   "direction": "horizontal",
+   "bars": [
+    [
+     374,
+     112,
+     626,
+     53
+    ],
+    [
+     374,
+     178,
+     481,
+     52
+    ],
+    [
+     374,
+     245,
+     267,
+     51
+    ],
+    [
+     374,
+     312,
+     232,
+     52
+    ],
+    [
+     374,
+     377,
+     126,
+     52
+    ],
+    [
+     374,
+     443,
+     92,
+     53
+    ],
+    [
+     374,
+     510,
+     89,
+     52
+    ],
+    [
+     374,
+     575,
+     97,
+     52
+    ],
+    [
+     374,
+     643,
+     77,
+     51
+    ]
+   ],
+   "values": [
+    87.9,
+    67.7,
+    38.1,
+    33.4,
+    18.6,
+    13.9,
+    13.6,
+    14.8,
+    11.4
+   ],
+   "lengths": [
+    626,
+    481,
+    267,
+    232,
+    126,
+    92,
+    89,
+    97,
+    77
+   ],
+   "unit": "%",
+   "source": "Printed labels",
+   "base": null,
+   "matching": "color channel"
+  },
+  "ticks": [],
+  "fit": {
+   "n": 9,
+   "within": true,
+   "r2": 0.9999575203582448,
+   "zero_offset_px": 8.195119091872943,
+   "baseline": 1.1355370872716313,
+   "fraction": 0.013091244555707577,
+   "flag": true
+  }
+ },
+ {
+  "row": 1635,
+  "truth": 1,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 1652,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": true,
+  "combined": true,
+  "axis_status": "flag",
+  "recovered": null,
+  "ticks": [
+   32.0,
+   36.0,
+   40.0,
+   44.0
+  ],
+  "fit": {
+   "n": 4,
+   "within": true,
+   "r2": 0.9999931410665962,
+   "zero_offset_px": 2159.9083444296557,
+   "baseline": 29.898460924059997,
+   "fraction": 1.928489593240764,
+   "flag": true
+  }
+ },
+ {
+  "row": 1658,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 1694,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "inverted flag",
+  "recovered": null,
+  "ticks": [
+   170.0,
+   180.0,
+   190.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 1697,
+  "truth": 1,
+  "previous": false,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "horizontal flag",
+  "recovered": null,
+  "ticks": [
+   6.6,
+   6.8,
+   7.0,
+   7.2,
+   7.4,
+   7.6,
+   7.8,
+   8.0,
+   8.2,
+   8.4,
+   8.6
+  ],
+  "fit": null
+ },
+ {
+  "row": 1720,
+  "truth": 1,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 1723,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 1735,
+  "truth": 1,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": {
+   "direction": "vertical",
+   "bars": [
+    [
+     48,
+     313,
+     105,
+     525
+    ],
+    [
+     221,
+     337,
+     105,
+     501
+    ],
+    [
+     398,
+     356,
+     107,
+     483
+    ],
+    [
+     579,
+     393,
+     107,
+     446
+    ],
+    [
+     771,
+     413,
+     107,
+     426
+    ],
+    [
+     982,
+     411,
+     109,
+     428
+    ],
+    [
+     1196,
+     409,
+     107,
+     429
+    ],
+    [
+     1418,
+     407,
+     107,
+     431
+    ],
+    [
+     1637,
+     435,
+     105,
+     404
+    ],
+    [
+     1851,
+     455,
+     107,
+     383
+    ],
+    [
+     2063,
+     444,
+     107,
+     394
+    ]
+   ],
+   "values": [
+    3.13,
+    3.07,
+    3.0,
+    2.94,
+    2.91,
+    2.92,
+    2.92,
+    2.92,
+    2.87,
+    2.78,
+    2.85
+   ],
+   "lengths": [
+    525,
+    501,
+    483,
+    446,
+    426,
+    428,
+    429,
+    431,
+    404,
+    383,
+    394
+   ],
+   "unit": "",
+   "source": "Printed labels",
+   "base": null,
+   "matching": "aligned row"
+  },
+  "ticks": [],
+  "fit": {
+   "n": 11,
+   "within": true,
+   "r2": 0.973206196348221,
+   "zero_offset_px": 874.1892650084127,
+   "baseline": 1.9525020885547182,
+   "fraction": 1.6651224095398336,
+   "flag": false
+  }
+ },
+ {
+  "row": 1743,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 1759,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": {
+   "n": 5,
+   "within": false,
+   "r2": 0.19129901071056543,
+   "zero_offset_px": -423.2741566993678,
+   "baseline": -730.7617169373509,
+   "fraction": -0.6206365934008325,
+   "flag": false
+  }
+ },
+ {
+  "row": 1768,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 1977,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [
+   10.0,
+   20.0,
+   30.0,
+   40.0,
+   50.0,
+   70.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 1995,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "recovered": null,
+  "ticks": [
+   0.0,
+   20.0,
+   40.0,
+   60.0,
+   80.0,
+   100.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 2036,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 2055,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "recovered": null,
+  "ticks": [
+   0.0,
+   50.0,
+   100.0,
+   150.0,
+   200.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 2058,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [
+   3.0,
+   5.0,
+   6.0,
+   8.0,
+   9.0,
+   10.0
+  ],
+  "fit": {
+   "n": 10,
+   "within": true,
+   "r2": 0.9999959788418497,
+   "zero_offset_px": 2.51851210182813,
+   "baseline": 0.12043412185340932,
+   "fraction": 0.0021824194989845144,
+   "flag": false
+  }
+ },
+ {
+  "row": 2066,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 2073,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": true,
+  "combined": true,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": {
+   "n": 6,
+   "within": true,
+   "r2": 0.9999992707766632,
+   "zero_offset_px": 2.8461067792592085,
+   "baseline": 14864851.298782704,
+   "fraction": 0.007883952297116921,
+   "flag": true
+  }
+ },
+ {
+  "row": 2105,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "recovered": null,
+  "ticks": [
+   0.0,
+   5.0,
+   10.0,
+   15.0,
+   20.0,
+   25.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 2111,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [
+   20.0,
+   40.0,
+   60.0,
+   80.0,
+   100.0,
+   120.0,
+   140.0,
+   160.0,
+   180.0,
+   200.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 2125,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [
+   50000.0,
+   150000.0,
+   200000.0,
+   250000.0,
+   300000.0,
+   350000.0,
+   400000.0,
+   450000.0,
+   550000.0,
+   600000.0,
+   650000.0,
+   700000.0,
+   750000.0,
+   800000.0,
+   850000.0,
+   900000.0,
+   950000.0,
+   1000000.0,
+   1050000.0,
+   1100000.0,
+   1150000.0,
+   1200000.0,
+   1300000.0,
+   1350000.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 2131,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 2148,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [
+   5000.0,
+   10000.0,
+   15000.0,
+   20000.0,
+   25000.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 2199,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [
+   10.0,
+   20.0,
+   30.0,
+   40.0,
+   50.0,
+   60.0,
+   70.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 2234,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 2236,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 2250,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [
+   500000000.0,
+   1000000000.0,
+   1500000000.0,
+   2000000000.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 2292,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 2305,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [
+   5.0,
+   10.0,
+   15.0,
+   20.0,
+   25.0,
+   30.0
+  ],
+  "fit": {
+   "n": 12,
+   "within": true,
+   "r2": 0.9999821223870093,
+   "zero_offset_px": 0.470534464394986,
+   "baseline": 0.016106100336821583,
+   "fraction": 0.0005641900052697674,
+   "flag": false
+  }
+ },
+ {
+  "row": 2313,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "recovered": null,
+  "ticks": [
+   0.0,
+   10.0,
+   20.0,
+   30.0,
+   40.0,
+   50.0,
+   60.0,
+   70.0,
+   80.0,
+   90.0,
+   100.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 2325,
+  "truth": 0,
+  "previous": false,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "horizontal flag",
+  "recovered": null,
+  "ticks": [
+   30.0,
+   35.0,
+   40.0,
+   45.0,
+   50.0,
+   55.0,
+   60.0,
+   65.0,
+   70.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 2338,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [
+   1.0,
+   2.0,
+   3.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 2344,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [
+   20.0,
+   40.0,
+   60.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 2345,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 2420,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 2425,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 2432,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 2455,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "recovered": null,
+  "ticks": [
+   0.0,
+   25.0,
+   50.0,
+   75.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 2463,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "recovered": null,
+  "ticks": [
+   0.0,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.5
+  ],
+  "fit": null
+ },
+ {
+  "row": 2485,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "recovered": null,
+  "ticks": [
+   0.0,
+   0.2,
+   0.4
+  ],
+  "fit": null
+ },
+ {
+  "row": 2488,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [
+   10.0,
+   20.0,
+   30.0,
+   40.0,
+   50.0,
+   60.0,
+   70.0,
+   80.0,
+   90.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 2528,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 2534,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 2544,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "recovered": null,
+  "ticks": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0,
+   10.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 2545,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": null
+ },
+ {
+  "row": 2555,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "recovered": null,
+  "ticks": [
+   0.0,
+   5.0,
+   10.0,
+   15.0,
+   20.0,
+   25.0
+  ],
+  "fit": null
+ },
+ {
+  "row": 2561,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "recovered": null,
+  "ticks": [],
+  "fit": {
+   "n": 6,
+   "within": true,
+   "r2": 0.9977822821112275,
+   "zero_offset_px": 0.18350100603605407,
+   "baseline": 0.005564708035872775,
+   "fraction": 0.00046105780411068864,
+   "flag": false
+  }
+ },
+ {
+  "row": 2583,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "recovered": null,
+  "ticks": [
+   0.0,
+   25.0,
+   50.0,
+   75.0,
+   100.0,
+   125.0,
+   150.0,
+   175.0,
+   200.0,
+   225.0
+  ],
+  "fit": null
+ }
+]
