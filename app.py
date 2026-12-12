@@ -109,7 +109,7 @@ with right:
     if lf['value'] is None:
         st.info('Lie factor unavailable. '+lf['reason'])
     else:
-        st.metric("Tufte’s lie factor",interval_text(lf))
+        st.metric(f"Tufte’s lie factor · {lf['confidence']} confidence",interval_text(lf))
         st.caption(f"Nominal {lf['value']:.2f}× · Rounding and ±2 px per endpoint.")
         if lf['wide']:st.caption("Low confidence · The interval is unbounded or wider than 25% of the nominal factor.")
         if lf['includes_one']:st.caption("Low confidence · Proportional change (1×) is possible.")
@@ -158,7 +158,7 @@ selected=factor(selection,(a,b))
 if not changed and not analysis['blocked'] and selected['value'] is not None and not selected['wide'] and not selected['includes_one']:
     selected['confidence']='Moderate'
 ratio=selected['value']
-e.metric('Selected pair factor',interval_text(selected))
+e.metric("Selected pair factor" + (f" · {selected['confidence']} confidence" if selected['value'] is not None else ''),interval_text(selected))
 if changed:st.caption('Manual or edited values use the precision of the parsed numbers. Trailing zeros may be lost. Each endpoint allows ±2 px.')
 if ratio is None:st.info(selected['reason'])
 else:st.caption(f"Nominal {ratio:.2f}× · {selected['confidence']} confidence · Rounding and ±2 px per endpoint")
@@ -179,5 +179,5 @@ if not analysis['blocked']:
 st.caption('The 5-point cutoff is a display heuristic. A discrepancy alone does not establish deceptive intent.')
 reviewed=st.checkbox('I checked the bars, units and values against the original.',key=repr((sha,vals,lens,a,b,manual)))
 if reviewed:
-    report=dict(original_lie_factor=lf,selected_lie_factor=selected,original_measured_bars=analysis['measured_bars'],original_baseline_px=analysis['baseline'],original_zero_px=analysis['zero'],reconstructed=bool(corrected_png),version='0.9-rc1',ocr_retry=g.get('ocr_retry') if g else None,configuration='C' if use_geometry else 'B',matching=None if manual else g.get('matching'),printed_fit=fit_result,image_sha256=sha,source=source,selection='Outlined bars only, source bars may be skipped' if not manual else 'Entered pair',image_size=list(im.size),values=vals,lengths=lens,length_unit='chart units' if manual else 'pixels',unit=unit,baseline=base if manual else g['base'],bars_xywh=None if manual else g['bars'],pair=[a+1,b+1],actual_percent=actual,length_percent=shown,axis_ticks=ticks,axis_check=verdict)
+    report=dict(original_lie_factor=lf,selected_lie_factor=selected,original_measured_bars=analysis['measured_bars'],original_baseline_px=analysis['baseline'],original_zero_px=analysis['zero'],reconstructed=bool(corrected_png),version='0.9.0-rc.3',ocr_retry=g.get('ocr_retry') if g else None,configuration='C' if use_geometry else 'B',matching=None if manual else g.get('matching'),printed_fit=fit_result,image_sha256=sha,source=source,selection='Outlined bars only, source bars may be skipped' if not manual else 'Entered pair',image_size=list(im.size),values=vals,lengths=lens,length_unit='chart units' if manual else 'pixels',unit=unit,baseline=base if manual else g['base'],bars_xywh=None if manual else g['bars'],pair=[a+1,b+1],actual_percent=actual,length_percent=shown,axis_ticks=ticks,axis_check=verdict)
     st.download_button('Save audit JSON',json.dumps(report,indent=2),'distort-'+sha[:10]+'.json','application/json')

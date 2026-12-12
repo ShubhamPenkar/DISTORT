@@ -37,7 +37,9 @@ for i in [259, 1623, 2507, 201]:
         b.label == "Save audit JSON" for b in a.get("download_button")
     )
     assert len(a.get("file_uploader")) == 1
-    assert "–" in a.metric[-1].value
+    for metric in a.metric:
+        if "factor" in metric.label:
+            assert "–" in metric.value and "confidence" in metric.label
     expected = {259: "7.15", 1623: "1.88", 2507: "1.01", 201: "49.00"}[i]
     assert any("Nominal " + expected in c.value for c in a.caption)
 a.sidebar.toggle[0].set_value(True).run()

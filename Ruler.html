@@ -55,7 +55,7 @@ function render(){
  if((z-p)*(z-q)<=0){el('metrics').textContent='Pick both ends on the same side of the baseline.';return}
  const result=calc(+a.value,+b.value,l,m)
  if(!result)return
- let [u,w,f]=result,fmt=n=>(n>0?'+':'')+n.toFixed(1)+'%',factor=f===null?'Unavailable':bounds(a.value,b.value,l,m)+' (nominal '+f.toFixed(2)+'×)'
+ let [u,w,f]=result,fmt=n=>(n>0?'+':'')+n.toFixed(1)+'%',factor=f===null?'Unavailable':bounds(a.value,b.value,l,m)
  summary='A → B    Values '+fmt(u)+'     Lengths '+fmt(w)+'     Factor '+factor
  el('metrics').innerHTML='Value change<b>'+fmt(u)+'</b>Length change · '+l+' to '+m+' px<b>'+fmt(w)+'</b>Geometric factor<b>'+factor+'</b><small>'+(u*w<0?'Opposite directions. Check both values.':'Entered precision and ±2 px per endpoint.')+'</small>'
  save.disabled=false
