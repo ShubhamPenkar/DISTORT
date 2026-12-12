@@ -1,0 +1,143 @@
+from extract import ROOT, RapidOCR, extract
+from detector import infer
+import streamlit as st
+from PIL import Image
+from io import BytesIO
+from pathlib import Path
+import csv,json
+st.set_page_config(page_title='DISTORT | Chart audit',layout='wide')
+
+from geometry import measure
+from evidence import overlay,card,comparison
+import pandas as pd
+import math
+st.markdown("""<style>.block-container{max-width:1250px;padding-top:3.4rem}
+h1,h2,h3{color:inherit;letter-spacing:-.035em}
+div[data-testid=stMetricValue]{font-variant-numeric:tabular-nums}
+</style>""",unsafe_allow_html=True)
+st.markdown('**DISTORT**　 /　 Chart review　 ·　 Local processing')
+st.title('Do the bars match the numbers?')
+st.write('Upload a chart or try a real example. For best results use solid, unstacked bars on a single linear scale.')
+with st.sidebar:
+    st.header('Chart source')
+    st.caption('For paste and drag-and-drop, open Ruler.html directly or switch on the screen ruler below.')
+    upload=st.file_uploader('Local image',type=['png','jpeg','jpg','webp'])
+    st.caption('Processing stays on this computer. Clear the upload to return to the examples.')
+@st.cache_resource
+def ocr():
+    return RapidOCR(intra_op_num_threads=3,inter_op_num_threads=1)
+
+def read(data):
+    try:return extract(ocr(),data)
+    except Exception:st.error('Cannot read this image. Try a PNG screenshot.');st.stop()
+
+if upload:
+    data=upload.getvalue()
+    if len(data)>15000000:st.error('Choose a file below 15 MB.');st.stop()
+    try:im=Image.open(BytesIO(data))
+    except Exception:st.error('Invalid image');st.stop()
+    if im.width*im.height>16000000:st.error('Choose a smaller resolution.');st.stop()
+    import hashlib
+    sid=hashlib.sha256(data).hexdigest()
+    if st.session_state.get('last_id')!=sid:
+        with st.spinner('Reading tick labels locally…'):st.session_state.last_result=read(data)
+        st.session_state.last_id=sid
+    result=st.session_state.last_result
+else:
+    st.session_state.pop('last_result',None)
+    st.session_state.pop('last_id',None)
+    options=sorted(int(p.stem) for p in ROOT.glob('*.img') if p.with_suffix('.json').exists() and p.stem.isdigit())
+    dev_file=Path(__file__).with_name('dev.csv')
+    dev=set()
+    if dev_file.is_file():
+        with dev_file.open(newline='',encoding='utf-8-sig') as f:
+            dev={int(r['row_id']) for r in csv.DictReader(f)}
+    options=[i for i in options if i in dev]
+    if not options:st.info('Upload a PNG or JPEG in the sidebar to begin.');st.stop()
+    i=st.sidebar.selectbox('Misviz development row',options,index=options.index(259) if 259 in options else 0)
+    im=Image.open(ROOT/f'{i}.img')
+    result=json.loads((ROOT/f'{i}.json').read_text())
+if st.sidebar.toggle('Use the screen ruler',help='Measure two bars by clicking their shared baseline and their ends.'):
+    import base64, streamlit.components.v1 as components
+    if im.width*im.height>16000000:
+        st.warning('This image is too large for the ruler. Use a smaller crop.')
+        st.stop()
+    data=BytesIO()
+    im.convert('RGB').save(data,'PNG')
+    b64=base64.b64encode(data.getvalue()).decode('ascii')
+    page=Path(__file__).with_name('Ruler.html').read_text(encoding='utf8')
+    hook="""let embedded=new Image()
+embedded.onload=()=>{src=embedded;demo=false;a.value=b.value='';el('name').textContent='Current chart';start()}
+embedded.src='data:image/png;base64,"""+b64+"'"
+    components.html(page.replace('/*EMBED*/',hook),height=980,scrolling=True)
+    st.stop()
+verdict,ticks=infer(result['size'],result['boxes'])
+
+sha=result['sha256']
+g=measure(im,result['boxes'])
+with st.sidebar:
+    st.markdown('**Try these Misviz examples**')
+    st.write('259  ·  Vertical bars\n\n1623  ·  Horizontal bars\n\n2507  ·  Percentage labels\n\n201  ·  Dark background')
+    st.caption('Misviz · ACL 2026 · Academic examples only. Original image rights remain with the publishers.')
+    st.link_button('Read the benchmark paper','https://aclanthology.org/2026.acl-long.398/')
+left,right=st.columns([1.45,1],gap='large')
+with left:
+    st.subheader('01   Inspect the chart')
+    if g and st.toggle('Outline measured bars',value=True):
+        st.image(overlay(im,g),use_container_width=True)
+    else:st.image(im.convert('RGB'),use_container_width=True)
+    st.caption('Image ID  '+sha[:16]+'   ·   '+str(im.width)+' × '+str(im.height)+' px')
+with right:
+    st.subheader('02   Check the evidence')
+    if verdict=='flag':st.warning('Possible truncated scale. The fitted left axis places zero below the image.')
+    elif verdict=='zero visible':st.info('A zero tick is visible. Verify that it belongs to these bars.')
+    else:st.write('The left axis alone is inconclusive.')
+    if ticks:st.caption('Scale readings   '+ ' · '.join(f'{n:g}' for n in ticks[:15]))
+    if g:
+        st.markdown(f"**{len(g['bars'])} candidate bars** · {g['direction']} · {g['source']}")
+        if g['base'] is not None:st.caption(f"Estimated bar baseline ≈ {g['base']:.3g} {g['unit']}. Values are inferred from the same axis, not independently verified.")
+        st.caption('Only a subset of the bars may be outlined. Check every outline and edit any misread values or lengths. Ignore groups, stacks, perspective effects and dual axes.')
+    else:st.warning('No reliable set of bars and values found. Try cropping to the plot with its labels or enter two values below.')
+    manual=st.checkbox('Use a known baseline and two source values',value=not g,disabled=not g,key='manual'+sha)
+    if manual:
+        base=st.number_input('Baseline',min_value=0.,value=None,key='base'+sha)
+        vals=[st.number_input(f'Bar {n} value',value=None,key=str(n)+sha) for n in [1,2]]
+        if None in [base,*vals]:st.stop()
+        lens=[v-base for v in vals]
+        a,b=0,1
+        source='Manual baseline model'
+        unit=''
+    else:
+        table=st.data_editor(pd.DataFrame({'Bar':range(1,len(g['bars'])+1),'Value':g['values'],'Pixels':g['lengths']}),disabled=['Bar'],hide_index=True,key='table'+sha,height=min(248,38+35*len(g['bars'])),use_container_width=True)
+        vals,lens=table.Value.tolist(),table.Pixels.tolist()
+        if any(pd.isna(v) for v in vals+lens):st.warning('Fill all measurements.');st.stop()
+        source='Edited measurements' if vals!=g['values'] or lens!=g['lengths'] else g['source']
+        unit=g['unit']
+        c,d=st.columns(2)
+        a=c.selectbox('From bar',range(1,len(vals)+1),key='a'+sha)-1
+        b=d.selectbox('To bar',range(1,len(vals)+1),index=len(vals)-1,key='b'+sha)-1
+if a==b or any(not math.isfinite(v) or v<=0 for v in vals+lens):
+    st.warning('Choose distinct bars with positive values and lengths above baseline.');st.stop()
+actual,shown=comparison(vals,lens,a,b)
+st.divider()
+st.subheader(f'03   Compare bar {a+1} with bar {b+1}')
+c,d,e=st.columns(3)
+c.metric('Change in value',f'{actual:+.2f}%')
+d.metric('Change in length',f'{shown:+.2f}%')
+ratio=shown/actual if abs(actual)>=1 else None
+e.metric('Geometric factor',f'{ratio:.2f}×' if ratio is not None and ratio>=0 else '—')
+if shown*actual<0:st.error('The changes point in opposite directions. Check bar assignments and labels.')
+elif ratio is None:st.info('The value change is below 1%. A ratio would be unstable.')
+elif abs(shown-actual)>5:st.warning(f'The changes differ by {abs(shown-actual):.1f} percentage points. Verify the baseline and values before sharing.')
+else:st.write('The two changes are within five percentage points. Other chart issues may still exist.')
+if manual:
+    st.caption('Calculated lengths use the entered baseline. These are chart units, not pixel measurements.')
+else:
+    png=card(vals,lens,a,b,source,sha,unit,g)
+    st.image(png,use_container_width=True)
+st.caption('The 1% and 5-point cutoffs are display heuristics. A discrepancy alone does not establish deceptive intent.')
+reviewed=st.checkbox('I checked the bars, units and values against the original.',key=repr((sha,vals,lens,a,b,manual)))
+if reviewed:
+    report=dict(version='0.3',image_sha256=sha,source=source,selection='Outlined bars only, source bars may be skipped' if not manual else 'Entered pair',image_size=list(im.size),values=vals,lengths=lens,length_unit='chart units' if manual else 'pixels',unit=unit,baseline=base if manual else g['base'],bars_xywh=None if manual else g['bars'],pair=[a+1,b+1],actual_percent=actual,length_percent=shown,axis_ticks=ticks,axis_check=verdict)
+    if not manual:st.download_button('Save comparison PNG',png,'distort-'+sha[:10]+'.png','image/png')
+    st.download_button('Save audit JSON',json.dumps(report,indent=2),'distort-'+sha[:10]+'.json','application/json')

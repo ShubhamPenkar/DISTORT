@@ -1,0 +1,51 @@
+"""Pixel-derived OCR only. No identifiers or benchmark labels enter infer()."""
+import re, itertools, json, csv, sys
+from pathlib import Path
+from collections import Counter
+
+def infer(size,boxes):
+    h,w=size
+    points=[]
+    for box,t,s in boxes:
+        match=re.fullmatch(r'[$₹£€]?([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)([%kKmMbB]?)',t.replace(' ','').replace('−','-'))
+        if not match or s<0.72:continue
+        right=max(z[0] for z in box)
+        y=sum(z[1] for z in box)/4
+        if right<.35*w:
+            points.append((y,right,float(match[1].replace(',','')),match[2]))
+    best=[]
+    for a,b in itertools.combinations(sorted(points),2):
+        if b[0]-a[0]<.22*h or a[2]<=b[2] or a[3]!=b[3]:continue
+        scale=(b[0]-a[0])/(a[2]-b[2])
+        zero=a[0]+scale*a[2]
+        ticks=[p for p in points if abs(p[1]-a[1])<=max(5,.018*w) and p[3]==a[3] and abs(p[0]+scale*p[2]-zero)<=max(3,.009*h)]
+        if b in ticks and len(set(p[2] for p in ticks))>=3 and len(ticks)>len(best):
+            best=ticks
+            origin=zero
+    if not best:return 'review',[]
+    values=sorted(set(p[2] for p in best))
+    if 0 in values:return 'zero visible',values
+    if min(values)>0 and origin>h*1.02:return 'flag',values
+    return 'review',values
+
+def evaluate(split):
+    from benchmark import ROOT,records
+    rows=[]
+    seen=set()
+    for i,x in records(split):
+        f=ROOT/f'{i}.json'
+        verdict,values='missing',[]
+        digest=''
+        if f.exists():
+            d=json.loads(f.read_text())
+            digest=d['sha256']
+            verdict,values=infer(d['size'],d['boxes'])
+            if digest in seen:print('Duplicate image',i)
+            seen.add(digest)
+        rows.append([i,int('truncated axis' in x['misleader']),verdict,values,digest])
+    print(Counter((r[1],r[2]) for r in rows))
+    with Path(__file__).with_name(split+'.csv').open('w',newline='') as out:
+        writer=csv.writer(out)
+        writer.writerow(['row_id','truncated_axis','decision','tick_values','sha256'])
+        writer.writerows(rows)
+if __name__=='__main__':evaluate(sys.argv[1])

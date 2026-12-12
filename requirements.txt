@@ -1,0 +1,12 @@
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.29.0
+numpy==2.1.0
+opencv-python==4.10.0.84
+Pillow==10.4.0
+streamlit==1.44.0
+pandas>=2.2,<3
+requests==2.32.3
+pyclipper==1.4.0
+shapely==2.2.0
+matplotlib==3.9.2
+scikit-learn==1.6.1

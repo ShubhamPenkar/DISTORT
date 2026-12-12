@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DISTORT • Screen ruler</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px;max-width:1240px;font:16px/1.5 system-ui;background:#f4f5f0;color:#12383a}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #bdcbc7;padding-bottom:16px}strong{letter-spacing:.14em}small{color:#496464}h1{font-size:clamp(24px,4vw,42px);letter-spacing:-.05em;line-height:1.08;margin:24px 0 12px}main{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-top:20px}article,aside{background:white;border:1px solid #dce4dc;border-radius:16px;padding:20px;min-width:0}button,select,input,.file{font:inherit;border:1px solid #a4bcb7;border-radius:8px;padding:8px 12px;background:white;color:inherit}button,.file,select{cursor:pointer}.file,#save{background:#006959;color:white}button:disabled{opacity:.4;cursor:default}canvas{display:block;max-width:100%;max-height:58vh;margin:18px auto;cursor:crosshair;touch-action:manipulation}input{width:100%;margin:5px 0 14px}input[type=file]{display:none}#guide{background:#def2e9;padding:12px;border-radius:8px;font-weight:600}b{display:block;font-size:25px;line-height:1.3;margin-bottom:8px}#metrics{border-top:1px solid #dfebe7;margin-top:10px;padding-top:14px}#notice{font-size:14px;color:#9e3e19}@media(max-width:760px){main{display:block}aside{margin-top:12px}body{padding:12px}}
+</style>
+<header><strong>DISTORT　/　RULER</strong><small>Offline · No uploads to a server</small></header>
+<h1>Measure what the chart shows.</h1>
+<nav><span>Paste a screenshot with Ctrl+V, drop an image or choose a file.</span><label class="file">Open image<input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label></nav>
+<main><article><nav><select id="dir" aria-label="Bar direction"><option>Vertical</option><option>Horizontal</option></select><button id="undo">Undo point</button><button id="reset">Clear points</button></nav>
+<p id="guide" role="status"></p><canvas id="plot" width="880" height="460"></canvas>
+<small id="name"></small><p id="notice" role="alert"></p>
+<small>Use two bars sharing a baseline and linear scale. Skip stacks, perspective effects and separate axes. To adjust a point, select its marker and click again.</small>
+</article><aside><strong>SOURCE VALUES</strong><p>Enter the numbers printed on the bars in the same units.</p>
+<label>Bar A<input type="number" id="a" step="any" min="0"></label><label>Bar B<input type="number" id="b" step="any" min="0"></label>
+<div id="metrics" aria-live="polite"></div><p><button id="save" disabled>Save annotated PNG</button></p>
+<small>Check every point and value before sharing. The export includes the original image. Only redistribute images you have permission to share.</small></aside></main>
+<script>
+const el=id=>document.getElementById(id), c=el('plot'), ctx=c.getContext('2d'), a=el('a'), b=el('b'), dir=el('dir'), save=el('save')
+let src=new Image(),pts=[],editing=-1,summary='',demo=true
+const instructions=['Click the shared baseline.','Click the outer edge of bar A.','Click the outer edge of bar B.','Check the guides against the bars.']
+function calc(x,y,l,m){
+ if(![x,y,l,m].every(v=>Number.isFinite(v)&&v>0))return null
+ const actual=100*(y/x-1),visual=100*(m/l-1)
+ if(!Number.isFinite(actual)||!Number.isFinite(visual))return null
+ return [actual,visual,Math.abs(actual)<1||actual*visual<0?null:visual/actual]
+}
+function render(){
+ let W=c.width,H=c.height,k=Math.max(W,H)/800,v=dir.selectedIndex===0
+ ctx.drawImage(src,0,0,W,H)
+ const guides=['#173e54','#b43d18','#00725e']
+ pts.forEach(([x,y],i)=>{
+  ctx.beginPath();ctx.moveTo(v?0:x,v?y:0);ctx.lineTo(v?W:x,v?y:H)
+  ctx.strokeStyle='white';ctx.lineWidth=4*k;ctx.stroke();ctx.strokeStyle=guides[i];ctx.lineWidth=2*k;ctx.stroke()
+  ctx.beginPath();ctx.arc(x,y,(editing===i?16:12)*k,0,7);ctx.fillStyle=guides[i];ctx.fill()
+  ctx.fillStyle='white';ctx.font='bold '+14*k+'px sans-serif';ctx.textAlign='center';ctx.fillText(['L','A','B'][i],x,y+5*k)
+ })
+ el('guide').textContent=instructions[editing<0?pts.length:editing]
+ el('metrics').textContent='Set three points and enter two positive values.'
+ save.disabled=true
+ if(pts.length!==3||editing>=0)return
+ const [z,p,q]=pts.map(r=>r[v?1:0]),l=Math.abs(z-p),m=Math.abs(z-q)
+ if((z-p)*(z-q)<=0){el('metrics').textContent='Pick both ends on the same side of the baseline.';return}
+ const result=calc(+a.value,+b.value,l,m)
+ if(!result)return
+ let [u,w,f]=result,fmt=n=>(n>0?'+':'')+n.toFixed(1)+'%',factor=f===null?'Unavailable':f.toFixed(2)+'×'
+ summary='A → B    Values '+fmt(u)+'     Lengths '+fmt(w)+'     Factor '+factor
+ el('metrics').innerHTML='Value change<b>'+fmt(u)+'</b>Length change · '+l+' to '+m+' px<b>'+fmt(w)+'</b>Geometric factor<b>'+factor+'</b><small>'+(u*w<0?'Opposite directions. Check both values.':Math.abs(u)<1?'Ratio suppressed for changes below 1%.':'Relative length change divided by relative value change.')+'</small>'
+ save.disabled=false
+}
+function start(){
+ pts=[];editing=-1;c.width=src.width;c.height=src.height;render()
+}
+function openFile(f){
+ if(!f||!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>15000000){el('notice').textContent='Use a PNG, JPEG or WebP under 15 MB.';return}
+ let img=new Image(),url=URL.createObjectURL(f)
+ img.onload=()=>{URL.revokeObjectURL(url);if(img.width*img.height>16000000){el('notice').textContent='Choose an image under 16 megapixels.';return}
+ src=img;demo=false;a.value=b.value='';el('name').textContent=f.name;el('notice').textContent='';start()}
+ img.onerror=()=>{URL.revokeObjectURL(url);el('notice').textContent='Cannot decode this image.'};img.src=url
+}
+c.onclick=e=>{
+ const r=c.getBoundingClientRect(),p=[Math.round((e.clientX-r.left)*c.width/r.width),Math.round((e.clientY-r.top)*c.height/r.height)]
+ if(editing>=0){pts[editing]=p;editing=-1}
+ else if(pts.length<3)pts.push(p)
+ else editing=pts.findIndex(([x,y])=>Math.hypot(x-p[0],y-p[1])<.035*Math.max(c.width,c.height))
+ render()
+}
+el('file').onchange=e=>openFile(e.target.files[0])
+document.onpaste=e=>{if(e.clipboardData.files.length)openFile(e.clipboardData.files[0])}
+document.ondragover=e=>e.preventDefault()
+document.ondrop=e=>{e.preventDefault();openFile(e.dataTransfer.files[0])}
+el('undo').onclick=()=>{editing=-1;pts.pop();render()}
+el('reset').onclick=dir.onchange=start
+a.oninput=b.oninput=render
+save.onclick=()=>{
+ const out=document.createElement('canvas'),g=out.getContext('2d')
+ out.width=1100;let h=Math.round(Math.min(c.height*1100/c.width,1450)),w=Math.round(c.width*h/c.height)
+ out.height=h+160;g.fillStyle='#12383a';g.fillRect(0,0,out.width,out.height);g.drawImage(c,(1100-w)/2,0,w,h)
+ g.fillStyle='white';g.font='bold 27px sans-serif';g.fillText('DISTORT    /    '+summary,26,h+48,1040)
+ g.font='22px sans-serif';g.fillText('Manual measurement    •    A = '+a.value+'    B = '+b.value+(demo?'    •    Illustrative example':''),26,h+90,1040)
+ g.fillText('Shared baseline marked L. Verify values and endpoints against the original.',26,h+130)
+ const link=document.createElement('a');link.download='distort-review.png';link.href=out.toDataURL();link.click()
+}
+function init(){
+ const sample=document.createElement('canvas');sample.width=880;sample.height=460
+ const g=sample.getContext('2d');g.fillStyle='#f2f5f4';g.fillRect(0,0,880,460);g.fillStyle='#245367'
+ g.font='bold 28px sans-serif';g.fillText('Illustrative example',35,48)
+ g.fillRect(190,300,160,100);g.fillRect(530,100,160,300)
+ g.fillText('98',255,282);g.fillText('102',584,82);g.fillRect(80,400,720,3);g.fillText('96',24,410)
+ src=sample;a.value=98;b.value=102;el('name').textContent='Practice chart · illustrative only · baseline value 96';start()
+}
+init()
+/*EMBED*/
+</script></html>

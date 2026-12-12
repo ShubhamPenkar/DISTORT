@@ -1,0 +1,18 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
+const html=fs.readFileSync(__dirname+'/Ruler.html','utf8')
+const nodes={}
+const mock=()=>({selectedIndex:0,getContext:()=>new Proxy({},{get:()=>()=>{}}),getBoundingClientRect:()=>({left:0,top:0,width:880,height:460}),toDataURL:()=>'data:',click:()=>{}})
+const document={getElementById:id=>nodes[id]??=mock(),createElement:mock}
+vm.runInNewContext(html.split('<script>')[1].split('</script>')[0],{document,Image:class{}})
+const click=(x,y)=>nodes.plot.onclick({clientX:x,clientY:y})
+click(100,400);click(270,300);click(610,100)
+assert.match(nodes.metrics.innerHTML,/49.00×/)
+assert.equal(nodes.save.disabled,false);nodes.save.onclick()
+nodes.undo.onclick();assert.equal(nodes.save.disabled,true)
+nodes.dir.selectedIndex=1;nodes.dir.onchange()
+click(80,420);click(180,310);click(380,130)
+assert.match(nodes.metrics.innerHTML,/49.00×/)
+nodes.a.value=102;nodes.a.oninput()
+assert.match(nodes.metrics.innerHTML,/Unavailable/)
+click(380,130);click(30,130);assert.equal(nodes.save.disabled,true)
+console.log('Passed vertical, export action, undo, horizontal, equal values and invalid baseline tests.')
