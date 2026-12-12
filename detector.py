@@ -28,6 +28,23 @@ def infer(size,boxes):
     if min(values)>0 and origin>h*1.02:return 'flag',values
     return 'review',values
 
+def check_truncation(size, boxes):
+    """App rule. Keep infer() unchanged for reproducibility of the validation pilot."""
+    decision, ticks = infer(size, boxes)
+    if decision != "review" or ticks:
+        return decision, ticks
+    # Inverted scales increase downward. Mirror OCR centers, not the pixels.
+    height, _ = size
+    reflected = [
+        ([[x, height - y] for x, y in corners], text, confidence)
+        for corners, text, confidence in boxes
+    ]
+    reverse, reverse_ticks = infer(size, reflected)
+    if reverse == "flag":
+        return "inverted flag", reverse_ticks
+    return "review", []
+
+
 def evaluate(split):
     from benchmark import ROOT,records
     rows=[]

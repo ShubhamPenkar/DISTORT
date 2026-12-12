@@ -1,0 +1,127 @@
+{
+  "misses": [
+    {
+      "row": 7,
+      "image_id": "000124_bec0c03f1b9e26c3",
+      "fit": [],
+      "pilot_flag": false,
+      "scaled_flag": false
+    },
+    {
+      "row": 42,
+      "image_id": "000808_b878c7ce183165ce",
+      "fit": [],
+      "pilot_flag": false,
+      "scaled_flag": false
+    },
+    {
+      "row": 48,
+      "image_id": "000868_ee91914ec76a3c91",
+      "fit": [],
+      "pilot_flag": false,
+      "scaled_flag": false
+    },
+    {
+      "row": 120,
+      "image_id": "002109_d5e92b1e1ee19518",
+      "fit": [],
+      "pilot_flag": false,
+      "scaled_flag": false
+    },
+    {
+      "row": 158,
+      "image_id": "002838_851df8ce73511a66",
+      "fit": [],
+      "pilot_flag": false,
+      "scaled_flag": false
+    },
+    {
+      "row": 258,
+      "image_id": "004586_aa352d6a6a6a6cac",
+      "fit": [
+        40.0,
+        60.0,
+        80.0,
+        100.0
+      ],
+      "pilot_flag": false,
+      "scaled_flag": false
+    },
+    {
+      "row": 1003,
+      "image_id": "95851327193",
+      "fit": [],
+      "pilot_flag": false,
+      "scaled_flag": false
+    },
+    {
+      "row": 1535,
+      "image_id": "asodtm",
+      "fit": [],
+      "pilot_flag": false,
+      "scaled_flag": false
+    },
+    {
+      "row": 1635,
+      "image_id": "idvuig",
+      "fit": [],
+      "pilot_flag": false,
+      "scaled_flag": false
+    },
+    {
+      "row": 1694,
+      "image_id": "mtl0iu",
+      "fit": [],
+      "pilot_flag": true,
+      "scaled_flag": false
+    },
+    {
+      "row": 1697,
+      "image_id": "muwj8n",
+      "fit": [],
+      "pilot_flag": false,
+      "scaled_flag": false
+    },
+    {
+      "row": 1720,
+      "image_id": "oa79u9",
+      "fit": [],
+      "pilot_flag": false,
+      "scaled_flag": false
+    },
+    {
+      "row": 1735,
+      "image_id": "pmiwxu",
+      "fit": [],
+      "pilot_flag": false,
+      "scaled_flag": false
+    }
+  ],
+  "changed": [
+    {
+      "row": 1694,
+      "old": "review",
+      "new": "inverted flag",
+      "ticks": [
+        170.0,
+        180.0,
+        190.0
+      ]
+    }
+  ],
+  "fallback": {
+    "pilot": [
+      1694,
+      2432
+    ],
+    "scaled": [
+      95,
+      738,
+      1569,
+      2111,
+      2199,
+      2432,
+      2485
+    ]
+  }
+}

@@ -1,5 +1,9 @@
 # DISTORT
 
+**[Review of the 13 OCR misses](pilot/errors.md)** · [Evaluation plan and overlap](pilot/evaluation-plan.md) · [Selection bias](pilot/selection.md)
+
+The live truncation decision is rule-only. If the ordinary left-axis fit finds no sequence, the app checks for an inverted vertical scale using the same tick rule. Inconclusive cases stay in manual review. Classifiers and hybrids are historical experiments only.
+
 **[Scaling pilot](pilot/README.md)** · [Confusion matrices and 95% intervals](pilot/results.md) · [Source screening](pilot/screening.md) · [Recompute from predictions](bootstrap_pilot.py)
 
 DISTORT is a local tool for checking whether the lengths of bars in a chart reflect the values they represent. Review a screenshot, inspect measured bars, correct the values and export the evidence. A separate research pipeline investigates whether detectors trained on controlled chart renders transfer to published graphics.

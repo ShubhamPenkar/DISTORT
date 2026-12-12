@@ -54,6 +54,10 @@ out = """# Pilot results · confusion counts and uncertainty
 
 [Study design](README.md) · [Raw predictions](predictions.json) · [Unrounded statistics](statistics.json)
 
+**Validation selection warning.** Six method comparisons were made on this same validation cohort (rule, classifier and hybrid for each of two training sizes, with the rule shared). The table also includes the alternative OCR convention and its cascades. The best validation scores are optimistic after method selection. These intervals do not correct for multiple comparisons or inspection of errors. This is not an independent test result.
+
+[Review of the 13 missed charts](errors.md) · [Next evaluation plan](evaluation-plan.md)
+
 The positive class is axis truncation. Confusion matrices are flattened in row-major order, **[[TN, FP], [FN, TP]]**. Rows are actual classes (negative first), columns are predicted classes (negative first). Brackets contain percentile 95% intervals from 10,000 paired bootstrap draws. Internal draws sample tables with all variants together. Misviz draws sample images. All estimates below are percentages. Arrow means use the SVM only when the indicated rule cannot decide.
 
 """
@@ -122,6 +126,8 @@ reasons = {
 }
 assert all(a["status"] in reasons for a in audit)
 txt = """# Pilot source review
+
+[Selection bias and acceptance profile](selection.md)
 
 Each record has one outcome. Failure counts are first exits in the order shown. A rejection can reflect a missing reference or a conservative filter, not a bad source. Only unique category-key matches proceed to screenshot checks. Downloaded files cached for exploration do not change the screening denominator.
 

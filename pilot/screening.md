@@ -1,5 +1,7 @@
 # Pilot source review
 
+[Selection bias and acceptance profile](selection.md)
+
 Each record has one outcome. Failure counts are first exits in the order shown. A rejection can reflect a missing reference or a conservative filter, not a bad source. Only unique category-key matches proceed to screenshot checks. Downloaded files cached for exploration do not change the screening denominator.
 
 | First outcome | Horizontal | Vertical | Total | Definition |

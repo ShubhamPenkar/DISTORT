@@ -1,5 +1,7 @@
 # DISTORT scaling pilot
 
+**Historical validation comparison.** The app does not use the classifier. See the [miss review](errors.md), [selection profile](selection.md) and [evaluation plan](evaluation-plan.md). The additional inverted-axis check was motivated by validation errors. It is excluded from the original scores.
+
 **More tables improved performance on charts made by our renderer. We saw no clear improvement on Misviz.** Using 579 instead of 18 training tables raised classifier F1 from 67.9% to 89.8% on the same 160 additional held-out tables. On Misviz it changed from 27.6% to 27.0% (paired change −0.6 percentage points, 95% interval −24.4 to +23.4). The larger classifier found one more true positive and made seven more false alarms.
 
 **Best observed Misviz F1:** the existing conservative OCR rule followed by the pilot classifier on undecided images scored 60.6% [37.5, 78.3]. Its advantage over existing OCR alone, +2.5 points [−5.1, +13.8], is uncertain. After scaling, existing OCR alone had the highest observed F1 of the scaled comparison at 58.1%. The literal lowest-tick rule and its cascades are also reported separately below.

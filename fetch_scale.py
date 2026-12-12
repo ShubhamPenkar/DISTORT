@@ -65,11 +65,12 @@ if __name__ == "__main__":
     import sys
     from collections import Counter
 
+    ext = "png" if "--images" in sys.argv[2:] else "csv"
     ids = sample()[: int(sys.argv[1])]
     with cf.ThreadPoolExecutor(8) as pool:
         for j in range(0, len(ids), 100):
             print(
                 j,
-                Counter(pool.map(get, [f"{i}.csv" for i, k in ids[j : j + 100]])),
+                Counter(pool.map(get, [f"{i}.{ext}" for i, k in ids[j : j + 100]])),
                 flush=True,
             )

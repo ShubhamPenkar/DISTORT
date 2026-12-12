@@ -2,6 +2,10 @@
 
 [Study design](README.md) · [Raw predictions](predictions.json) · [Unrounded statistics](statistics.json)
 
+**Validation selection warning.** Six method comparisons were made on this same validation cohort (rule, classifier and hybrid for each of two training sizes, with the rule shared). The table also includes the alternative OCR convention and its cascades. The best validation scores are optimistic after method selection. These intervals do not correct for multiple comparisons or inspection of errors. This is not an independent test result.
+
+[Review of the 13 missed charts](errors.md) · [Next evaluation plan](evaluation-plan.md)
+
 The positive class is axis truncation. Confusion matrices are flattened in row-major order, **[[TN, FP], [FN, TP]]**. Rows are actual classes (negative first), columns are predicted classes (negative first). Brackets contain percentile 95% intervals from 10,000 paired bootstrap draws. Internal draws sample tables with all variants together. Misviz draws sample images. All estimates below are percentages. Arrow means use the SVM only when the indicated rule cannot decide.
 
 ## Misviz validation
