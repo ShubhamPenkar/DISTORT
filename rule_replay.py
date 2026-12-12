@@ -39,6 +39,7 @@ def run():
                 geometry=triggered,
                 combined=new.endswith("flag") or (new == "review" and triggered),
                 axis_status=new,
+                ticks=ticks,
                 fit=fit,
             )
         )
@@ -55,7 +56,7 @@ def run():
             if r["row"] in [48, 1535, 1735, 42, 1003, 1697]
         ]
     )
-    (P / "rule-replay.json").write_text(json.dumps(rows, indent=1))
+    (P / "operating-replay.json").write_text(json.dumps(rows, indent=1))
 
 
 if __name__ == "__main__":

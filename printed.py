@@ -2,9 +2,19 @@
 
 from geometry import groups, numbers
 import numpy as np
+import json
+from pathlib import Path
+from functools import lru_cache
 
 
-def fit(values, lengths):
+@lru_cache
+def thresholds():
+    return json.loads(
+        (Path(__file__).resolve().parent / "pilot/thresholds.json").read_text()
+    )
+
+
+def fit(values, lengths, limits=None):
     v = np.asarray(values, float)
     l = np.asarray(lengths, float)
     if len(set(v)) < 3 or min(v) <= 0 or np.ptp(l) < 20 or np.ptp(v) < 0.05 * max(v):
@@ -14,21 +24,26 @@ def fit(values, lengths):
         return None
     r2 = 1 - sum((l - slope * v - intercept) ** 2) / sum((l - l.mean()) ** 2)
     zero = -intercept
+    r_min, px_min, rel_min = limits if limits is not None else thresholds()
     return dict(
         n=len(l),
+        within=bool(0 < zero / slope < min(v)),
         r2=float(r2),
         zero_offset_px=float(zero),
         baseline=float(zero / slope),
         fraction=float(zero / max(l)),
         flag=bool(
-            r2 >= 0.98 and zero >= max(12, 0.2 * max(l)) and 0 < zero / slope < min(v)
+            r2 >= r_min
+            and zero >= px_min
+            and zero / max(l) >= rel_min
+            and 0 < zero / slope < min(v)
         ),
     )
 
 
-def printed(im, boxes, g):
+def printed(im, boxes, g, limits=None):
     if g and g["source"] == "Printed labels":
-        return fit(g["values"], g["lengths"])
+        return fit(g["values"], g["lengths"], limits)
     w, h = im.size
     nums = list(numbers(boxes))
     # Allow labels aligned in a strip above a set of vertical columns.
@@ -47,5 +62,5 @@ def printed(im, boxes, g):
                 break
             matches.append(min(opts))
         if len(matches) == len(bars) and len({u for _, v, u in matches}) == 1:
-            return fit([v for _, v, u in matches], [r[3] for r in bars])
+            return fit([v for _, v, u in matches], [r[3] for r in bars], limits)
     return None

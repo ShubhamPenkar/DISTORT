@@ -80,7 +80,9 @@ def horizontal_axis(size,boxes):
             y=sum(p[1] for p in box)/4
             rotated.append(([[h-y if bottom else y,w-x]]*4,t,score))
         decision,ticks=infer([w,h],rotated)
-        if decision=='flag':return 'horizontal flag',ticks
+        # Three aligned numbers can be a row of annotations or panel maxima.
+        # Require a fourth distinct inlier before raising a horizontal warning.
+        if decision=='flag' and len(ticks)>=4:return 'horizontal flag',ticks
         if decision=='zero visible':return 'zero visible',ticks
     return 'review',[]
 

@@ -1,5 +1,7 @@
 # DISTORT
 
+[Latest operating points and synthetic calibration](pilot/operating.md)
+
 [Single-reviewer Pew pilot and offline tool](pilot/pew50.md)
 
 **[Review of the 13 OCR misses](pilot/errors.md)** · [Evaluation plan and overlap](pilot/evaluation-plan.md) · [Selection bias](pilot/selection.md)
