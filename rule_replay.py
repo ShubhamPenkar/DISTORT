@@ -2,7 +2,7 @@ from pathlib import Path
 import hashlib, json
 from PIL import Image
 from detector import axis_review, check_truncation
-from geometry import measure
+from geometry import original_measure as measure
 from printed import printed
 from benchmark import ROOT
 from collections import Counter

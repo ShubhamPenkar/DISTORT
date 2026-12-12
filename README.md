@@ -1,5 +1,7 @@
 # DISTORT
 
+[Latest extraction coverage and confidence audit](pilot/matching.md) · [Independent evaluation plan](pilot/final-plan.md)
+
 ## Roadmap
 
 - Core truncation detection — pilot checks complete. [Noisy calibration and Pew diagnostics](pilot/noise.md).

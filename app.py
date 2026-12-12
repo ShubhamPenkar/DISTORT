@@ -101,6 +101,10 @@ with right:
         st.warning('Possible truncated, inverted scale. Values increase downward and the fitted zero falls above the image. Check the baseline manually.')
     elif verdict=='zero visible':st.info('A zero tick is visible. Verify that it belongs to these bars.')
     else:st.write('Scale evidence is inconclusive. Review the chart manually.')
+    if not use_geometry and not verdict.endswith('flag'):
+        if ticks:st.caption('Scale readings   '+ ' · '.join(f'{n:g}' for n in ticks[:15]))
+        st.caption('B shows measurements for axis warnings only. Choose C in the sidebar for experimental printed-value analysis.')
+        st.stop()
     if lf['value'] is None:
         st.info('Lie factor unavailable. '+lf['reason'])
     else:

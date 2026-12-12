@@ -44,6 +44,8 @@ def factor(g):
 def gate(im, boxes, g, ticks, trace):
     if not g or g["source"] != "Printed labels":
         return "Missing direct OCR values for every bar."
+    if g.get("inferred_percent"):
+        return "Only the first label shows %. The remaining units are inferred."
     v, l = g["values"], g["lengths"]
     bars = g["bars"]
     if len(v) != len(bars) or len(l) != len(bars) or len(set(v)) < 3:
@@ -217,6 +219,20 @@ def audit(im, d, experimental=False):
     boxes = d["boxes"]
     trace = {}
     status, ticks = axis_review(d["size"], boxes, trace)
+    # Default B exposes chart evidence only for an axis warning.
+    if not experimental and not status.endswith("flag"):
+        return dict(
+            status=status,
+            ticks=ticks,
+            fit=None,
+            group=None,
+            measured_bars=[],
+            baseline=None,
+            zero=None,
+            horizontal=False,
+            lie_factor=factor(None),
+            blocked="No axis warning in B.",
+        )
     g = measure(im, boxes)
     strip = {}
     f = (

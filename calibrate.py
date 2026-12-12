@@ -5,7 +5,7 @@ from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 import cv2
 from generate import render, DEST
-from geometry import measure
+from geometry import original_measure as measure
 from printed import printed
 
 P = Path(__file__).resolve().parent / "pilot"

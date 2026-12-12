@@ -4,7 +4,7 @@ B is the default. C adds geometry when axes are unresolved. This table covers ev
 
 For a reproducible pair, take the smallest measured data value as reference and the largest as comparison. Break ties by first occurrence. The lie factor is |(L2/L1 − 1) / (V2/V1 − 1)|. The app reports reversed direction separately. A factor of 1 means proportional change. This describes the chosen pair and does not measure perceived harm or intent. Selecting a different pair can change the result.
 
-Moderate confidence requires the redraw checks and at least 1% data change. Low includes partial groups, estimates based on the axis itself, and uncertain matches. These are evidence labels, not probabilities. The fallback for thin bars or a panel uses the detected tick scale and is restricted to measurement. Chart 42 covers a subset, 1461 covers the left panel, and 1697 covers a subset of grouped bars. Verify these manually. Chart 1694 reverses direction.
+See the [case-by-case confidence audit](matching.md). Moderate confidence requires the redraw checks and at least 1% data change. Low includes partial groups, estimates based on the axis itself, and uncertain matches. These are evidence labels, not probabilities. The fallback for thin bars or a panel uses the detected tick scale and is restricted to measurement. Chart 42 covers a subset, 1461 covers the left panel, and 1697 covers a subset of grouped bars. Verify these manually. Chart 1694 reverses direction.
 
 | Row | Rule | Bars | Visual change | Data change | Factor | Confidence | Reconstruction |
 |---|---|---|---:|---:|---:|---|---|

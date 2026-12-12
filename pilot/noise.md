@@ -24,13 +24,13 @@ python noise_replay.py
 
 ## Pew diagnostic
 
-The original cutoffs raised **0 flags in 42 provisional negatives**, so there are no original false positives to attribute. Only 17/42 (40.5%) produced a fit. The other 25 are unresolved. For 23, the extractor returned no matched group. P04 had only two values. P10 had four but the lengths spanned 15 px, below the 20 px minimum. A nonflag on these cases is not a verification of proportionality. The [review](evaluation-plan.md) itself relied on proportionality, so these data cannot independently validate that method.
+With the original extractor the geometric false-positive count was **0/17 fitted provisional negatives** (two-sided 95% Wilson interval 0–18.43%). Fit coverage was **17/42 (40.5%)**. The other 25 are unresolved. For 23, the extractor returned no matched group. P04 had only two values. P10 had four but the lengths spanned 15 px, below the 20 px minimum. A nonflag on these cases is not a verification of proportionality. The [review](evaluation-plan.md) itself relied on proportionality, so these data cannot independently validate that method.
 
-The frozen noise-aware settings also produced **0 flags** (0/42 overall, 0/17 measurable, no failure-stage entries). All 42 received review from B. No positive examples enter this diagnostic, so recall and precision are undefined.
+The frozen noise-aware settings also produced **0/17 measurable false positives** with the same interval. See the [subsequent matching replay](matching.md). All 42 received review from B. No positive examples enter this diagnostic, so recall and precision are undefined.
 
 ## Frozen decision
 
-R² ≥ 0.98, offset ≥ 12 pixels **and** ≥ 1% of longest bar. These cutoffs were selected on synthetic fit only. No real-set adjustments.
+R² ≥ 0.98, offset ≥ 12 pixels **and** ≥ 1% of longest bar. Each dimension is interior to the 324-point grid. The adjacent R² settings were 0.95 and 0.99, pixel settings 8 and 16, and relative settings 0.5% and 2%. No grid extension or retuning was triggered. These cutoffs were selected on synthetic fit only. No real-set adjustments.
 
 | Misviz validation, n=112 | TN | FP | FN | TP | Precision | Recall |
 |---|---:|---:|---:|---:|---:|---:|

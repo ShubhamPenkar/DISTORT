@@ -4,7 +4,7 @@ import csv, json, hashlib, sys
 from pathlib import Path
 from PIL import Image
 from extract import ROOT, RapidOCR, extract
-from geometry import measure
+from geometry import original_measure as measure
 from printed import printed
 from detector import axis_review
 

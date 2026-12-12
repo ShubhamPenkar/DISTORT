@@ -1,5 +1,7 @@
 # Plan for a real-chart evaluation set
 
+[Final independent evaluation protocol](final-plan.md) · [Updated Pew coverage](matching.md)
+
 ## Single-reviewer prevalence pilot
 
 The local pew50-review.csv matched all 50 unique codes from [the random draw](pew50.md) across 50 articles. The reviewer marked 49 yes, 1 no (P37, origin 1), 0 unclear and 0 excluded. Recorded coverage was 50/50. Nonzero prevalence was **1/50 = 2.0%** (two-sided 95% Wilson interval **0.35%–10.50%**).

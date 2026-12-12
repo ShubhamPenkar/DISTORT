@@ -35,13 +35,21 @@ def numbers(boxes):
             x,y=np.mean(box,axis=0)
             yield float(x),float(y),float(m[2].replace(',','')),m[1]+m[3]
 
-def measure(im,boxes):
+def original_measure(im,boxes):
     from recovery import recover
     regular = candidate(im,boxes,False) or candidate(im,boxes,True)
     if regular:
         return regular
     vertical = (max((g for d,g in groups(im,c) if d=="vertical"),key=len,default=[]) for c in (False,True))
     return recover(im,list(numbers(boxes)),vertical)
+
+def measure(im,boxes):
+    from recovery import horizontal_labels
+    g=original_measure(im,boxes)
+    if g:return g
+    tokens=list(numbers(boxes))
+    if len(tokens)<3:return None
+    return horizontal_labels(im.width,tokens,groups(im))
 
 def candidate(im,boxes,contrast):
     w,h=im.size

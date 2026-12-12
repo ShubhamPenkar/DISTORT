@@ -55,7 +55,7 @@ def disturb(im, m, rng):
 
 
 from generate import render, DEST
-from geometry import measure
+from geometry import original_measure as measure
 from printed import printed
 from calibrate import score
 

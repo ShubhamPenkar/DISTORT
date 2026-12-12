@@ -1,5 +1,7 @@
 ## Review inputs before evaluation
 
+**Default B** shows the original image and axis status. Only a vertical, inverted or horizontal axis flag opens the evidence panel, lie factor (when measurable), overlay and gated reconstruction. With inconclusive or zero-visible axes, use the manual ruler or explicitly opt into C. C adds printed-value analysis on unresolved axes. Switching back to B clears C-only outputs. [UI and confidence audit](pilot/matching.md).
+
 Read [the dataset review](Dataset-review.md) before scoring. Run python review_inputs.py and inspect input_review.csv and the chart images before running any new evaluation. Current scores are exploratory. The original test images remain sealed.
 
 # DISTORT · Research preview

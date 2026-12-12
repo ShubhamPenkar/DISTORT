@@ -2,7 +2,9 @@
 
 [Study design](README.md) · [Raw predictions](predictions.json) · [Unrounded statistics](statistics.json)
 
-**[Synthetic calibration and operating points](operating.md)** · The latest combined pilot on the same validation images yielded 87 TN, 3 FP, 8 FN and 14 TP. The horizontal guard used validation. Geometry thresholds were selected on synthetic fit tables only.
+**[Current matching pilot](matching.md)** · B recorded 89 TN, 1 FP, 9 FN and 13 TP. C recorded 88 TN, 2 FP, 7 FN and 15 TP. Matching development used the Pew diagnostics. Treat those results as exploratory.
+
+**[Synthetic calibration and operating points](operating.md)** · The earlier combined pilot on the same validation images yielded 87 TN, 3 FP, 8 FN and 14 TP. The horizontal guard used validation. Geometry thresholds were selected on synthetic fit tables only.
 
 **[Earlier rule pilot](horizontal.md)** on the same 112 images yielded 86 TN, 4 FP, 8 FN and 14 TP. Both horizontal ticks and printed-value geometry were developed on validation. The historical comparisons below remain frozen.
 

@@ -105,3 +105,55 @@ def recover(im, tokens, vertical_groups):
                 solutions[tuple(matches)] = dict(result, matching="color channel")
     if len(solutions) == 1:
         return next(iter(solutions.values()))
+
+
+def horizontal_labels(width, tokens, candidates):
+    """Match full rows when horizontal bar labels are inset or share a percent unit.
+
+    Do not select a subset by fit quality. Ambiguous rows or competing
+    assignments stay unresolved. Only the first label may declare a shared %.
+    """
+    solutions = {}
+    seen = set()
+    for direction, bars in candidates:
+        if direction != "horizontal" or len(bars) < 3:
+            continue
+        bars = sorted(bars, key=lambda b: b[1])
+        key = tuple(map(tuple, bars))
+        if key in seen:
+            continue
+        seen.add(key)
+        matches = []
+        for x, y, w, h in bars:
+            opts = [
+                t
+                for t in tokens
+                if x < t[0] < x + w + 0.08 * width and abs(t[1] - y - h / 2) < 0.5 * h
+            ]
+            if len(opts) != 1:
+                break
+            matches.append(opts[0])
+        if len(matches) != len(bars) or len(set(matches)) != len(matches):
+            continue
+        units = [t[3] for t in matches]
+        shared = units == ["%"] + [""] * (len(matches) - 1)
+        if not shared and len(set(units)) != 1:
+            continue
+        # Keep aligned labels anchored at one end, centred, or at the tip.
+        anchors = [set() for _ in bars]
+        for marks, (x, y, w, h), (X, Y, v, u) in zip(anchors, bars, matches):
+            if abs(X - x - w) < 0.08 * width:
+                marks.add("end")
+            if X - x < 0.08 * width:
+                marks.add("start")
+            if abs((X - x) / w - 0.5) < 0.15:
+                marks.add("middle")
+        if not set.intersection(*anchors):
+            continue
+        solutions[key] = (bars, matches, shared)
+    if len(solutions) != 1:
+        return None
+    bars, matches, shared = next(iter(solutions.values()))
+    result = reliable("horizontal", bars, [t[2] for t in matches], matches[0][3])
+    if result:
+        return dict(result, matching="horizontal row", inferred_percent=shared)

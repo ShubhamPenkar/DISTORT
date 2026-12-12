@@ -28,7 +28,12 @@ class Evidence(unittest.TestCase):
     def test_confirm(self):
         a = audit(self.im, self.d)
         self.assertEqual(a["status"], "review")
-        self.assertEqual(audit(self.im, self.d, True)["status"], "geometry flag")
+        self.assertIsNone(a["group"])
+        self.assertIsNone(a["lie_factor"]["value"])
+        self.assertIsNone(a["zero"])
+        self.assertFalse(a["measured_bars"])
+        a = audit(self.im, self.d, True)
+        self.assertEqual(a["status"], "geometry flag")
         self.assertIsNone(a["blocked"])
         self.assertIsNone(corrected(a, False))
         Image.open(BytesIO(corrected(a, True))).verify()
