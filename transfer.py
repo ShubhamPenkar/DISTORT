@@ -11,10 +11,15 @@ from benchmark import ROOT,records
 
 hog=cv2.HOGDescriptor((160,112),(32,32),(16,16),(16,16),9)
 def features(path):
+    if isinstance(path,Image.Image):
+        return features_from_image(path)
     with Image.open(path) as im:
-        im.thumbnail((160,112))
-        image=Image.new('RGB',(160,112),'white')
-        image.paste(im,((160-im.width)//2,(112-im.height)//2),im.getchannel('A') if 'A' in im.getbands() else None)
+        return features_from_image(im)
+
+def features_from_image(im):
+    im.thumbnail((160,112))
+    image=Image.new('RGB',(160,112),'white')
+    image.paste(im,((160-im.width)//2,(112-im.height)//2),im.getchannel('A') if 'A' in im.getbands() else None)
     return hog.compute(np.asarray(image.convert('L'))).flatten()
 def run():
     rows=verify()

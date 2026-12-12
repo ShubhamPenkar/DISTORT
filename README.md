@@ -1,5 +1,7 @@
 # DISTORT
 
+**[Scaling pilot](pilot/README.md)** · [Confusion matrices and 95% intervals](pilot/results.md) · [Source screening](pilot/screening.md) · [Recompute from predictions](bootstrap_pilot.py)
+
 DISTORT is a local tool for checking whether the lengths of bars in a chart reflect the values they represent. Review a screenshot, inspect measured bars, correct the values and export the evidence. A separate research pipeline investigates whether detectors trained on controlled chart renders transfer to published graphics.
 
 ## Quick start
