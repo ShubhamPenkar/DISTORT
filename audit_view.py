@@ -16,14 +16,15 @@ LIMITS = json.loads((Path(__file__).parent / "pilot/noise-thresholds.json").read
 
 def unsafe_reference(values):
     """Scale-invariant display guard. Independent of detector thresholds."""
-    lo,hi=min(values),max(values)
-    if lo<0<hi:
+    lo, hi = min(values), max(values)
+    if lo < 0 < hi:
         return "Mixed signs make the relative comparison ambiguous."
-    if lo<=0:
+    if lo <= 0:
         return "A positive reference is required."
-    if lo<=.01*hi:
+    if lo <= 0.01 * hi:
         return "Smallest value is at most 1% of the largest. Relative effects are unstable."
     return None
+
 
 def factor(g):
     if not g:
@@ -33,9 +34,9 @@ def factor(g):
             reason="No comparable pair of measured bars.",
         )
     v, l = g["values"], g["lengths"]
-    reason=unsafe_reference(v)
+    reason = unsafe_reference(v)
     if reason:
-        return dict(value=None,confidence="Unavailable",reason=reason)
+        return dict(value=None, confidence="Unavailable", reason=reason)
     a, b = int(np.argmin(v)), int(np.argmax(v))
     if v[a] <= 0 or v[a] == v[b] or l[a] <= 0:
         return dict(
@@ -58,6 +59,8 @@ def factor(g):
 def gate(im, boxes, g, ticks, trace):
     if not g or g["source"] != "Printed labels":
         return "Missing direct OCR values for every bar."
+    if g.get("ocr_retry"):
+        return "Recovered OCR is provisional. Verify the values manually."
     if g.get("inferred_percent"):
         return "Only the first label shows %. The remaining units are inferred."
     v, l = g["values"], g["lengths"]
@@ -229,7 +232,7 @@ def axis_bars(im, trace, hor, ticks, boxes):
     )
 
 
-def audit(im, d, experimental=False):
+def audit(im, d, experimental=False, engine=None):
     boxes = d["boxes"]
     trace = {}
     status, ticks = axis_review(d["size"], boxes, trace)
@@ -254,6 +257,14 @@ def audit(im, d, experimental=False):
         if experimental and status == "review"
         else None
     )
+    if experimental and engine is not None:
+        from ocr_retry import recover_fit
+
+        prior = f if status == "review" else printed(im, boxes, g, limits=LIMITS)
+        g, recovered, _ = recover_fit(im, boxes, g, prior, engine, LIMITS)
+        if status == "review" and not prior:
+            f = recovered
+            strip = {}
     if f and f["flag"]:
         status = "geometry flag"
         if strip:

@@ -2,7 +2,9 @@
 
 [Study design](README.md) · [Raw predictions](predictions.json) · [Unrounded statistics](statistics.json)
 
-**[Current matching pilot](matching.md)** · B recorded 89 TN, 1 FP, 9 FN and 13 TP. C recorded 88 TN, 2 FP, 7 FN and 15 TP. Matching development used the Pew diagnostics. Treat those results as exploratory.
+**[OCR recovery](ocr.md)** · Eligible Misviz validation coverage rose from 20/60 to 24/60. Pew 42 is a development set. Both the 0/27 and 0/32 fitted false-positive estimates are in-sample. No warning decisions changed.
+
+**[Matching pilot](matching.md)** · B recorded 89 TN, 1 FP, 9 FN and 13 TP. C recorded 88 TN, 2 FP, 7 FN and 15 TP. Matching development used the Pew diagnostics. Treat those results as exploratory.
 
 **[Synthetic calibration and operating points](operating.md)** · The earlier combined pilot on the same validation images yielded 87 TN, 3 FP, 8 FN and 14 TP. The horizontal guard used validation. Geometry thresholds were selected on synthetic fit tables only.
 

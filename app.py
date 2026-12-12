@@ -72,7 +72,7 @@ embedded.src='data:image/png;base64,"""+b64+"'"
     st.stop()
 sha=result['sha256']
 use_geometry=st.sidebar.checkbox('C · Add experimental geometry warnings',value=False,help='Default B checks vertical and horizontal ticks. C also flags unresolved axes using printed bar values.')
-analysis=audit(im,result,use_geometry)
+analysis=audit(im,result,use_geometry,engine=ocr)
 verdict,ticks,g,fit_result=map(analysis.get,['status','ticks','group','fit'])
 lf=analysis['lie_factor']
 with st.sidebar:
@@ -116,6 +116,8 @@ with right:
     if ticks:st.caption('Scale readings   '+ ' · '.join(f'{n:g}' for n in ticks[:15]))
     if g:
         st.markdown(f"**{len(g['bars'])} candidate bars** · {g['direction']} · {g['source']}")
+        if g.get('ocr_retry'):
+            st.caption('Provisional OCR recovery. Check digits, units and bar matches against the original.')
         if g.get('matching'):st.caption(f"Experimental match using {g['matching']}. Confirm the highlighted bars and labels before interpreting the fit.")
         if g['base'] is not None:st.caption(f"Estimated bar baseline ≈ {g['base']:.3g} {g['unit']}. Values are inferred from the same axis, not independently verified.")
         st.caption('Only a subset of the bars may be marked. Check every marker and edit any misread values or lengths. Ignore groups, stacks, perspective effects and dual axes.')
@@ -168,5 +170,5 @@ if not analysis['blocked']:
 st.caption('The 1% and 5-point cutoffs are display heuristics. A discrepancy alone does not establish deceptive intent.')
 reviewed=st.checkbox('I checked the bars, units and values against the original.',key=repr((sha,vals,lens,a,b,manual)))
 if reviewed:
-    report=dict(original_lie_factor=lf,original_measured_bars=analysis['measured_bars'],original_baseline_px=analysis['baseline'],original_zero_px=analysis['zero'],reconstructed=bool(corrected_png),version='0.7-rule',configuration='C' if use_geometry else 'B',matching=None if manual else g.get('matching'),printed_fit=fit_result,image_sha256=sha,source=source,selection='Outlined bars only, source bars may be skipped' if not manual else 'Entered pair',image_size=list(im.size),values=vals,lengths=lens,length_unit='chart units' if manual else 'pixels',unit=unit,baseline=base if manual else g['base'],bars_xywh=None if manual else g['bars'],pair=[a+1,b+1],actual_percent=actual,length_percent=shown,axis_ticks=ticks,axis_check=verdict)
+    report=dict(original_lie_factor=lf,original_measured_bars=analysis['measured_bars'],original_baseline_px=analysis['baseline'],original_zero_px=analysis['zero'],reconstructed=bool(corrected_png),version='0.8-rule',ocr_retry=g.get('ocr_retry') if g else None,configuration='C' if use_geometry else 'B',matching=None if manual else g.get('matching'),printed_fit=fit_result,image_sha256=sha,source=source,selection='Outlined bars only, source bars may be skipped' if not manual else 'Entered pair',image_size=list(im.size),values=vals,lengths=lens,length_unit='chart units' if manual else 'pixels',unit=unit,baseline=base if manual else g['base'],bars_xywh=None if manual else g['bars'],pair=[a+1,b+1],actual_percent=actual,length_percent=shown,axis_ticks=ticks,axis_check=verdict)
     st.download_button('Save audit JSON',json.dumps(report,indent=2),'distort-'+sha[:10]+'.json','application/json')

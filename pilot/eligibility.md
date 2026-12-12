@@ -1,5 +1,7 @@
 # Misviz printed-value eligibility · validation only
 
+[OCR recovery and eligible coverage](ocr.md)
+
 One reviewer (the assistant) visually screened all 112 pinned validation images before OCR recovery. This is an exploratory inventory, without a second review. The [image-level ledger](printed-eligibility.json) counts each image once. Eligibility does not depend on OCR success, chart style, fit quality or truncation label.
 
 - 72 images display numbers directly on or adjacent to bars or segments. 40 have no direct bar-value labels. Exclude ticks, category years, separate source tables (1542), reductions relative to a reference (7), and dot labels (2325).
