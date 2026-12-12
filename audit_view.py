@@ -14,6 +14,17 @@ from evidence import font
 LIMITS = json.loads((Path(__file__).parent / "pilot/noise-thresholds.json").read_text())
 
 
+def unsafe_reference(values):
+    """Scale-invariant display guard. Independent of detector thresholds."""
+    lo,hi=min(values),max(values)
+    if lo<0<hi:
+        return "Mixed signs make the relative comparison ambiguous."
+    if lo<=0:
+        return "A positive reference is required."
+    if lo<=.01*hi:
+        return "Smallest value is at most 1% of the largest. Relative effects are unstable."
+    return None
+
 def factor(g):
     if not g:
         return dict(
@@ -22,6 +33,9 @@ def factor(g):
             reason="No comparable pair of measured bars.",
         )
     v, l = g["values"], g["lengths"]
+    reason=unsafe_reference(v)
+    if reason:
+        return dict(value=None,confidence="Unavailable",reason=reason)
     a, b = int(np.argmin(v)), int(np.argmax(v))
     if v[a] <= 0 or v[a] == v[b] or l[a] <= 0:
         return dict(

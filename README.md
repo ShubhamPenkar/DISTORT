@@ -1,5 +1,7 @@
 # DISTORT
 
+**Pew 42 is a development set.** Matching was adjusted after inspecting its unresolved charts. The 0/27 fitted false-positive result is in-sample. Reserve all 50 pilot articles from independent evaluation.
+
 [Latest extraction coverage and confidence audit](pilot/matching.md) · [Independent evaluation plan](pilot/final-plan.md)
 
 ## Roadmap

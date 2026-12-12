@@ -1,5 +1,7 @@
 # Plan for a real-chart evaluation set
 
+**Pew 42 is a development set.** Matching was adjusted after inspecting its unresolved charts. The 0/27 fitted false-positive result is in-sample. Reserve all 50 pilot articles from independent evaluation.
+
 [Final independent evaluation protocol](final-plan.md) · [Updated Pew coverage](matching.md)
 
 ## Single-reviewer prevalence pilot

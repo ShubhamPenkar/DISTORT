@@ -1,5 +1,7 @@
 # Noise-aware geometric pilot
 
+**Pew 42 is a development set.** Matching was adjusted after inspecting its unresolved charts. The 0/27 fitted false-positive result is in-sample. Reserve all 50 pilot articles from independent evaluation.
+
 ## Protocol
 
 Only the 721 previously accepted source tables enter [calibration](../noise_calibrate.py). For every table render theme 0 at zero and at 35%, 70% and 90% of the minimum. Keep all four renders together. Seeds are deterministic from source hash and severity.

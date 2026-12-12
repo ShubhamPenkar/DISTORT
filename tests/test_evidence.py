@@ -25,6 +25,11 @@ class Evidence(unittest.TestCase):
         self.assertTrue(factor(dict(values=[95, 100], lengths=[10, 5]))["reversed"])
         self.assertIsNone(factor(dict(values=[3, 3], lengths=[1, 2]))["value"])
 
+    def test_reference_guard(self):
+        for v in ([-1,5],[0,10],[1,100],[.001,1]):
+            self.assertIsNone(factor(dict(values=v,lengths=[10,30]))['value'])
+        self.assertIsNotNone(factor(dict(values=[.02,1],lengths=[10,30]))['value'])
+
     def test_confirm(self):
         a = audit(self.im, self.d)
         self.assertEqual(a["status"], "review")

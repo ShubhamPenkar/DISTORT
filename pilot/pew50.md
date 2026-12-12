@@ -1,5 +1,7 @@
 # Pew prevalence pilot
 
+**Pew 42 is a development set.** Matching was adjusted after inspecting its unresolved charts. The 0/27 fitted false-positive result is in-sample. Reserve all 50 pilot articles from independent evaluation.
+
 One reviewer, 50 candidates, no model suggestions. Open **Pew50.html** locally. Click the image to zoom. Choose an answer, add a short evidence note, then use Next. Check all 50 before exporting CSV. Export periodically and before closing because local draft storage depends on the browser. Pew50-blank.csv is a matching backup sheet.
 
 Judge the shared numeric bar origin, left or bottom as appropriate. Use **yes** for zero and **no** for a clearly nonzero origin. Require a visible origin label or a reliable scale calibrated from at least two ticks. Use **unclear** for inadequate evidence, unreadable scales or ambiguous breaks. Missing labels alone cannot establish truncation. Use **exclude** for non-bars, floating bars or incompatible scales. Record reasons and keep every row, including exclusions. Do not replace cases or consult predictions.

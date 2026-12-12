@@ -1,5 +1,5 @@
 from extract import ROOT, RapidOCR, extract
-from audit_view import audit,annotated,corrected
+from audit_view import audit,annotated,corrected,unsafe_reference
 import streamlit as st
 from PIL import Image
 from io import BytesIO
@@ -146,9 +146,11 @@ st.subheader(f'03   Compare bar {a+1} with bar {b+1}')
 c,d,e=st.columns(3)
 c.metric('Change in value',f'{actual:+.2f}%')
 d.metric('Change in length',f'{shown:+.2f}%')
-ratio=shown/actual if abs(actual)>=1 else None
+guard=unsafe_reference([vals[a],vals[b]])
+ratio=shown/actual if not guard and abs(actual)>=1 else None
 e.metric('Selected pair factor',f'{ratio:.2f}×' if ratio is not None and ratio>=0 else '—')
 if shown*actual<0:st.error('The changes point in opposite directions. Check bar assignments and labels.')
+elif guard:st.info(guard)
 elif ratio is None:st.info('The value change is below 1%. A ratio would be unstable.')
 elif abs(shown-actual)>5:st.warning(f'The changes differ by {abs(shown-actual):.1f} percentage points. Verify the baseline and values before sharing.')
 else:st.write('The two changes are within five percentage points. Other chart issues may still exist.')

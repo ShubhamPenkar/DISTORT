@@ -1,5 +1,7 @@
 # Printed-value coverage and confidence audit
 
+**Pew 42 is a development set.** Matching was adjusted after inspecting its unresolved charts. The 0/27 fitted false-positive result is in-sample. Reserve all 50 pilot articles from independent evaluation.
+
 ## Results with fixed thresholds
 
 Coverage means a usable positive-slope regression from printed values before applying warning cutoffs. It includes fits that fail the R² or offset tests. It excludes estimates derived from axis ticks. It measures extraction availability, not accuracy or the proportion flagged.
