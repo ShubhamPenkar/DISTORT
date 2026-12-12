@@ -1,5 +1,6 @@
 from extract import ROOT, RapidOCR, extract
-from detector import check_truncation
+from detector import axis_review
+from printed import printed
 import streamlit as st
 from PIL import Image
 from io import BytesIO
@@ -71,10 +72,12 @@ embedded.onload=()=>{src=embedded;demo=false;a.value=b.value='';el('name').textC
 embedded.src='data:image/png;base64,"""+b64+"'"
     components.html(page.replace('/*EMBED*/',hook),height=980,scrolling=True)
     st.stop()
-verdict,ticks=check_truncation(result['size'],result['boxes'])
+verdict,ticks=axis_review(result['size'],result['boxes'])
 
 sha=result['sha256']
 g=None if verdict=='inverted flag' else measure(im,result['boxes'])
+fit_result=printed(im,result['boxes'],g) if verdict=='review' else None
+if fit_result and fit_result['flag']:verdict='geometry flag'
 with st.sidebar:
     st.markdown('**Try these Misviz examples**')
     st.write('259  ·  Vertical bars\n\n1623  ·  Horizontal bars\n\n2507  ·  Percentage labels\n\n201  ·  Dark background')
@@ -90,10 +93,14 @@ with left:
 with right:
     st.subheader('02   Check the evidence')
     if verdict=='flag':st.warning('Possible truncated scale. The fitted left axis places zero below the image.')
+    elif verdict=='horizontal flag':
+        st.warning('Possible truncation. The horizontal tick fit puts zero left of the image. Verify these are value ticks.')
+    elif verdict=='geometry flag':
+        st.warning(f"Possible truncation from {fit_result['n']} printed values. Estimated bar origin {fit_result['baseline']:.2f}, zero offset {fit_result['zero_offset_px']:.1f} px, R² {fit_result['r2']:.4f}. Verify the bar matches.")
     elif verdict=='inverted flag':
         st.warning('Possible truncated, inverted scale. Values increase downward and the fitted zero falls above the image. Check the baseline manually.')
     elif verdict=='zero visible':st.info('A zero tick is visible. Verify that it belongs to these bars.')
-    else:st.write('The left axis alone is inconclusive.')
+    else:st.write('Scale evidence is inconclusive. Review the chart manually.')
     if ticks:st.caption('Scale readings   '+ ' · '.join(f'{n:g}' for n in ticks[:15]))
     if g:
         st.markdown(f"**{len(g['bars'])} candidate bars** · {g['direction']} · {g['source']}")
@@ -140,6 +147,6 @@ else:
 st.caption('The 1% and 5-point cutoffs are display heuristics. A discrepancy alone does not establish deceptive intent.')
 reviewed=st.checkbox('I checked the bars, units and values against the original.',key=repr((sha,vals,lens,a,b,manual)))
 if reviewed:
-    report=dict(version='0.4-rule',image_sha256=sha,source=source,selection='Outlined bars only, source bars may be skipped' if not manual else 'Entered pair',image_size=list(im.size),values=vals,lengths=lens,length_unit='chart units' if manual else 'pixels',unit=unit,baseline=base if manual else g['base'],bars_xywh=None if manual else g['bars'],pair=[a+1,b+1],actual_percent=actual,length_percent=shown,axis_ticks=ticks,axis_check=verdict)
+    report=dict(version='0.5-rule',printed_fit=fit_result,image_sha256=sha,source=source,selection='Outlined bars only, source bars may be skipped' if not manual else 'Entered pair',image_size=list(im.size),values=vals,lengths=lens,length_unit='chart units' if manual else 'pixels',unit=unit,baseline=base if manual else g['base'],bars_xywh=None if manual else g['bars'],pair=[a+1,b+1],actual_percent=actual,length_percent=shown,axis_ticks=ticks,axis_check=verdict)
     if not manual:st.download_button('Save comparison PNG',png,'distort-'+sha[:10]+'.png','image/png')
     st.download_button('Save audit JSON',json.dumps(report,indent=2),'distort-'+sha[:10]+'.json','application/json')

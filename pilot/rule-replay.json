@@ -1,0 +1,1234 @@
+[
+ {
+  "row": 1,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "flag",
+  "fit": null
+ },
+ {
+  "row": 7,
+  "truth": 1,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 42,
+  "truth": 1,
+  "previous": false,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "horizontal flag",
+  "fit": null
+ },
+ {
+  "row": 48,
+  "truth": 1,
+  "previous": false,
+  "axis": false,
+  "geometry": true,
+  "combined": true,
+  "axis_status": "review",
+  "fit": {
+   "n": 3,
+   "r2": 0.9999264832014115,
+   "zero_offset_px": 1436.8461538461606,
+   "baseline": 184.94059405940592,
+   "fraction": 8.027073485174082,
+   "flag": true
+  }
+ },
+ {
+  "row": 95,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 100,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 120,
+  "truth": 1,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 135,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "fit": null
+ },
+ {
+  "row": 149,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 158,
+  "truth": 1,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 246,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 258,
+  "truth": 1,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 299,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": true,
+  "combined": true,
+  "axis_status": "flag",
+  "fit": {
+   "n": 4,
+   "r2": 0.9999947635754307,
+   "zero_offset_px": 3364.099999999985,
+   "baseline": 3.849084668192218,
+   "fraction": 8.538324873096409,
+   "flag": true
+  }
+ },
+ {
+  "row": 341,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": true,
+  "combined": true,
+  "axis_status": "flag",
+  "fit": {
+   "n": 3,
+   "r2": 0.9995965413555017,
+   "zero_offset_px": 394.8919792647635,
+   "baseline": 158285.087054753,
+   "fraction": 4.645787991350159,
+   "flag": true
+  }
+ },
+ {
+  "row": 344,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 375,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": true,
+  "combined": true,
+  "axis_status": "review",
+  "fit": {
+   "n": 3,
+   "r2": 0.9999729430274188,
+   "zero_offset_px": 27.6953955341202,
+   "baseline": 18.858442042796916,
+   "fraction": 0.30434500586945273,
+   "flag": true
+  }
+ },
+ {
+  "row": 465,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "flag",
+  "fit": null
+ },
+ {
+  "row": 487,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 505,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 512,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 515,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 578,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 584,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 616,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 622,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 676,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 682,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 686,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 695,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 705,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 719,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 723,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "fit": null
+ },
+ {
+  "row": 734,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 738,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 754,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 760,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 795,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 821,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 908,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 949,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 978,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 988,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": {
+   "n": 6,
+   "r2": 0.9460202187895937,
+   "zero_offset_px": -0.47712352260665347,
+   "baseline": -0.15951017930030031,
+   "fraction": -0.0014116080550492707,
+   "flag": false
+  }
+ },
+ {
+  "row": 990,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": {
+   "n": 5,
+   "r2": 0.9373900708680433,
+   "zero_offset_px": -17.645669291338727,
+   "baseline": -4.282165605095578,
+   "fraction": -0.06105767920878452,
+   "flag": false
+  }
+ },
+ {
+  "row": 1003,
+  "truth": 1,
+  "previous": false,
+  "axis": true,
+  "geometry": true,
+  "combined": true,
+  "axis_status": "horizontal flag",
+  "fit": {
+   "n": 5,
+   "r2": 0.9999204076955207,
+   "zero_offset_px": 1254.865724381624,
+   "baseline": 69.91377104045672,
+   "fraction": 2.675619881410712,
+   "flag": true
+  }
+ },
+ {
+  "row": 1050,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1051,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1099,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": {
+   "n": 3,
+   "r2": 0.9771766694843618,
+   "zero_offset_px": -51.428571428571296,
+   "baseline": -105.88235294117618,
+   "fraction": -0.17733990147783205,
+   "flag": false
+  }
+ },
+ {
+  "row": 1128,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1158,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1177,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1189,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1231,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1266,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1275,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1366,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": {
+   "n": 3,
+   "r2": 0.9859055433492414,
+   "zero_offset_px": 9.381515314347116,
+   "baseline": 6.658657513348584,
+   "fraction": 0.05422841222165963,
+   "flag": false
+  }
+ },
+ {
+  "row": 1373,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "flag",
+  "fit": null
+ },
+ {
+  "row": 1407,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "fit": null
+ },
+ {
+  "row": 1461,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "flag",
+  "fit": null
+ },
+ {
+  "row": 1471,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": true,
+  "combined": true,
+  "axis_status": "flag",
+  "fit": {
+   "n": 8,
+   "r2": 0.9993371803733647,
+   "zero_offset_px": 324.4836553524804,
+   "baseline": 6.94891861063273,
+   "fraction": 0.9543636922131776,
+   "flag": true
+  }
+ },
+ {
+  "row": 1482,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "flag",
+  "fit": null
+ },
+ {
+  "row": 1535,
+  "truth": 1,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1542,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1569,
+  "truth": 0,
+  "previous": false,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "horizontal flag",
+  "fit": null
+ },
+ {
+  "row": 1595,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1635,
+  "truth": 1,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1652,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": true,
+  "combined": true,
+  "axis_status": "flag",
+  "fit": {
+   "n": 4,
+   "r2": 0.9999931410665962,
+   "zero_offset_px": 2159.9083444296557,
+   "baseline": 29.898460924059997,
+   "fraction": 1.928489593240764,
+   "flag": true
+  }
+ },
+ {
+  "row": 1658,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1694,
+  "truth": 1,
+  "previous": true,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "inverted flag",
+  "fit": null
+ },
+ {
+  "row": 1697,
+  "truth": 1,
+  "previous": false,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "horizontal flag",
+  "fit": null
+ },
+ {
+  "row": 1720,
+  "truth": 1,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1723,
+  "truth": 0,
+  "previous": false,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "horizontal flag",
+  "fit": null
+ },
+ {
+  "row": 1735,
+  "truth": 1,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1743,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1759,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": {
+   "n": 5,
+   "r2": 0.19129901071056543,
+   "zero_offset_px": -423.2741566993678,
+   "baseline": -730.7617169373509,
+   "fraction": -0.6206365934008325,
+   "flag": false
+  }
+ },
+ {
+  "row": 1768,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1977,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 1995,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "fit": null
+ },
+ {
+  "row": 2036,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2055,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "fit": null
+ },
+ {
+  "row": 2058,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": {
+   "n": 10,
+   "r2": 0.9999959788418497,
+   "zero_offset_px": 2.51851210182813,
+   "baseline": 0.12043412185340932,
+   "fraction": 0.0021824194989845144,
+   "flag": false
+  }
+ },
+ {
+  "row": 2066,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2073,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": {
+   "n": 6,
+   "r2": 0.9999992707766632,
+   "zero_offset_px": 2.8461067792592085,
+   "baseline": 14864851.298782704,
+   "fraction": 0.007883952297116921,
+   "flag": false
+  }
+ },
+ {
+  "row": 2105,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "fit": null
+ },
+ {
+  "row": 2111,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2125,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2131,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2148,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2199,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2234,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2236,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2250,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2292,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2305,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": {
+   "n": 12,
+   "r2": 0.9999821223870093,
+   "zero_offset_px": 0.470534464394986,
+   "baseline": 0.016106100336821583,
+   "fraction": 0.0005641900052697674,
+   "flag": false
+  }
+ },
+ {
+  "row": 2313,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "fit": null
+ },
+ {
+  "row": 2325,
+  "truth": 0,
+  "previous": false,
+  "axis": true,
+  "geometry": false,
+  "combined": true,
+  "axis_status": "horizontal flag",
+  "fit": null
+ },
+ {
+  "row": 2338,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2344,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2345,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2420,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2425,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2432,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2455,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "fit": null
+ },
+ {
+  "row": 2463,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "fit": null
+ },
+ {
+  "row": 2485,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "fit": null
+ },
+ {
+  "row": 2488,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2528,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2534,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2544,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "fit": null
+ },
+ {
+  "row": 2545,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": null
+ },
+ {
+  "row": 2555,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "fit": null
+ },
+ {
+  "row": 2561,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "review",
+  "fit": {
+   "n": 6,
+   "r2": 0.9977822821112275,
+   "zero_offset_px": 0.18350100603605407,
+   "baseline": 0.005564708035872775,
+   "fraction": 0.00046105780411068864,
+   "flag": false
+  }
+ },
+ {
+  "row": 2583,
+  "truth": 0,
+  "previous": false,
+  "axis": false,
+  "geometry": false,
+  "combined": false,
+  "axis_status": "zero visible",
+  "fit": null
+ }
+]

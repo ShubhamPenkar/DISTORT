@@ -54,6 +54,8 @@ out = """# Pilot results · confusion counts and uncertainty
 
 [Study design](README.md) · [Raw predictions](predictions.json) · [Unrounded statistics](statistics.json)
 
+**[Updated rule pilot](horizontal.md)** on the same 112 images yielded 86 TN, 4 FP, 8 FN and 14 TP. Both horizontal ticks and printed-value geometry were developed on validation. The historical comparisons below remain frozen.
+
 **Validation selection warning.** Six method comparisons were made on this same validation cohort (rule, classifier and hybrid for each of two training sizes, with the rule shared). The table also includes the alternative OCR convention and its cascades. The best validation scores are optimistic after method selection. These intervals do not correct for multiple comparisons or inspection of errors. This is not an independent test result.
 
 [Review of the 13 missed charts](errors.md) · [Next evaluation plan](evaluation-plan.md)

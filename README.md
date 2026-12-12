@@ -1,8 +1,10 @@
 # DISTORT
 
+[Single-reviewer Pew pilot and offline tool](pilot/pew50.md)
+
 **[Review of the 13 OCR misses](pilot/errors.md)** · [Evaluation plan and overlap](pilot/evaluation-plan.md) · [Selection bias](pilot/selection.md)
 
-The live truncation decision is rule-only. If the ordinary left-axis fit finds no sequence, the app checks for an inverted vertical scale using the same tick rule. Inconclusive cases stay in manual review. Classifiers and hybrids are historical experiments only.
+The live truncation decision is rule-only. If the ordinary left-axis fit finds no sequence, the app checks for an inverted vertical scale using the same tick rule. Unresolved cases then pass through the [horizontal tick and printed-value rules](pilot/horizontal.md). Inconclusive cases stay in manual review. Classifiers and hybrids are historical experiments only.
 
 **[Scaling pilot](pilot/README.md)** · [Confusion matrices and 95% intervals](pilot/results.md) · [Source screening](pilot/screening.md) · [Recompute from predictions](bootstrap_pilot.py)
 

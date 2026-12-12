@@ -66,3 +66,26 @@ def evaluate(split):
         writer.writerow(['row_id','truncated_axis','decision','tick_values','sha256'])
         writer.writerows(rows)
 if __name__=='__main__':evaluate(sys.argv[1])
+
+def horizontal_axis(size,boxes):
+    """Turn an upper or lower horizontal tick row into a left-axis fit."""
+    h,w=size
+    for bottom in (False,True):
+        rotated=[]
+        for box,text,score in boxes:
+            t=text.strip()
+            if re.fullmatch(r'(?:18|19|20|21)\d{2}',t):continue
+            if re.fullmatch(r'\d{1,3}[xX]',t):t=t[:-1]+'%'
+            x=sum(p[0] for p in box)/4
+            y=sum(p[1] for p in box)/4
+            rotated.append(([[h-y if bottom else y,w-x]]*4,t,score))
+        decision,ticks=infer([w,h],rotated)
+        if decision=='flag':return 'horizontal flag',ticks
+        if decision=='zero visible':return 'zero visible',ticks
+    return 'review',[]
+
+def axis_review(size,boxes):
+    status,ticks=check_truncation(size,boxes)
+    if status!='review':return status,ticks
+    hstatus,hticks=horizontal_axis(size,boxes)
+    return (hstatus,hticks) if hstatus!='review' else (status,ticks)

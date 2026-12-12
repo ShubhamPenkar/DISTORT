@@ -139,3 +139,6 @@ checkpoints/
 *.weights
 *.gguf
 *.model
+
+# Local reviewer packet with publisher images
+/Pew50.html

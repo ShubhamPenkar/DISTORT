@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DISTORT · Independent review</title>
+<style>
+body{max-width:1160px;margin:auto;padding:20px;background:#f5f6f1;color:#183738;font:16px/1.5 system-ui}
+main{display:grid;grid-template-columns:1.7fr 1fr;gap:24px}aside,section{padding:18px;border-radius:14px;background:white}
+header,nav{display:flex;justify-content:space-between;align-items:center;gap:10px}img{display:block;max-width:100%;max-height:76vh;margin:auto;cursor:zoom-in}
+img.full{max-width:none;max-height:none;cursor:zoom-out}section{overflow:auto}button,textarea,select{padding:10px;border:1px solid #9cb8ae;border-radius:8px;font:inherit;background:white;color:inherit;cursor:pointer}button[aria-pressed=true],#export{background:#00695c;color:white}
+h2{line-height:1.25}textarea,div button{display:block;width:100%;box-sizing:border-box;margin:8px 0;text-align:left}textarea{cursor:text}small{color:#486868}progress{width:100%;accent-color:#00695c}
+@media(max-width:750px){main{display:block}aside{margin-top:10px}}
+</style>
+<header><strong>DISTORT　/　Prevalence pilot</strong><span id="count"></span><button id="export">Export CSV</button></header>
+<progress max="50" value="0"></progress>
+<main><section><img id="pic" alt="Source chart"><small>Click the chart for full resolution.</small></section>
+<aside><nav><button id="prev">Back</button><select id="jump" aria-label="Chart"></select><button id="next">Next</button></nav>
+<h2>Does the value axis start at zero at the shared bar baseline?</h2>
+<p>Use the numeric scale, horizontal or vertical. Look for a zero at the origin or clear calibration from two or more ticks. A missing zero label alone is insufficient.</p>
+<div id="choices"></div><small>Use unclear for missing evidence, ambiguous breaks or unreadable ticks. Exclude non-bars, floating bars or incompatible scales.</small>
+<textarea id="note" placeholder="Evidence or reason, especially for unclear or excluded cases"></textarea>
+<button id="clear">Clear answer</button><p id="state"></p><small>Use Next after recording a decision. Export before closing. No scores or predictions are displayed.</small></aside></main>
+<script>
+const images=/*IMAGES*/[], el=id=>document.getElementById(id), code=i=>'P'+String(i+1).padStart(2,'0')
+if(images.length!==50){document.body.textContent='Run python pew50.py and open Pew50.html.';throw Error('Missing local images')}
+let i=0,rows=images.map((_,j)=>[code(j),'','']),key='distort.pew50.20261216.v1'
+try{let saved=JSON.parse(localStorage.getItem(key));if(saved?.length===50)rows=saved}catch{}
+function update(){
+ let n=rows.filter(r=>r[1]).length
+ el('count').textContent=n+' / 50 reviewed';document.querySelector('progress').value=n
+ for(let b of el('choices').children)b.setAttribute('aria-pressed',b.value===rows[i][1])
+ rows.forEach((r,j)=>el('jump').options[j].text=r[0]+(r[1]?' ✓':''))
+}
+function save(){update();try{localStorage.setItem(key,JSON.stringify(rows));el('state').textContent='Saved in this browser.'}catch{el('state').textContent='Local storage unavailable. Export frequently.'}}
+function show(j){
+ i=j;el('pic').src=images[i];el('pic').className='';el('note').value=rows[i][2];el('jump').selectedIndex=i;el('prev').disabled=!i;el('next').disabled=i===49;update()
+}
+images.forEach((_,j)=>el('jump').add(new Option(code(j),j)))
+for(let [value,label] of [['yes','Yes · zero origin'],['no','No · nonzero origin'],['unclear','Unclear'],['exclude','Exclude']]){
+ let b=document.createElement('button');b.value=value;b.textContent=label;b.onclick=()=>{rows[i][1]=value;save()};el('choices').append(b)
+}
+el('note').oninput=e=>{rows[i][2]=e.target.value;save()}
+el('clear').onclick=()=>{rows[i][1]='';save()}
+el('prev').onclick=()=>show(i-1);el('next').onclick=()=>show(i+1);el('jump').onchange=e=>show(+e.target.value)
+el('pic').onclick=e=>e.target.classList.toggle('full')
+el('export').onclick=()=>{
+ let csv=[['code','starts_at_zero','note'],...rows].map(r=>r.map(v=>'"'+v.replace(/^([=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='pew50-review.csv';a.click()
+}
+show(0)
+</script>
