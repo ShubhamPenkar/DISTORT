@@ -1,3 +1,13 @@
+# DISTORT chart checker
+
+Run **python studio.py** or open **Start.cmd** from an activated environment. Visit [the local checker](http://127.0.0.1:8765/). Drop a screenshot, paste an image or select an illustrative example. Only the current image is analyzed. No research dataset is needed.
+
+Choose Evidence to inspect a warning, then Inspect measurements to see the values. Check the original before confirming a reconstruction. The manual ruler lets you select two bars and enter their printed values. Print or save PDF captures the selected view. JSON contains automated findings, not a human verification. New chart returns to standard mode.
+
+## Research workflow and legacy Streamlit interface
+
+The instructions below refer to the optional **python -m streamlit run app.py** research interface, which retains the older measurement editor and cached examples.
+
 ## Review inputs before evaluation
 
 **Default B** shows the original image and axis status. Only a vertical, inverted or horizontal axis flag opens the evidence panel, lie factor (when measurable), overlay and gated reconstruction. With inconclusive or zero-visible axes, use the manual ruler or explicitly opt into C. C adds printed-value analysis on unresolved axes. Switching back to B clears C-only outputs. [UI and confidence audit](pilot/matching.md).
@@ -6,7 +16,7 @@ Read [the dataset review](Dataset-review.md) before scoring. Run python review_i
 
 # DISTORT · Research preview
 
-After installing dependencies, open Start.cmd on Windows. Choose row 259 to inspect a flagged chart. Compare row 201 to see a known positive the system leaves for review. Use only trusted files. The app runs locally. Cached OCR and images live in the adjacent work directory.
+After installing dependencies, run the legacy Streamlit command above. Choose row 259 to inspect a flagged chart. Compare row 201 to see a known positive the system leaves for review. Use only trusted files. The app runs locally. Cached OCR and images live in the adjacent work directory.
 
 ## Reproduce with Python 3.12
 

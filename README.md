@@ -12,7 +12,7 @@
 
 - Core truncation detection — pilot checks complete. [Noisy calibration and Pew diagnostics](pilot/noise.md).
 - Visual evidence and guarded reconstruction — [implemented with coverage limits](pilot/evidence.md).
-- Independent evaluation and UI redesign — pending.
+- Standalone chart checker — available locally. Independent evaluation remains pending.
 
 [Extraction pilot](pilot/extraction.md) · [Operating points and synthetic calibration](pilot/operating.md)
 
@@ -24,7 +24,7 @@ The live truncation decision is rule-only. If the ordinary left-axis fit finds n
 
 **[Scaling pilot](pilot/README.md)** · [Confusion matrices and 95% intervals](pilot/results.md) · [Source screening](pilot/screening.md) · [Recompute from predictions](bootstrap_pilot.py)
 
-DISTORT is a local tool for checking whether the lengths of bars in a chart reflect the values they represent. Review a screenshot, inspect measured bars, correct the values and export the evidence. A separate research pipeline investigates whether detectors trained on controlled chart renders transfer to published graphics.
+DISTORT is a local tool for checking whether the lengths of bars in a chart reflect the values they represent. Review a screenshot, inspect measured bars, compare a pair manually and export the evidence. A separate research pipeline investigates whether detectors trained on controlled chart renders transfer to published graphics.
 
 ## Quick start
 
@@ -39,15 +39,15 @@ For automated review, install Python 3.12 and Git. Run the following from a term
 Activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` in Bash. Then run
 
     python -m pip install -r requirements.txt
-    python -m streamlit run app.py --server.address localhost --browser.gatherUsageStats false
+    python studio.py
 
-Open the local URL printed by Streamlit. Upload a trusted PNG, JPEG or WebP under 15 MB and 16 megapixels. No dataset, credentials, API key or pretrained research checkpoint is required for uploads. The OCR package supplies its own runtime assets. Windows users can also launch Start.cmd from an activated environment.
+Open [DISTORT](http://127.0.0.1:8765/) in a browser. Try Satisfaction for an axis warning, Regional orders for manual review and Monthly sales for a visible zero. These generated examples use illustrative data. The app holds uploads in memory only. Use the currently displayed chart view when printing a PDF. Upload a trusted PNG, JPEG or WebP under 15 MB and 16 megapixels. No dataset, credentials, API key or pretrained research checkpoint is required for uploads. The OCR package supplies its own runtime assets. Windows users can also launch Start.cmd from an activated environment.
 
 ## Architecture
 
     Screenshot
       ├── Ruler.html                         Manual browser measurement
-      └── app.py                             Streamlit session and user review
+      └── studio.py + web/                   Local Flask app and browser interface
             ├── extract.py                   Local RapidOCR text boxes
             ├── detector.py                  Vertical and horizontal tick fitting
             ├── geometry.py                  Candidate bars and value estimates

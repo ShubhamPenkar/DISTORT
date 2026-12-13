@@ -1,0 +1,59 @@
+﻿<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DISTORT — Bar chart checker</title>
+<link rel="stylesheet" href="/web/style.css"><script src="/web/studio.js" defer></script></head>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="brand" viewBox="0 0 36 32"><path fill="#f36332" stroke="none" d="M1 28V16l8-4v16zm11 0V10l8-4v22zm11 0V5l8-4v27z"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01"/></symbol>
+<symbol id="measure" viewBox="0 0 24 24"><path d="M2 15 15 2l7 7L9 22zM6 11l3 3m0-6 2 2m1-5 3 3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 6 8 11 8 11s8-5 8-11V5zM8 11l3 3 5-5"/></symbol>
+</defs></svg>
+<header><nav><button class="logo" id="home"><svg><use href="#brand"/></svg>DISTORT</button>
+<div class="links"><button id="manual"><svg><use href="#measure"/></svg>Manual ruler</button>
+<button id="helpBtn"><svg><use href="#help"/></svg>How it works</button></div></nav></header>
+<main>
+<input id="file" type="file" hidden accept="image/png,image/jpeg,image/webp">
+<section id="start">
+<h1>Check a bar chart<span>.</span></h1>
+<p class="lead">See if a cut-off axis makes differences look bigger than they are.</p>
+<div id="drop">
+<svg class="art" viewBox="0 0 200 120" aria-hidden="true">
+<g transform="rotate(-9 94 61)"><rect x="43" y="17" width="112" height="82" rx="9" fill="#e9e6df" stroke="#cdc9c2"/><rect x="51" y="24" width="105" height="80" rx="8" fill="#f3f0e9" stroke="#cdc9c2"/></g>
+<g transform="rotate(5 96 64)"><rect x="44" y="21" width="112" height="84" rx="9" fill="#191a18" opacity=".1"/><rect x="44" y="17" width="112" height="84" rx="9" fill="white" stroke="#252725" stroke-width="1.7"/>
+<path d="M58 32h29m-29 6h15" stroke="#b9b8b2" stroke-width="3" stroke-linecap="round"/>
+<path fill="#ffb394" d="M61 85V67h12v18zm20 0V52h12v33z"/><path fill="#ff6832" d="M101 85V60h12v25zm20 0V38h12v47z"/>
+<path d="M56 85h84" stroke="#292824" stroke-width="1.6"/></g>
+<circle cx="139" cy="76" r="22" fill="#fff" fill-opacity=".78" stroke="#202120" stroke-width="4"/><path d="m155 92 17 17" stroke="#202120" stroke-width="8" stroke-linecap="round"/><path d="M122 80h34" stroke="#ff5b24" stroke-dasharray="4 3" stroke-width="2.5"/>
+<path d="M24 49h12m-6-6v12m137-31h14m-7-7v14" stroke="#fa6936" stroke-width="2.6" stroke-linecap="round"/></svg>
+<h2>Drop your chart here</h2>
+<p>PNG, JPG or WebP · Up to 15 MB</p>
+<button class="primary" id="browse"><svg><use href="#upload"/></svg>Choose image</button>
+<div class="paste">or paste a screenshot with <kbd id="key">Ctrl</kbd> + <kbd>V</kbd></div>
+</div>
+<div class="examples"><h2>Try an example</h2><div id="cards"></div></div>
+</section>
+<section id="busy" hidden role="status"><div class="spinner"></div><h2>Checking your chart…</h2><p>Reading the scale and measuring bars locally.</p><button id="cancel">Cancel</button></section>
+<p id="error" role="alert" hidden></p>
+<section id="result" hidden>
+<div class="row"><button id="again">← New chart</button><button id="mode"></button></div>
+<div class="layout">
+<article><div class="row"><strong id="filename"></strong><button id="zoom">Expand ↗</button></div>
+<div id="switch"><button id="original">Original</button><button id="evidence">Evidence</button></div>
+<img id="chart" alt="Chart under review"><p id="legend"></p>
+<div class="row"><button id="saveImage">Save evidence PNG</button><button id="openRuler">Measure manually ↗</button></div></article>
+<aside aria-live="polite"><div id="badge"></div><h2 id="verdict"></h2><p id="why"></p>
+<div id="factor"></div><details id="details"><summary>Inspect measurements</summary><div id="numbers"></div></details>
+<div id="rebuild"><label><input type="checkbox" id="confirm"> I verified every bar, value and unit against the original. This is one unstacked series.</label>
+<button id="redraw" disabled>Show zero-based chart</button></div>
+<p id="blocked"></p>
+<button class="primary" id="print">Print or save PDF</button>
+<button id="save">Download audit data (JSON) ↓</button></aside></div>
+</section>
+<footer><svg><use href="#shield"/></svg>Processed on this device. Your images aren’t saved.</footer>
+</main>
+<dialog id="modal"><div class="row"><strong id="title"></strong><button id="close" aria-label="Close">×</button></div><div id="content"></div></dialog>
+</body></html>

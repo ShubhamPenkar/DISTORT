@@ -1,4 +1,8 @@
 @echo off
 cd /d "%~dp0"
-python -m streamlit run app.py --server.address localhost --browser.gatherUsageStats false
+if exist ".venv\Scripts\python.exe" (
+    ".venv\Scripts\python.exe" studio.py --open
+) else (
+    python studio.py --open
+)
 pause
